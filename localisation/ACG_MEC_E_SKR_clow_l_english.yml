@@ -362,3 +362,18 @@
  # ---------- ‹sLrY²NLˆ¨R ----------
  acg_mec_e_clow_wang_vassalize_tt:0 "åN0§Y‹s§!0KN›RD–¸^ §Y[From.GetName]§!ÿ\nˆmw‹sLr˜¦^ÿ§R1§! !k\nàeÆ‰ÑSUS¦^NP–ÿôv¥c³u:ND–¸^\n˜¦^(uKSöe0§Y‹s§!0ê¨R»yKb"
  ### CUSTOM_TOOLTIP_END
+
+ # ---------- ŒÕ‹‹NöN ----------
+ ACG_MEC_E_clow.999.t:0 "0ŒÕ‹0“^mLrhQ6eÆ–"
+ ACG_MEC_E_clow.999.d:0 "ŒÕ‹‹NöNÿòTÙu`OhQè 11 .V“^mLr09999 ¹pT›Õl<Pÿv^nzzNb	g·QtS0"
+ ACG_MEC_E_clow.999.a:0 "‹Yÿ»S6–BSLub—wLr0"
+ # ---------- ‹NöN	y˜Nwr‚ô‹fÿÓumg / ûyd–‰|	ÿ ----------
+ ACG_MEC_E_clow.800_tt:0 "§RÔLr–Î˜ce»S§!ÿûy¨R¦^ §R-10.0%§!0F–›QÍdÃuHe‡s §R-50.0%§! òT1YHe0\n,gLràe·QtSÿïS–öeÍ‘°eˆcˆN0"
+ ACG_MEC_E_clow.810_tt:0 "§RLkLrbkGk§!ÿY²NðX‰Š §R-2.0§! òT1YHe0\n	cN §YRó—*geg§! „vsQû|Óu—r„vYe÷^qVÍT›RòTÑS>eÿå‚	g	ÿ0"
+ ACG_MEC_E_clow.820_tt:0 "§R±‚LrËQö–§!ÿÑSUSb,gÏQb §R-10.0%§!0ŒSb¦^ §R-0.10§! òT1YHe0"
+ ACG_MEC_E_clow.830_tt:0 "§Rè–LrbkGk§!ÿ^ýVCgZ §R-0.5§! òT1YHe0\n	c^ýVCgZÓu—r„v	Nû|¹ppeòTÑS>eÿå‚=f²d•	ÿ0"
+ ACG_MEC_E_clow.840_tt:0 "§Rj•Lr—fám§!ÿF–›QëXl §R-15.0%§!0²QûQ2O³R §R-10.0%§! òT1YHe0\n,gLràe·QtSÿïS–öeÍ‘°eˆcˆN0"
+ ACG_MEC_E_clow.850_tt:0 "§RqšLr»yKb§!ÿ˜Y„vN!khTgT›ÕlòTÓu—r0\nÛeQ·QtSÿ§Y15§! t^0"
+ ACG_MEC_E_clow.100_tt:0 "§R“^mLrÍSlV§!ÿhQè“^mLr»yKbÿ.VceÙuÆ‰Î‘…Q„vR:V0\n`O·ƒ—V0§Y:YÞVaSLr§!0±Rbt1u0"
+ ACG_MEC_E_clow.101_tt:0 "§GÍSlVs^o`§!ÿïSåNÍ‘°e6eÆ–v^ˆcˆN“^mLr0"
+ ACG_MEC_E_clow.900_tt:0 "§GSpSŒg¨R§!ÿhQNSúQLr·QtSÓumgÿNN.V“^mLr–öeïSýw°sN0"

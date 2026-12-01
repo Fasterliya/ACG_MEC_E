@@ -229,17 +229,11 @@ acg_mec_e_clow_battle_effect = {
 }
 
 # ------------------------------------------------------------
-# 驱牌：授予即额外结算一次周期魔法（ACK 的 pulse_mana_get_modifier）
+# 驱牌：授予即额外结算一次周期魔法（直接触发 ACG1 的 Thecheck_Mana.3）
 # ------------------------------------------------------------
 acg_mec_e_clow_qu_effect = {
-	export_to_variable = {
-		which = acg_mec_e_clow_tmp
-		value = modifier:pulse_mana_get_modifier
-	}
-	change_variable = {
-		which = acg_mana_var
-		which = acg_mec_e_clow_tmp
-	}
+	# 直接复用 ACG1 的周期性魔法结算事件，等同「立刻再结算一次」
+	country_event = { id = Thecheck_Mana.3 }
 }
 
 # ------------------------------------------------------------
@@ -3711,7 +3705,7 @@ acg_mec_e_clow_debug_grant_all_effect = {
 	clr_country_flag = acg_mec_e_clow_jing_cd
 	clr_country_flag = acg_mec_e_clow_global_cd
 
-	set_variable = { which = acg_mana_var value = 9999 }
+	set_variable = { which = Mana value = 9999 }
 }
 
 # ============================================================

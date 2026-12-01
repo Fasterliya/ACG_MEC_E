@@ -179,7 +179,10 @@ country_event = {
 			acg_mec_e_clow_scatter_effect = yes
 		}
 	}
-	option = { name = ACG_MEC_E_clow.100.a }
+	option {
+		name = ACG_MEC_E_clow.100.a
+		custom_tooltip = ACG_MEC_E_clow.100_tt
+	}
 }
 
 # ------------------------------------------------------------
@@ -195,7 +198,10 @@ country_event = {
 			clr_country_flag = acg_mec_e_clow_disaster_started
 		}
 	}
-	option = { name = ACG_MEC_E_clow.101.a }
+	option {
+		name = ACG_MEC_E_clow.101.a
+		custom_tooltip = ACG_MEC_E_clow.101_tt
+	}
 }
 
 # ------------------------------------------------------------
@@ -236,7 +242,10 @@ country_event = {
 			}
 		}
 	}
-	option = { name = ACG_MEC_E_clow.800.a }
+	option {
+		name = ACG_MEC_E_clow.800.a
+		custom_tooltip = ACG_MEC_E_clow.800_tt
+	}
 }
 
 country_event = {
@@ -252,7 +261,10 @@ country_event = {
 			}
 		}
 	}
-	option = { name = ACG_MEC_E_clow.810.a }
+	option {
+		name = ACG_MEC_E_clow.810.a
+		custom_tooltip = ACG_MEC_E_clow.810_tt
+	}
 }
 
 country_event = {
@@ -271,7 +283,10 @@ country_event = {
 			}
 		}
 	}
-	option = { name = ACG_MEC_E_clow.820.a }
+	option {
+		name = ACG_MEC_E_clow.820.a
+		custom_tooltip = ACG_MEC_E_clow.820_tt
+	}
 }
 
 country_event = {
@@ -287,7 +302,10 @@ country_event = {
 			}
 		}
 	}
-	option = { name = ACG_MEC_E_clow.830.a }
+	option {
+		name = ACG_MEC_E_clow.830.a
+		custom_tooltip = ACG_MEC_E_clow.830_tt
+	}
 }
 
 country_event = {
@@ -303,7 +321,10 @@ country_event = {
 			}
 		}
 	}
-	option = { name = ACG_MEC_E_clow.840.a }
+	option {
+		name = ACG_MEC_E_clow.840.a
+		custom_tooltip = ACG_MEC_E_clow.840_tt
+	}
 }
 
 # ------------------------------------------------------------
@@ -322,7 +343,10 @@ country_event = {
 			}
 		}
 	}
-	option = { name = ACG_MEC_E_clow.850.a }
+	option {
+		name = ACG_MEC_E_clow.850.a
+		custom_tooltip = ACG_MEC_E_clow.850_tt
+	}
 }
 
 # ------------------------------------------------------------
@@ -338,7 +362,10 @@ country_event = {
 			clr_country_flag = acg_mec_e_clow_global_cd
 		}
 	}
-	option = { name = ACG_MEC_E_clow.900.a }
+	option {
+		name = ACG_MEC_E_clow.900.a
+		custom_tooltip = ACG_MEC_E_clow.900_tt
+	}
 }
 
 # ------------------------------------------------------------

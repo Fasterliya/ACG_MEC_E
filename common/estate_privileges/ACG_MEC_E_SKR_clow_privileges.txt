@@ -10,7 +10,7 @@
 #
 # 【共同规则】
 #   一牌一特权；牌子由 has_country_flag = acg_mec_e_clow_<card>_held 判定是否在小樱手里。
-#   授予消耗 50 点魔法值（ACG 变量 acg_mana_var）。
+#   授予消耗 50 点魔法值（ACG1 的魔法值资源变量 Mana —— 与 Thecheck_Mana.3 用同一个）。
 #   每张牌 loyalty = -0.10（忠诚均衡点 -10%）。
 #   拔牌冷却统一用 had_country_flag = { flag = ..._cd days = N } 判断，不再排清 cd 事件。
 #
@@ -33,14 +33,14 @@ acg_mec_e_clow_wang = {
 		has_country_flag = acg_mec_e_clow_wang_held
 		NOT = { had_country_flag = { flag = acg_mec_e_clow_wang_cd days = 3650 } }
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_wang_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_wang_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 			set_variable = { which = acg_mec_e_clow_wang_uses value = 3 }
 		}
 	}
@@ -65,14 +65,14 @@ acg_mec_e_clow_gan = {
 		has_country_flag = acg_mec_e_clow_gan_held
 		NOT = { had_country_flag = { flag = acg_mec_e_clow_gan_cd days = 3650 } }
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_gan_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_gan_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 			set_variable = { which = acg_mec_e_clow_gan_uses value = 20 }
 		}
 	}
@@ -100,14 +100,14 @@ acg_mec_e_clow_xiang = {
 	can_select = {
 		has_country_flag = acg_mec_e_clow_xiang_held
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_xiang_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_xiang_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 			country_event = { id = ACG_MEC_E_clow.800 days = 7300 }
 		}
 	}
@@ -127,14 +127,14 @@ acg_mec_e_clow_xiao = {
 		has_country_flag = acg_mec_e_clow_xiao_held
 		NOT = { had_country_flag = { flag = acg_mec_e_clow_xiao_cd days = 3650 } }
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_xiao_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_xiao_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 		}
 	}
 	on_revoked = {
@@ -161,14 +161,14 @@ acg_mec_e_clow_ge = {
 		has_country_flag = acg_mec_e_clow_ge_held
 		NOT = { had_country_flag = { flag = acg_mec_e_clow_ge_cd days = 3650 } }
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_ge_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_ge_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 			country_event = { id = ACG_MEC_E_clow.810 days = 7300 }
 		}
 	}
@@ -193,14 +193,14 @@ acg_mec_e_clow_lei = {
 		has_country_flag = acg_mec_e_clow_lei_held
 		NOT = { had_country_flag = { flag = acg_mec_e_clow_lei_cd days = 1825 } }
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_lei_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_lei_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 		}
 	}
 	on_revoked = {
@@ -223,14 +223,14 @@ acg_mec_e_clow_shi = {
 		has_country_flag = acg_mec_e_clow_shi_held
 		NOT = { had_country_flag = { flag = acg_mec_e_clow_shi_cd days = 3650 } }
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_shi_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_shi_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 		}
 	}
 	on_revoked = {
@@ -258,14 +258,14 @@ acg_mec_e_clow_hua = {
 		has_country_flag = acg_mec_e_clow_hua_held
 		NOT = { had_country_flag = { flag = acg_mec_e_clow_hua_cd days = 3650 } }
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_hua_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_hua_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 			country_event = { id = ACG_MEC_E_clow.820 days = 7300 }
 		}
 	}
@@ -289,14 +289,14 @@ acg_mec_e_clow_qu = {
 		has_country_flag = acg_mec_e_clow_qu_held
 		NOT = { had_country_flag = { flag = acg_mec_e_clow_qu_cd days = 5475 } }
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_qu_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_qu_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 			set_country_flag = acg_mec_e_clow_qu_cd
 			acg_mec_e_clow_qu_effect = yes
 			country_event = { id = ACG_MEC_E_clow.850 days = 1 }
@@ -325,14 +325,14 @@ acg_mec_e_clow_yu = {
 		has_country_flag = acg_mec_e_clow_yu_held
 		NOT = { had_country_flag = { flag = acg_mec_e_clow_yu_cd days = 3650 } }
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_yu_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_yu_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 			country_event = { id = ACG_MEC_E_clow.830 days = 7300 }
 		}
 	}
@@ -360,14 +360,14 @@ acg_mec_e_clow_jing = {
 	can_select = {
 		has_country_flag = acg_mec_e_clow_jing_held
 		variable_arithmetic_trigger = {
-			check_variable = { which = acg_mana_var value = 50 }
+			check_variable = { which = Mana value = 50 }
 		}
 	}
 	is_valid = { has_country_flag = acg_mec_e_clow_jing_held }
 	on_granted = {
 		custom_tooltip = acg_mec_e_clow_jing_grant_tt
 		hidden_effect = {
-			subtract_variable = { which = acg_mana_var value = 50 }
+			subtract_variable = { which = Mana value = 50 }
 			country_event = { id = ACG_MEC_E_clow.840 days = 7300 }
 		}
 	}

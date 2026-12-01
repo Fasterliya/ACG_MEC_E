@@ -12,7 +12,13 @@ acg_mec_e_SKR_mission_slot_1 = {
 
 		trigger = {  } 
 
-		effect = {  } 
+		effect = { 
+			add_prestige = 25
+			# 触发事件「封印之书」
+			# 	主要说明介绍小樱库洛牌的触发机制
+			# 选项1
+			# 	了解
+		 } 
 	}
 
 	acg_mec_e_SKR_mission_1_2 = {
