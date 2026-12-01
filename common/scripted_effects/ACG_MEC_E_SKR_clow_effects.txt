@@ -3,8 +3,8 @@
 #
 # 【作用域约定】
 #   acg_mec_e_clow_spawn_effect         ROOT = SKR（小樱）
-#   acg_mec_e_clow_scatter_one          ROOT = SKR（小樱），参数 CARD / MOD
-#   acg_mec_e_clow_inherit_one          ROOT = 灭国者，FROM = 被灭国者，参数 CARD
+#   acg_mec_e_clow_scatter_one_effect          ROOT = SKR（小樱），参数 CARD / MOD
+#   acg_mec_e_clow_inherit_one_effect          ROOT = 灭国者，FROM = 被灭国者，参数 CARD
 #   acg_mec_e_clow_xiao_effect          ROOT = 小樱
 #   acg_mec_e_clow_ge_effect            ROOT = 小樱
 #   acg_mec_e_clow_shi_effect           ROOT = 小樱
@@ -53,7 +53,7 @@ acg_mec_e_clow_spawn_effect = {
 # 灾难散牌：把一张牌从玩家手里拔掉，转给「欧洲 + 非玩家」的列强
 # 两张牌不会发给同一国（gift_mark），列强不够时清标记重来一轮
 # ------------------------------------------------------------
-acg_mec_e_clow_scatter_one = {
+acg_mec_e_clow_scatter_one_effect = {
 	if = {
 		limit = { has_country_flag = $HELD$ }
 		clr_country_flag = $HELD$
@@ -112,17 +112,17 @@ acg_mec_e_clow_scatter_one = {
 }
 
 acg_mec_e_clow_scatter_effect = {
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_wang_held PRIV = acg_mec_e_clow_wang MOD = acg_mec_e_clow_hold_wang }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_gan_held PRIV = acg_mec_e_clow_gan MOD = acg_mec_e_clow_hold_gan }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_xiang_held PRIV = acg_mec_e_clow_xiang MOD = acg_mec_e_clow_hold_xiang }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_xiao_held PRIV = acg_mec_e_clow_xiao MOD = acg_mec_e_clow_hold_xiao }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_ge_held PRIV = acg_mec_e_clow_ge MOD = acg_mec_e_clow_hold_ge }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_lei_held PRIV = acg_mec_e_clow_lei MOD = acg_mec_e_clow_hold_lei }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_shi_held PRIV = acg_mec_e_clow_shi MOD = acg_mec_e_clow_hold_shi }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_hua_held PRIV = acg_mec_e_clow_hua MOD = acg_mec_e_clow_hold_hua }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_qu_held PRIV = acg_mec_e_clow_qu MOD = acg_mec_e_clow_hold_qu }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_yu_held PRIV = acg_mec_e_clow_yu MOD = acg_mec_e_clow_hold_yu }
-	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_jing_held PRIV = acg_mec_e_clow_jing MOD = acg_mec_e_clow_hold_jing }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_wang_held PRIV = acg_mec_e_clow_wang MOD = acg_mec_e_clow_hold_wang }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_gan_held PRIV = acg_mec_e_clow_gan MOD = acg_mec_e_clow_hold_gan }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_xiang_held PRIV = acg_mec_e_clow_xiang MOD = acg_mec_e_clow_hold_xiang }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_xiao_held PRIV = acg_mec_e_clow_xiao MOD = acg_mec_e_clow_hold_xiao }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_ge_held PRIV = acg_mec_e_clow_ge MOD = acg_mec_e_clow_hold_ge }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_lei_held PRIV = acg_mec_e_clow_lei MOD = acg_mec_e_clow_hold_lei }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_shi_held PRIV = acg_mec_e_clow_shi MOD = acg_mec_e_clow_hold_shi }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_hua_held PRIV = acg_mec_e_clow_hua MOD = acg_mec_e_clow_hold_hua }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_qu_held PRIV = acg_mec_e_clow_qu MOD = acg_mec_e_clow_hold_qu }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_yu_held PRIV = acg_mec_e_clow_yu MOD = acg_mec_e_clow_hold_yu }
+	acg_mec_e_clow_scatter_one_effect = { HELD = acg_mec_e_clow_jing_held PRIV = acg_mec_e_clow_jing MOD = acg_mec_e_clow_hold_jing }
 	every_country = {
 		limit = { has_country_flag = acg_mec_e_clow_gift_mark }
 		clr_country_flag = acg_mec_e_clow_gift_mark
@@ -132,7 +132,7 @@ acg_mec_e_clow_scatter_effect = {
 # ------------------------------------------------------------
 # 灭国继承：ROOT = 灭国者，FROM = 被灭国者
 # ------------------------------------------------------------
-acg_mec_e_clow_inherit_one = {
+acg_mec_e_clow_inherit_one_effect = {
 	if = {
 		limit = { FROM = { has_country_flag = $HELD$ } }
 		FROM = {
@@ -147,17 +147,17 @@ acg_mec_e_clow_inherit_one = {
 }
 
 acg_mec_e_clow_inherit_effect = {
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_wang_held PRIV = acg_mec_e_clow_wang }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_gan_held PRIV = acg_mec_e_clow_gan }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_xiang_held PRIV = acg_mec_e_clow_xiang }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_xiao_held PRIV = acg_mec_e_clow_xiao }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_ge_held PRIV = acg_mec_e_clow_ge }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_lei_held PRIV = acg_mec_e_clow_lei }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_shi_held PRIV = acg_mec_e_clow_shi }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_hua_held PRIV = acg_mec_e_clow_hua }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_qu_held PRIV = acg_mec_e_clow_qu }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_yu_held PRIV = acg_mec_e_clow_yu }
-	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_jing_held PRIV = acg_mec_e_clow_jing }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_wang_held PRIV = acg_mec_e_clow_wang }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_gan_held PRIV = acg_mec_e_clow_gan }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_xiang_held PRIV = acg_mec_e_clow_xiang }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_xiao_held PRIV = acg_mec_e_clow_xiao }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_ge_held PRIV = acg_mec_e_clow_ge }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_lei_held PRIV = acg_mec_e_clow_lei }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_shi_held PRIV = acg_mec_e_clow_shi }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_hua_held PRIV = acg_mec_e_clow_hua }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_qu_held PRIV = acg_mec_e_clow_qu }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_yu_held PRIV = acg_mec_e_clow_yu }
+	acg_mec_e_clow_inherit_one_effect = { HELD = acg_mec_e_clow_jing_held PRIV = acg_mec_e_clow_jing }
 }
 
 # ------------------------------------------------------------
@@ -3669,11 +3669,11 @@ acg_mec_e_clow_take_card_effect = {
 }
 # ============================================================
 # 调试用：一键拿到全部 11 张库洛牌（控制台预览用）
-#   用法一：控制台输入  effect = { acg_mec_e_clow_debug_grant_all = yes }
+#   用法一：控制台输入  effect = { acg_mec_e_clow_debug_grant_all_effect = yes }
 #   用法二：控制台输入  event ACG_MEC_E_clow.999
 # 会同时：置 _held（解锁特权）、置 _spawned（不再随机出世）、清所有冷却、给 9999 魔法值
 # ============================================================
-acg_mec_e_clow_debug_grant_all = {
+acg_mec_e_clow_debug_grant_all_effect = {
 	set_country_flag = acg_mec_e_clow_wang_held
 	set_country_flag = acg_mec_e_clow_gan_held
 	set_country_flag = acg_mec_e_clow_xiang_held
@@ -3716,9 +3716,9 @@ acg_mec_e_clow_debug_grant_all = {
 
 # ============================================================
 # 调试用：清空全部库洛牌（回到「一张都没有」状态）
-#   控制台：effect = { acg_mec_e_clow_debug_clear_all = yes }
+#   控制台：effect = { acg_mec_e_clow_debug_clear_all_effect = yes }
 # ============================================================
-acg_mec_e_clow_debug_clear_all = {
+acg_mec_e_clow_debug_clear_all_effect = {
 	clr_country_flag = acg_mec_e_clow_wang_held
 	clr_country_flag = acg_mec_e_clow_gan_held
 	clr_country_flag = acg_mec_e_clow_xiang_held
