@@ -340,3 +340,19 @@ country_event = {
 	}
 	option = { name = ACG_MEC_E_clow.900.a }
 }
+
+# ------------------------------------------------------------
+# 调试：一键发放全部 11 张库洛牌（控制台 event ACG_MEC_E_clow.999）
+# ------------------------------------------------------------
+country_event = {
+	id = ACG_MEC_E_clow.999
+	title = ACG_MEC_E_clow.999.t
+	desc = ACG_MEC_E_clow.999.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			acg_mec_e_clow_debug_grant_all = yes
+		}
+	}
+	option = { name = ACG_MEC_E_clow.999.a }
+}

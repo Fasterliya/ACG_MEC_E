@@ -3667,3 +3667,79 @@ acg_mec_e_clow_take_card_effect = {
 		set_country_flag = $HELD$
 	}
 }
+# ============================================================
+# 调试用：一键拿到全部 11 张库洛牌（控制台预览用）
+#   用法一：控制台输入  effect = { acg_mec_e_clow_debug_grant_all = yes }
+#   用法二：控制台输入  event ACG_MEC_E_clow.999
+# 会同时：置 _held（解锁特权）、置 _spawned（不再随机出世）、清所有冷却、给 9999 魔法值
+# ============================================================
+acg_mec_e_clow_debug_grant_all = {
+	set_country_flag = acg_mec_e_clow_wang_held
+	set_country_flag = acg_mec_e_clow_gan_held
+	set_country_flag = acg_mec_e_clow_xiang_held
+	set_country_flag = acg_mec_e_clow_xiao_held
+	set_country_flag = acg_mec_e_clow_ge_held
+	set_country_flag = acg_mec_e_clow_lei_held
+	set_country_flag = acg_mec_e_clow_shi_held
+	set_country_flag = acg_mec_e_clow_hua_held
+	set_country_flag = acg_mec_e_clow_qu_held
+	set_country_flag = acg_mec_e_clow_yu_held
+	set_country_flag = acg_mec_e_clow_jing_held
+
+	set_country_flag = acg_mec_e_clow_wang_spawned
+	set_country_flag = acg_mec_e_clow_gan_spawned
+	set_country_flag = acg_mec_e_clow_xiang_spawned
+	set_country_flag = acg_mec_e_clow_xiao_spawned
+	set_country_flag = acg_mec_e_clow_ge_spawned
+	set_country_flag = acg_mec_e_clow_lei_spawned
+	set_country_flag = acg_mec_e_clow_shi_spawned
+	set_country_flag = acg_mec_e_clow_hua_spawned
+	set_country_flag = acg_mec_e_clow_qu_spawned
+	set_country_flag = acg_mec_e_clow_yu_spawned
+	set_country_flag = acg_mec_e_clow_jing_spawned
+
+	clr_country_flag = acg_mec_e_clow_wang_cd
+	clr_country_flag = acg_mec_e_clow_gan_cd
+	clr_country_flag = acg_mec_e_clow_xiang_cd
+	clr_country_flag = acg_mec_e_clow_xiao_cd
+	clr_country_flag = acg_mec_e_clow_ge_cd
+	clr_country_flag = acg_mec_e_clow_lei_cd
+	clr_country_flag = acg_mec_e_clow_shi_cd
+	clr_country_flag = acg_mec_e_clow_hua_cd
+	clr_country_flag = acg_mec_e_clow_qu_cd
+	clr_country_flag = acg_mec_e_clow_yu_cd
+	clr_country_flag = acg_mec_e_clow_jing_cd
+	clr_country_flag = acg_mec_e_clow_global_cd
+
+	set_variable = { which = acg_mana_var value = 9999 }
+}
+
+# ============================================================
+# 调试用：清空全部库洛牌（回到「一张都没有」状态）
+#   控制台：effect = { acg_mec_e_clow_debug_clear_all = yes }
+# ============================================================
+acg_mec_e_clow_debug_clear_all = {
+	clr_country_flag = acg_mec_e_clow_wang_held
+	clr_country_flag = acg_mec_e_clow_gan_held
+	clr_country_flag = acg_mec_e_clow_xiang_held
+	clr_country_flag = acg_mec_e_clow_xiao_held
+	clr_country_flag = acg_mec_e_clow_ge_held
+	clr_country_flag = acg_mec_e_clow_lei_held
+	clr_country_flag = acg_mec_e_clow_shi_held
+	clr_country_flag = acg_mec_e_clow_hua_held
+	clr_country_flag = acg_mec_e_clow_qu_held
+	clr_country_flag = acg_mec_e_clow_yu_held
+	clr_country_flag = acg_mec_e_clow_jing_held
+
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_wang } remove_estate_privilege = acg_mec_e_clow_wang }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_gan } remove_estate_privilege = acg_mec_e_clow_gan }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_xiang } remove_estate_privilege = acg_mec_e_clow_xiang }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_xiao } remove_estate_privilege = acg_mec_e_clow_xiao }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_ge } remove_estate_privilege = acg_mec_e_clow_ge }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_lei } remove_estate_privilege = acg_mec_e_clow_lei }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_shi } remove_estate_privilege = acg_mec_e_clow_shi }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_hua } remove_estate_privilege = acg_mec_e_clow_hua }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_qu } remove_estate_privilege = acg_mec_e_clow_qu }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_yu } remove_estate_privilege = acg_mec_e_clow_yu }
+	if = { limit = { has_estate_privilege = acg_mec_e_clow_jing } remove_estate_privilege = acg_mec_e_clow_jing }
+}
