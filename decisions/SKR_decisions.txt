@@ -1,197 +1,198 @@
-country_decisions = {
+### DISABLED 2026-12-01 - SKR card system reset in progress. Original content kept below as commented tombstone.
+# country_decisions = {
 
-	skr_use_card_decision = {
-		potential = {
-			tag = SKR
-			has_country_flag = skr_card_system_active
-		}
-		allow = {
-			always = yes
-		}
-		effect = {
-			country_event = { id = ACG_MEC_E_skr_card_events.100 }
-		}
-		ai_will_do = {
-			factor = 0
-		}
-	}
+# 	skr_use_card_decision = {
+# 		potential = {
+# 			tag = SKR
+# 			has_country_flag = skr_card_system_active
+# 		}
+# 		allow = {
+# 			always = yes
+# 		}
+# 		effect = {
+# 			country_event = { id = ACG_MEC_E_skr_card_events.100 }
+# 		}
+# 		ai_will_do = {
+# 			factor = 0
+# 		}
+# 	}
 
-	skr_card_album_decision = {
-		potential = {
-			tag = SKR
-			has_country_flag = skr_card_system_active
-		}
-		allow = {
-			always = yes
-		}
-		effect = {
-			country_event = { id = ACG_MEC_E_skr_card_events.200 }
-		}
-		ai_will_do = {
-			factor = 0
-		}
-	}
+# 	skr_card_album_decision = {
+# 		potential = {
+# 			tag = SKR
+# 			has_country_flag = skr_card_system_active
+# 		}
+# 		allow = {
+# 			always = yes
+# 		}
+# 		effect = {
+# 			country_event = { id = ACG_MEC_E_skr_card_events.200 }
+# 		}
+# 		ai_will_do = {
+# 			factor = 0
+# 		}
+# 	}
 
-	skr_sakura_transmute_decision = {
-		potential = {
-			tag = SKR
-			has_country_flag = skr_sakura_cards_unlocked
-			NOT = { has_country_flag = skr_cards_transmuted }
-		}
-		allow = {
-			is_at_war = no
-			has_country_flag = skr_card_windy_captured
-			has_country_flag = skr_card_fly_captured
-			has_country_flag = skr_card_watery_captured
-			has_country_flag = skr_card_firey_captured
-			has_country_flag = skr_card_earthy_captured
-			has_country_flag = skr_card_thunder_captured
-			has_country_flag = skr_card_sword_captured
-			has_country_flag = skr_card_shield_captured
-			has_country_flag = skr_card_light_captured
-			has_country_flag = skr_card_dark_captured
-			has_country_flag = skr_card_create_captured
-			has_country_flag = skr_card_erase_captured
-		}
-		effect = {
-			country_event = { id = ACG_MEC_E_skr_card_events.52 }
-		}
-		ai_will_do = {
-			factor = 0
-		}
-	}
+# 	skr_sakura_transmute_decision = {
+# 		potential = {
+# 			tag = SKR
+# 			has_country_flag = skr_sakura_cards_unlocked
+# 			NOT = { has_country_flag = skr_cards_transmuted }
+# 		}
+# 		allow = {
+# 			is_at_war = no
+# 			has_country_flag = skr_card_windy_captured
+# 			has_country_flag = skr_card_fly_captured
+# 			has_country_flag = skr_card_watery_captured
+# 			has_country_flag = skr_card_firey_captured
+# 			has_country_flag = skr_card_earthy_captured
+# 			has_country_flag = skr_card_thunder_captured
+# 			has_country_flag = skr_card_sword_captured
+# 			has_country_flag = skr_card_shield_captured
+# 			has_country_flag = skr_card_light_captured
+# 			has_country_flag = skr_card_dark_captured
+# 			has_country_flag = skr_card_create_captured
+# 			has_country_flag = skr_card_erase_captured
+# 		}
+# 		effect = {
+# 			country_event = { id = ACG_MEC_E_skr_card_events.52 }
+# 		}
+# 		ai_will_do = {
+# 			factor = 0
+# 		}
+# 	}
 
-	skr_judgment_retry_decision = {
-		potential = {
-			tag = SKR
-			has_country_flag = skr_judgment_failed
-		}
-		allow = {
-			is_at_war = no
-		}
-		effect = {
-			country_event = { id = ACG_MEC_E_skr_card_events.51 }
-		}
-		ai_will_do = {
-			factor = 0
-		}
-	}
+# 	skr_judgment_retry_decision = {
+# 		potential = {
+# 			tag = SKR
+# 			has_country_flag = skr_judgment_failed
+# 		}
+# 		allow = {
+# 			is_at_war = no
+# 		}
+# 		effect = {
+# 			country_event = { id = ACG_MEC_E_skr_card_events.51 }
+# 		}
+# 		ai_will_do = {
+# 			factor = 0
+# 		}
+# 	}
 
-	skr_search_disturbance_decision = {
-		potential = {
-			tag = SKR
-			has_country_flag = skr_card_system_active
-		}
-		allow = {
-			is_at_war = no
-		}
-		effect = {
-			clr_country_flag = skr_card_windy_manifested
-			clr_country_flag = skr_card_fly_manifested
-			clr_country_flag = skr_card_watery_manifested
-			clr_country_flag = skr_card_firey_manifested
-			clr_country_flag = skr_card_earthy_manifested
-			clr_country_flag = skr_card_thunder_manifested
-			clr_country_flag = skr_card_sword_manifested
-			clr_country_flag = skr_card_shield_manifested
-			clr_country_flag = skr_card_light_manifested
-			clr_country_flag = skr_card_dark_manifested
-			clr_country_flag = skr_card_create_manifested
-			clr_country_flag = skr_card_erase_manifested
-			clr_country_flag = skr_card_gale_manifested
-			clr_country_flag = skr_card_siege_manifested
-			clr_country_flag = skr_card_aqua_manifested
-			clr_country_flag = skr_card_action_manifested
-			clr_country_flag = skr_card_record_manifested
-			clr_country_flag = skr_card_flight_manifested
-			clr_country_flag = skr_card_blaze_manifested
-			clr_country_flag = skr_card_repair_manifested
-			random_list = {
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_windy_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.30 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_fly_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.31 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_watery_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.32 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_firey_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.33 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_earthy_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.34 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_thunder_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.35 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_sword_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.36 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_shield_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.37 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_light_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.38 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_dark_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.39 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_create_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.40 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_erase_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.41 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_gale_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.71 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_siege_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.72 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_aqua_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.73 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_action_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.74 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_record_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.75 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_flight_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.76 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_blaze_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.77 }
-				}
-				10 = {
-					modifier = { factor = 0 limit = { has_country_flag = skr_card_repair_captured } }
-					country_event = { id = ACG_MEC_E_skr_card_events.78 }
-				}
-			}
-		}
-		ai_will_do = {
-			factor = 0
-		}
-	}
+# 	skr_search_disturbance_decision = {
+# 		potential = {
+# 			tag = SKR
+# 			has_country_flag = skr_card_system_active
+# 		}
+# 		allow = {
+# 			is_at_war = no
+# 		}
+# 		effect = {
+# 			clr_country_flag = skr_card_windy_manifested
+# 			clr_country_flag = skr_card_fly_manifested
+# 			clr_country_flag = skr_card_watery_manifested
+# 			clr_country_flag = skr_card_firey_manifested
+# 			clr_country_flag = skr_card_earthy_manifested
+# 			clr_country_flag = skr_card_thunder_manifested
+# 			clr_country_flag = skr_card_sword_manifested
+# 			clr_country_flag = skr_card_shield_manifested
+# 			clr_country_flag = skr_card_light_manifested
+# 			clr_country_flag = skr_card_dark_manifested
+# 			clr_country_flag = skr_card_create_manifested
+# 			clr_country_flag = skr_card_erase_manifested
+# 			clr_country_flag = skr_card_gale_manifested
+# 			clr_country_flag = skr_card_siege_manifested
+# 			clr_country_flag = skr_card_aqua_manifested
+# 			clr_country_flag = skr_card_action_manifested
+# 			clr_country_flag = skr_card_record_manifested
+# 			clr_country_flag = skr_card_flight_manifested
+# 			clr_country_flag = skr_card_blaze_manifested
+# 			clr_country_flag = skr_card_repair_manifested
+# 			random_list = {
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_windy_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.30 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_fly_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.31 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_watery_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.32 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_firey_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.33 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_earthy_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.34 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_thunder_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.35 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_sword_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.36 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_shield_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.37 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_light_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.38 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_dark_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.39 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_create_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.40 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_erase_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.41 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_gale_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.71 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_siege_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.72 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_aqua_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.73 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_action_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.74 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_record_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.75 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_flight_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.76 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_blaze_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.77 }
+# 				}
+# 				10 = {
+# 					modifier = { factor = 0 limit = { has_country_flag = skr_card_repair_captured } }
+# 					country_event = { id = ACG_MEC_E_skr_card_events.78 }
+# 				}
+# 			}
+# 		}
+# 		ai_will_do = {
+# 			factor = 0
+# 		}
+# 	}
 
-}
+# }
