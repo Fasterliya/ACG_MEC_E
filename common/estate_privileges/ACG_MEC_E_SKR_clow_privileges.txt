@@ -1,0 +1,378 @@
+# ============================================================
+# 小樱 SKR：库洛牌阶层 · 11 张牌的特权定义
+#
+# 【设计依据】_workbench\库洛牌_第一部分_文件级施工文档.md / 第二部分 / 第三部分代码草案 v4
+# 【写法依据】
+#   VANILLA4\common\estate_privileges\02_noble_privileges.txt:1-45   字段实例
+#   VANILLA4\common\estate_privileges\03_burgher_privileges.txt:413 / :826   on_granted/on_revoked 里
+#                                                                    custom_tooltip + 实际效果的写法
+#   index\08-文本风格.md                                              tooltip 文本规范
+#
+# 【共同规则】
+#   一牌一特权；牌子由 has_country_flag = acg_mec_e_clow_<card>_held 判定是否在小樱手里。
+#   授予消耗 50 点魔法值（ACG 变量 acg_mana_var）。
+#   每张牌 loyalty = -0.10（忠诚均衡点 -10%）。
+#   拔牌冷却统一用 had_country_flag = { flag = ..._cd days = N } 判断，不再排清 cd 事件。
+#
+# 【tooltip 约定】
+#   授予 / 撤销的实际效果一律包进 hidden_effect，只留一条 custom_tooltip 给玩家看，
+#   避免特权面板里散落一堆 effect 行。tooltip 文本见 decode_localisation\
+#   ACG_MEC_E_SKR_clow_l_english.yml 的 ### CUSTOM_TOOLTIP 分区。
+# ============================================================
+
+# ------------------------------------------------------------
+# 王牌 The King：触发型，3 次外交附庸，威望 +1
+# ------------------------------------------------------------
+acg_mec_e_clow_wang = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	benefits = {
+		prestige = 1
+	}
+	can_select = {
+		has_country_flag = acg_mec_e_clow_wang_held
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_wang_cd days = 3650 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_wang_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_wang_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+			set_variable = { which = acg_mec_e_clow_wang_uses value = 3 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_wang_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_wang_cd
+			set_variable = { which = acg_mec_e_clow_wang_uses value = 0 }
+		}
+	}
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 甘牌 The Sweet：触发型，20 次发展额外 +1 对应发展度
+# ------------------------------------------------------------
+acg_mec_e_clow_gan = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	can_select = {
+		has_country_flag = acg_mec_e_clow_gan_held
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_gan_cd days = 3650 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_gan_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_gan_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+			set_variable = { which = acg_mec_e_clow_gan_uses value = 20 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_gan_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_gan_cd
+			set_variable = { which = acg_mec_e_clow_gan_uses value = 0 }
+		}
+	}
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 翔牌 The Fly：持续型 20 年，移动速度 +10%、陆军操练效率 +50%
+# ------------------------------------------------------------
+acg_mec_e_clow_xiang = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	benefits = {
+		movement_speed = 0.10
+		army_drill_gain = 0.50
+	}
+	can_select = {
+		has_country_flag = acg_mec_e_clow_xiang_held
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_xiang_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_xiang_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+			country_event = { id = ACG_MEC_E_clow.800 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_xiang_revoke_tt
+	}
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 消牌 The Erase：主动型，撤牌时全局 AE -50、所有间谍网清零
+# ------------------------------------------------------------
+acg_mec_e_clow_xiao = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	can_select = {
+		has_country_flag = acg_mec_e_clow_xiao_held
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_xiao_cd days = 3650 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_xiao_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_xiao_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_xiao_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_xiao_cd
+			acg_mec_e_clow_xiao_effect = yes
+		}
+	}
+	cooldown_years = 5
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 歌牌 The Song：持续型 + 撤牌按与初音未来关系五档发教廷影响力
+# ------------------------------------------------------------
+acg_mec_e_clow_ge = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	benefits = {
+		diplomatic_reputation = 2
+	}
+	can_select = {
+		has_country_flag = acg_mec_e_clow_ge_held
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_ge_cd days = 3650 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_ge_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_ge_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+			country_event = { id = ACG_MEC_E_clow.810 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_ge_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_ge_cd
+			acg_mec_e_clow_ge_effect = yes
+		}
+	}
+	cooldown_years = 5
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 雷牌 The Thunder：触发型，被宣战时由 declarewar 钩子触发，触发即拔，cd 5 年
+# ------------------------------------------------------------
+acg_mec_e_clow_lei = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	can_select = {
+		has_country_flag = acg_mec_e_clow_lei_held
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_lei_cd days = 1825 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_lei_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_lei_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_lei_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_lei_cd
+		}
+	}
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 矢牌 The Arrow：主动型，撤牌时按教廷影响力换 5 场战斗的步战/士气打击
+# ------------------------------------------------------------
+acg_mec_e_clow_shi = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	can_select = {
+		has_country_flag = acg_mec_e_clow_shi_held
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_shi_cd days = 3650 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_shi_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_shi_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_shi_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_shi_cd
+			acg_mec_e_clow_shi_effect = yes
+		}
+	}
+	cooldown_years = 5
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 花牌 The Flower：持续型 20 年，发展成本 -10%、厌战 -0.10；开战时被拔，cd 10 年
+# ------------------------------------------------------------
+acg_mec_e_clow_hua = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	benefits = {
+		development_cost = -0.10
+		war_exhaustion = -0.10
+	}
+	can_select = {
+		has_country_flag = acg_mec_e_clow_hua_held
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_hua_cd days = 3650 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_hua_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_hua_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+			country_event = { id = ACG_MEC_E_clow.820 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_hua_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_hua_cd
+		}
+	}
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 驱牌 The Dash：触发型，授予即立刻结算一次周期魔法，次日隐藏事件拔牌，cd 15 年
+# ------------------------------------------------------------
+acg_mec_e_clow_qu = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	can_select = {
+		has_country_flag = acg_mec_e_clow_qu_held
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_qu_cd days = 5475 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_qu_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_qu_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+			set_country_flag = acg_mec_e_clow_qu_cd
+			acg_mec_e_clow_qu_effect = yes
+			country_event = { id = ACG_MEC_E_clow.850 days = 1 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_qu_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_qu_cd
+		}
+	}
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 雨牌 The Rain：持续型 + 撤牌按帝国权威给神罗成员国三系点数
+# ------------------------------------------------------------
+acg_mec_e_clow_yu = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	benefits = {
+		imperial_authority = 0.5
+	}
+	can_select = {
+		has_country_flag = acg_mec_e_clow_yu_held
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_yu_cd days = 3650 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_yu_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_yu_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+			country_event = { id = ACG_MEC_E_clow.830 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_yu_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_yu_cd
+			acg_mec_e_clow_yu_effect = yes
+		}
+	}
+	cooldown_years = 5
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 镜牌 The Mirror：持续型 20 年，陆军士气 +15%、冲击伤害 +10%
+# ------------------------------------------------------------
+acg_mec_e_clow_jing = {
+	icon = privilege_empty_throne
+	loyalty = -0.10
+	benefits = {
+		land_morale = 0.15
+		shock_damage = 0.10
+	}
+	can_select = {
+		has_country_flag = acg_mec_e_clow_jing_held
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mana_var value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_jing_held }
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_jing_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = acg_mana_var value = 50 }
+			country_event = { id = ACG_MEC_E_clow.840 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_jing_revoke_tt
+	}
+	ai_will_do = { factor = 1 }
+}

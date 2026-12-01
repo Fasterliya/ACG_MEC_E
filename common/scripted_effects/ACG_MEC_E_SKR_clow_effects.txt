@@ -1,0 +1,3669 @@
+# ============================================================
+# 小樱 SKR：库洛牌 · 脚本效果
+#
+# 【作用域约定】
+#   acg_mec_e_clow_spawn_effect         ROOT = SKR（小樱）
+#   acg_mec_e_clow_scatter_one          ROOT = SKR（小樱），参数 CARD / MOD
+#   acg_mec_e_clow_inherit_one          ROOT = 灭国者，FROM = 被灭国者，参数 CARD
+#   acg_mec_e_clow_xiao_effect          ROOT = 小樱
+#   acg_mec_e_clow_ge_effect            ROOT = 小樱
+#   acg_mec_e_clow_shi_effect           ROOT = 小樱
+#   acg_mec_e_clow_battle_effect        战斗 on_action（ROOT = 该场战斗的胜者/败者）
+#   acg_mec_e_clow_qu_effect            ROOT = 小樱
+#   acg_mec_e_clow_yu_effect            ROOT = 小樱
+#   acg_mec_e_clow_war_declared_effect  declarewar 的 effect（ROOT = 宣战国，FROM = 被宣战国）
+#
+# 【参考】kb\04-script-patterns-pitfalls.md
+# ============================================================
+
+# ------------------------------------------------------------
+# 出牌：随机一个「欧洲 + 视野内 + 非小樱 + 未出世」的国家持有该牌修正
+# 参数：SPAWNED = 该牌的「已出世」flag（如 acg_mec_e_clow_gan_spawned）
+#       MOD     = 对应持有修正
+# 注意：参数一律传「完整名字」，不做前缀拼接（拼接在 EU4 参数替换里不可靠）
+# ------------------------------------------------------------
+acg_mec_e_clow_spawn_effect = {
+	if = {
+		limit = {
+			any_country = {
+				capital_scope = { continent = europe }
+				NOT = { tag = ROOT }
+				NOT = { has_country_flag = $SPAWNED$ }
+			}
+		}
+		random_country = {
+			limit = {
+				capital_scope = { continent = europe }
+				NOT = { tag = ROOT }
+				NOT = { has_country_flag = $SPAWNED$ }
+			}
+			set_country_flag = $SPAWNED$
+			add_country_modifier = { name = $MOD$ duration = -1 }
+		}
+		# 全局唯一 + 全局冷却（25 年由 900 号事件清）
+		ROOT = {
+			set_country_flag = $SPAWNED$
+			set_country_flag = acg_mec_e_clow_global_cd
+			country_event = { id = ACG_MEC_E_clow.900 days = 9125 }
+		}
+	}
+}
+
+# ------------------------------------------------------------
+# 灾难散牌：把一张牌从玩家手里拔掉，转给「欧洲 + 非玩家」的列强
+# 两张牌不会发给同一国（gift_mark），列强不够时清标记重来一轮
+# ------------------------------------------------------------
+acg_mec_e_clow_scatter_one = {
+	if = {
+		limit = { has_country_flag = $HELD$ }
+		clr_country_flag = $HELD$
+		if = {
+			limit = { has_estate_privilege = $PRIV$ }
+			remove_estate_privilege = $PRIV$
+		}
+		if = {
+			limit = {
+				any_country = {
+					capital_scope = { continent = europe }
+					NOT = { tag = ROOT }
+					ai = yes
+					is_great_power = yes
+					NOT = { has_country_flag = acg_mec_e_clow_gift_mark }
+				}
+			}
+			random_country = {
+				limit = {
+					capital_scope = { continent = europe }
+					NOT = { tag = ROOT }
+					ai = yes
+					is_great_power = yes
+					NOT = { has_country_flag = acg_mec_e_clow_gift_mark }
+				}
+				add_country_modifier = { name = $MOD$ duration = -1 }
+				set_country_flag = acg_mec_e_clow_gift_mark
+			}
+		}
+		else_if = {
+			limit = {
+				any_country = {
+					capital_scope = { continent = europe }
+					NOT = { tag = ROOT }
+					ai = yes
+					is_great_power = yes
+				}
+			}
+			every_country = {
+				limit = { has_country_flag = acg_mec_e_clow_gift_mark }
+				clr_country_flag = acg_mec_e_clow_gift_mark
+			}
+			random_country = {
+				limit = {
+					capital_scope = { continent = europe }
+					NOT = { tag = ROOT }
+					ai = yes
+					is_great_power = yes
+					NOT = { has_country_flag = acg_mec_e_clow_gift_mark }
+				}
+				add_country_modifier = { name = $MOD$ duration = -1 }
+				set_country_flag = acg_mec_e_clow_gift_mark
+			}
+		}
+	}
+}
+
+acg_mec_e_clow_scatter_effect = {
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_wang_held PRIV = acg_mec_e_clow_wang MOD = acg_mec_e_clow_hold_wang }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_gan_held PRIV = acg_mec_e_clow_gan MOD = acg_mec_e_clow_hold_gan }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_xiang_held PRIV = acg_mec_e_clow_xiang MOD = acg_mec_e_clow_hold_xiang }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_xiao_held PRIV = acg_mec_e_clow_xiao MOD = acg_mec_e_clow_hold_xiao }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_ge_held PRIV = acg_mec_e_clow_ge MOD = acg_mec_e_clow_hold_ge }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_lei_held PRIV = acg_mec_e_clow_lei MOD = acg_mec_e_clow_hold_lei }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_shi_held PRIV = acg_mec_e_clow_shi MOD = acg_mec_e_clow_hold_shi }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_hua_held PRIV = acg_mec_e_clow_hua MOD = acg_mec_e_clow_hold_hua }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_qu_held PRIV = acg_mec_e_clow_qu MOD = acg_mec_e_clow_hold_qu }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_yu_held PRIV = acg_mec_e_clow_yu MOD = acg_mec_e_clow_hold_yu }
+	acg_mec_e_clow_scatter_one = { HELD = acg_mec_e_clow_jing_held PRIV = acg_mec_e_clow_jing MOD = acg_mec_e_clow_hold_jing }
+	every_country = {
+		limit = { has_country_flag = acg_mec_e_clow_gift_mark }
+		clr_country_flag = acg_mec_e_clow_gift_mark
+	}
+}
+
+# ------------------------------------------------------------
+# 灭国继承：ROOT = 灭国者，FROM = 被灭国者
+# ------------------------------------------------------------
+acg_mec_e_clow_inherit_one = {
+	if = {
+		limit = { FROM = { has_country_flag = $HELD$ } }
+		FROM = {
+			clr_country_flag = $HELD$
+			if = {
+				limit = { has_estate_privilege = $PRIV$ }
+				remove_estate_privilege = $PRIV$
+			}
+		}
+		set_country_flag = $HELD$
+	}
+}
+
+acg_mec_e_clow_inherit_effect = {
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_wang_held PRIV = acg_mec_e_clow_wang }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_gan_held PRIV = acg_mec_e_clow_gan }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_xiang_held PRIV = acg_mec_e_clow_xiang }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_xiao_held PRIV = acg_mec_e_clow_xiao }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_ge_held PRIV = acg_mec_e_clow_ge }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_lei_held PRIV = acg_mec_e_clow_lei }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_shi_held PRIV = acg_mec_e_clow_shi }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_hua_held PRIV = acg_mec_e_clow_hua }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_qu_held PRIV = acg_mec_e_clow_qu }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_yu_held PRIV = acg_mec_e_clow_yu }
+	acg_mec_e_clow_inherit_one = { HELD = acg_mec_e_clow_jing_held PRIV = acg_mec_e_clow_jing }
+}
+
+# ------------------------------------------------------------
+# 消牌：撤牌瞬间，所有国家对小樱的 AE -50，所有国家在小樱身上的间谍网清零
+# ------------------------------------------------------------
+acg_mec_e_clow_xiao_effect = {
+	every_country = {
+		limit = { NOT = { tag = ROOT } }
+		add_aggressive_expansion = {
+			who = ROOT
+			value = -50
+			apply_calc = no
+		}
+		add_spy_network_in = {
+			who = ROOT
+			value = -100
+		}
+	}
+}
+
+# ------------------------------------------------------------
+# 歌牌：撤牌瞬间按与初音未来（HTS）的关系五档发教廷影响力
+# 20 / 50 / 100 / 150 / 200 五档 → 10 / 25 / 50 / 75 / 100
+# 若 HTS 是小樱的属国，额外 +20
+# ------------------------------------------------------------
+acg_mec_e_clow_ge_effect = {
+	if = {
+		limit = { has_opinion = { who = HTS value = 200 } }
+		add_papal_influence = 100
+	}
+	else_if = {
+		limit = { has_opinion = { who = HTS value = 150 } }
+		add_papal_influence = 75
+	}
+	else_if = {
+		limit = { has_opinion = { who = HTS value = 100 } }
+		add_papal_influence = 50
+	}
+	else_if = {
+		limit = { has_opinion = { who = HTS value = 50 } }
+		add_papal_influence = 25
+	}
+	else_if = {
+		limit = { has_opinion = { who = HTS value = 20 } }
+		add_papal_influence = 10
+	}
+	if = {
+		limit = { HTS = { is_subject_of = ROOT } }
+		add_papal_influence = 20
+	}
+}
+
+# ------------------------------------------------------------
+# 矢牌：撤牌瞬间按教廷影响力换成 5 场战斗的临时战力
+# 200 档枚举见本文件末尾（acg_mec_e_clow_shi_effect / acg_mec_e_clow_shi_clear_effect）
+# 战斗结算：赢/输两个 on_action 都挂，只看自己身上有没有那条临时修正
+# ------------------------------------------------------------
+acg_mec_e_clow_battle_effect = {
+	# 只有身上还挂着 5 场倒计时才处理；赢了输了都算一场
+	if = {
+		limit = { check_variable = { which = acg_mec_e_clow_shi_battles value = 1 } }
+		subtract_variable = { which = acg_mec_e_clow_shi_battles value = 1 }
+		if = {
+			limit = { NOT = { check_variable = { which = acg_mec_e_clow_shi_battles value = 1 } } }
+			acg_mec_e_clow_shi_clear_effect = yes
+			set_variable = { which = acg_mec_e_clow_shi_battles value = 0 }
+		}
+	}
+}
+
+# ------------------------------------------------------------
+# 驱牌：授予即额外结算一次周期魔法（ACK 的 pulse_mana_get_modifier）
+# ------------------------------------------------------------
+acg_mec_e_clow_qu_effect = {
+	export_to_variable = {
+		which = acg_mec_e_clow_tmp
+		value = modifier:pulse_mana_get_modifier
+	}
+	change_variable = {
+		which = acg_mana_var
+		which = acg_mec_e_clow_tmp
+	}
+}
+
+# ------------------------------------------------------------
+# 宣战钩子：declarewar 的 effect 末尾调用
+#   FROM = 被宣战国。若 FROM 有雷牌，则进攻方全体吃「雷击」事件并拔雷牌
+#   若 FROM 有花牌，则拔花牌并进 10 年冷却
+# ------------------------------------------------------------
+acg_mec_e_clow_war_declared_effect = {
+	if = {
+		limit = { FROM = { has_estate_privilege = acg_mec_e_clow_lei } }
+		FROM = {
+			hidden_effect = {
+				remove_estate_privilege = acg_mec_e_clow_lei
+				set_country_flag = acg_mec_e_clow_lei_cd
+			}
+		}
+		every_country = {
+			limit = {
+				is_in_war = {
+					attacker_leader = ROOT
+					defender_leader = FROM
+				}
+			}
+			country_event = { id = ACG_MEC_E_clow.200 }
+		}
+	}
+	if = {
+		limit = { FROM = { has_estate_privilege = acg_mec_e_clow_hua } }
+		FROM = {
+			remove_estate_privilege = acg_mec_e_clow_hua
+			set_country_flag = acg_mec_e_clow_hua_cd
+		}
+	}
+}
+
+# ------------------------------------------------------------
+# 矢牌：200 档（由脚本生成，勿手改单条）
+# ------------------------------------------------------------
+acg_mec_e_clow_shi_effect = {
+	if = {
+		limit = { papal_influence = 200 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m200 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 199 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m199 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 198 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m198 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 197 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m197 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 196 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m196 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 195 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m195 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 194 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m194 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 193 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m193 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 192 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m192 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 191 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m191 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 190 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m190 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 189 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m189 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 188 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m188 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 187 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m187 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 186 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m186 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 185 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m185 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 184 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m184 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 183 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m183 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 182 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m182 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 181 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m181 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 180 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m180 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 179 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m179 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 178 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m178 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 177 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m177 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 176 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m176 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 175 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m175 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 174 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m174 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 173 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m173 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 172 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m172 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 171 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m171 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 170 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m170 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 169 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m169 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 168 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m168 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 167 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m167 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 166 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m166 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 165 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m165 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 164 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m164 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 163 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m163 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 162 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m162 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 161 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m161 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 160 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m160 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 159 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m159 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 158 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m158 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 157 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m157 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 156 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m156 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 155 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m155 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 154 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m154 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 153 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m153 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 152 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m152 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 151 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m151 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 150 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m150 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 149 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m149 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 148 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m148 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 147 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m147 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 146 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m146 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 145 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m145 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 144 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m144 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 143 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m143 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 142 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m142 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 141 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m141 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 140 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m140 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 139 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m139 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 138 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m138 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 137 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m137 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 136 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m136 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 135 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m135 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 134 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m134 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 133 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m133 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 132 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m132 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 131 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m131 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 130 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m130 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 129 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m129 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 128 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m128 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 127 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m127 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 126 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m126 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 125 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m125 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 124 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m124 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 123 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m123 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 122 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m122 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 121 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m121 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 120 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m120 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 119 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m119 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 118 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m118 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 117 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m117 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 116 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m116 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 115 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m115 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 114 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m114 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 113 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m113 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 112 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m112 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 111 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m111 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 110 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m110 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 109 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m109 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 108 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m108 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 107 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m107 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 106 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m106 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 105 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m105 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 104 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m104 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 103 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m103 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 102 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m102 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 101 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m101 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 100 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m100 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 99 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m99 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 98 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m98 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 97 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m97 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 96 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m96 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 95 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m95 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 94 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m94 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 93 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m93 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 92 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m92 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 91 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m91 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 90 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m90 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 89 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m89 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 88 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m88 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 87 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m87 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 86 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m86 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 85 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m85 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 84 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m84 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 83 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m83 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 82 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m82 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 81 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m81 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 80 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m80 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 79 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m79 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 78 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m78 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 77 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m77 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 76 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m76 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 75 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m75 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 74 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m74 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 73 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m73 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 72 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m72 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 71 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m71 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 70 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m70 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 69 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m69 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 68 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m68 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 67 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m67 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 66 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m66 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 65 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m65 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 64 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m64 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 63 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m63 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 62 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m62 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 61 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m61 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 60 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m60 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 59 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m59 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 58 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m58 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 57 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m57 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 56 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m56 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 55 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m55 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 54 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m54 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 53 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m53 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 52 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m52 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 51 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m51 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 50 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m50 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 49 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m49 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 48 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m48 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 47 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m47 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 46 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m46 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 45 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m45 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 44 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m44 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 43 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m43 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 42 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m42 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 41 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m41 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 40 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m40 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 39 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m39 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 38 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m38 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 37 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m37 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 36 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m36 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 35 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m35 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 34 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m34 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 33 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m33 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 32 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m32 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 31 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m31 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 30 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m30 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 29 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m29 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 28 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m28 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 27 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m27 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 26 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m26 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 25 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m25 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 24 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m24 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 23 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m23 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 22 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m22 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 21 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m21 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 20 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m20 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 19 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m19 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 18 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m18 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 17 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m17 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 16 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m16 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 15 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m15 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 14 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m14 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 13 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m13 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 12 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m12 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 11 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m11 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 10 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m10 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 9 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m9 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 8 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m8 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 7 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m7 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 6 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m6 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 5 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m5 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 4 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m4 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 3 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m3 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 2 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m2 duration = -1 }
+	}
+	else_if = {
+		limit = { papal_influence = 1 }
+		add_country_modifier = { name = acg_mec_e_clow_shi_m1 duration = -1 }
+	}
+	add_papal_influence = -200
+	set_variable = { which = acg_mec_e_clow_shi_battles value = 5 }
+}
+
+acg_mec_e_clow_shi_clear_effect = {
+	remove_country_modifier = acg_mec_e_clow_shi_m1
+	remove_country_modifier = acg_mec_e_clow_shi_m2
+	remove_country_modifier = acg_mec_e_clow_shi_m3
+	remove_country_modifier = acg_mec_e_clow_shi_m4
+	remove_country_modifier = acg_mec_e_clow_shi_m5
+	remove_country_modifier = acg_mec_e_clow_shi_m6
+	remove_country_modifier = acg_mec_e_clow_shi_m7
+	remove_country_modifier = acg_mec_e_clow_shi_m8
+	remove_country_modifier = acg_mec_e_clow_shi_m9
+	remove_country_modifier = acg_mec_e_clow_shi_m10
+	remove_country_modifier = acg_mec_e_clow_shi_m11
+	remove_country_modifier = acg_mec_e_clow_shi_m12
+	remove_country_modifier = acg_mec_e_clow_shi_m13
+	remove_country_modifier = acg_mec_e_clow_shi_m14
+	remove_country_modifier = acg_mec_e_clow_shi_m15
+	remove_country_modifier = acg_mec_e_clow_shi_m16
+	remove_country_modifier = acg_mec_e_clow_shi_m17
+	remove_country_modifier = acg_mec_e_clow_shi_m18
+	remove_country_modifier = acg_mec_e_clow_shi_m19
+	remove_country_modifier = acg_mec_e_clow_shi_m20
+	remove_country_modifier = acg_mec_e_clow_shi_m21
+	remove_country_modifier = acg_mec_e_clow_shi_m22
+	remove_country_modifier = acg_mec_e_clow_shi_m23
+	remove_country_modifier = acg_mec_e_clow_shi_m24
+	remove_country_modifier = acg_mec_e_clow_shi_m25
+	remove_country_modifier = acg_mec_e_clow_shi_m26
+	remove_country_modifier = acg_mec_e_clow_shi_m27
+	remove_country_modifier = acg_mec_e_clow_shi_m28
+	remove_country_modifier = acg_mec_e_clow_shi_m29
+	remove_country_modifier = acg_mec_e_clow_shi_m30
+	remove_country_modifier = acg_mec_e_clow_shi_m31
+	remove_country_modifier = acg_mec_e_clow_shi_m32
+	remove_country_modifier = acg_mec_e_clow_shi_m33
+	remove_country_modifier = acg_mec_e_clow_shi_m34
+	remove_country_modifier = acg_mec_e_clow_shi_m35
+	remove_country_modifier = acg_mec_e_clow_shi_m36
+	remove_country_modifier = acg_mec_e_clow_shi_m37
+	remove_country_modifier = acg_mec_e_clow_shi_m38
+	remove_country_modifier = acg_mec_e_clow_shi_m39
+	remove_country_modifier = acg_mec_e_clow_shi_m40
+	remove_country_modifier = acg_mec_e_clow_shi_m41
+	remove_country_modifier = acg_mec_e_clow_shi_m42
+	remove_country_modifier = acg_mec_e_clow_shi_m43
+	remove_country_modifier = acg_mec_e_clow_shi_m44
+	remove_country_modifier = acg_mec_e_clow_shi_m45
+	remove_country_modifier = acg_mec_e_clow_shi_m46
+	remove_country_modifier = acg_mec_e_clow_shi_m47
+	remove_country_modifier = acg_mec_e_clow_shi_m48
+	remove_country_modifier = acg_mec_e_clow_shi_m49
+	remove_country_modifier = acg_mec_e_clow_shi_m50
+	remove_country_modifier = acg_mec_e_clow_shi_m51
+	remove_country_modifier = acg_mec_e_clow_shi_m52
+	remove_country_modifier = acg_mec_e_clow_shi_m53
+	remove_country_modifier = acg_mec_e_clow_shi_m54
+	remove_country_modifier = acg_mec_e_clow_shi_m55
+	remove_country_modifier = acg_mec_e_clow_shi_m56
+	remove_country_modifier = acg_mec_e_clow_shi_m57
+	remove_country_modifier = acg_mec_e_clow_shi_m58
+	remove_country_modifier = acg_mec_e_clow_shi_m59
+	remove_country_modifier = acg_mec_e_clow_shi_m60
+	remove_country_modifier = acg_mec_e_clow_shi_m61
+	remove_country_modifier = acg_mec_e_clow_shi_m62
+	remove_country_modifier = acg_mec_e_clow_shi_m63
+	remove_country_modifier = acg_mec_e_clow_shi_m64
+	remove_country_modifier = acg_mec_e_clow_shi_m65
+	remove_country_modifier = acg_mec_e_clow_shi_m66
+	remove_country_modifier = acg_mec_e_clow_shi_m67
+	remove_country_modifier = acg_mec_e_clow_shi_m68
+	remove_country_modifier = acg_mec_e_clow_shi_m69
+	remove_country_modifier = acg_mec_e_clow_shi_m70
+	remove_country_modifier = acg_mec_e_clow_shi_m71
+	remove_country_modifier = acg_mec_e_clow_shi_m72
+	remove_country_modifier = acg_mec_e_clow_shi_m73
+	remove_country_modifier = acg_mec_e_clow_shi_m74
+	remove_country_modifier = acg_mec_e_clow_shi_m75
+	remove_country_modifier = acg_mec_e_clow_shi_m76
+	remove_country_modifier = acg_mec_e_clow_shi_m77
+	remove_country_modifier = acg_mec_e_clow_shi_m78
+	remove_country_modifier = acg_mec_e_clow_shi_m79
+	remove_country_modifier = acg_mec_e_clow_shi_m80
+	remove_country_modifier = acg_mec_e_clow_shi_m81
+	remove_country_modifier = acg_mec_e_clow_shi_m82
+	remove_country_modifier = acg_mec_e_clow_shi_m83
+	remove_country_modifier = acg_mec_e_clow_shi_m84
+	remove_country_modifier = acg_mec_e_clow_shi_m85
+	remove_country_modifier = acg_mec_e_clow_shi_m86
+	remove_country_modifier = acg_mec_e_clow_shi_m87
+	remove_country_modifier = acg_mec_e_clow_shi_m88
+	remove_country_modifier = acg_mec_e_clow_shi_m89
+	remove_country_modifier = acg_mec_e_clow_shi_m90
+	remove_country_modifier = acg_mec_e_clow_shi_m91
+	remove_country_modifier = acg_mec_e_clow_shi_m92
+	remove_country_modifier = acg_mec_e_clow_shi_m93
+	remove_country_modifier = acg_mec_e_clow_shi_m94
+	remove_country_modifier = acg_mec_e_clow_shi_m95
+	remove_country_modifier = acg_mec_e_clow_shi_m96
+	remove_country_modifier = acg_mec_e_clow_shi_m97
+	remove_country_modifier = acg_mec_e_clow_shi_m98
+	remove_country_modifier = acg_mec_e_clow_shi_m99
+	remove_country_modifier = acg_mec_e_clow_shi_m100
+	remove_country_modifier = acg_mec_e_clow_shi_m101
+	remove_country_modifier = acg_mec_e_clow_shi_m102
+	remove_country_modifier = acg_mec_e_clow_shi_m103
+	remove_country_modifier = acg_mec_e_clow_shi_m104
+	remove_country_modifier = acg_mec_e_clow_shi_m105
+	remove_country_modifier = acg_mec_e_clow_shi_m106
+	remove_country_modifier = acg_mec_e_clow_shi_m107
+	remove_country_modifier = acg_mec_e_clow_shi_m108
+	remove_country_modifier = acg_mec_e_clow_shi_m109
+	remove_country_modifier = acg_mec_e_clow_shi_m110
+	remove_country_modifier = acg_mec_e_clow_shi_m111
+	remove_country_modifier = acg_mec_e_clow_shi_m112
+	remove_country_modifier = acg_mec_e_clow_shi_m113
+	remove_country_modifier = acg_mec_e_clow_shi_m114
+	remove_country_modifier = acg_mec_e_clow_shi_m115
+	remove_country_modifier = acg_mec_e_clow_shi_m116
+	remove_country_modifier = acg_mec_e_clow_shi_m117
+	remove_country_modifier = acg_mec_e_clow_shi_m118
+	remove_country_modifier = acg_mec_e_clow_shi_m119
+	remove_country_modifier = acg_mec_e_clow_shi_m120
+	remove_country_modifier = acg_mec_e_clow_shi_m121
+	remove_country_modifier = acg_mec_e_clow_shi_m122
+	remove_country_modifier = acg_mec_e_clow_shi_m123
+	remove_country_modifier = acg_mec_e_clow_shi_m124
+	remove_country_modifier = acg_mec_e_clow_shi_m125
+	remove_country_modifier = acg_mec_e_clow_shi_m126
+	remove_country_modifier = acg_mec_e_clow_shi_m127
+	remove_country_modifier = acg_mec_e_clow_shi_m128
+	remove_country_modifier = acg_mec_e_clow_shi_m129
+	remove_country_modifier = acg_mec_e_clow_shi_m130
+	remove_country_modifier = acg_mec_e_clow_shi_m131
+	remove_country_modifier = acg_mec_e_clow_shi_m132
+	remove_country_modifier = acg_mec_e_clow_shi_m133
+	remove_country_modifier = acg_mec_e_clow_shi_m134
+	remove_country_modifier = acg_mec_e_clow_shi_m135
+	remove_country_modifier = acg_mec_e_clow_shi_m136
+	remove_country_modifier = acg_mec_e_clow_shi_m137
+	remove_country_modifier = acg_mec_e_clow_shi_m138
+	remove_country_modifier = acg_mec_e_clow_shi_m139
+	remove_country_modifier = acg_mec_e_clow_shi_m140
+	remove_country_modifier = acg_mec_e_clow_shi_m141
+	remove_country_modifier = acg_mec_e_clow_shi_m142
+	remove_country_modifier = acg_mec_e_clow_shi_m143
+	remove_country_modifier = acg_mec_e_clow_shi_m144
+	remove_country_modifier = acg_mec_e_clow_shi_m145
+	remove_country_modifier = acg_mec_e_clow_shi_m146
+	remove_country_modifier = acg_mec_e_clow_shi_m147
+	remove_country_modifier = acg_mec_e_clow_shi_m148
+	remove_country_modifier = acg_mec_e_clow_shi_m149
+	remove_country_modifier = acg_mec_e_clow_shi_m150
+	remove_country_modifier = acg_mec_e_clow_shi_m151
+	remove_country_modifier = acg_mec_e_clow_shi_m152
+	remove_country_modifier = acg_mec_e_clow_shi_m153
+	remove_country_modifier = acg_mec_e_clow_shi_m154
+	remove_country_modifier = acg_mec_e_clow_shi_m155
+	remove_country_modifier = acg_mec_e_clow_shi_m156
+	remove_country_modifier = acg_mec_e_clow_shi_m157
+	remove_country_modifier = acg_mec_e_clow_shi_m158
+	remove_country_modifier = acg_mec_e_clow_shi_m159
+	remove_country_modifier = acg_mec_e_clow_shi_m160
+	remove_country_modifier = acg_mec_e_clow_shi_m161
+	remove_country_modifier = acg_mec_e_clow_shi_m162
+	remove_country_modifier = acg_mec_e_clow_shi_m163
+	remove_country_modifier = acg_mec_e_clow_shi_m164
+	remove_country_modifier = acg_mec_e_clow_shi_m165
+	remove_country_modifier = acg_mec_e_clow_shi_m166
+	remove_country_modifier = acg_mec_e_clow_shi_m167
+	remove_country_modifier = acg_mec_e_clow_shi_m168
+	remove_country_modifier = acg_mec_e_clow_shi_m169
+	remove_country_modifier = acg_mec_e_clow_shi_m170
+	remove_country_modifier = acg_mec_e_clow_shi_m171
+	remove_country_modifier = acg_mec_e_clow_shi_m172
+	remove_country_modifier = acg_mec_e_clow_shi_m173
+	remove_country_modifier = acg_mec_e_clow_shi_m174
+	remove_country_modifier = acg_mec_e_clow_shi_m175
+	remove_country_modifier = acg_mec_e_clow_shi_m176
+	remove_country_modifier = acg_mec_e_clow_shi_m177
+	remove_country_modifier = acg_mec_e_clow_shi_m178
+	remove_country_modifier = acg_mec_e_clow_shi_m179
+	remove_country_modifier = acg_mec_e_clow_shi_m180
+	remove_country_modifier = acg_mec_e_clow_shi_m181
+	remove_country_modifier = acg_mec_e_clow_shi_m182
+	remove_country_modifier = acg_mec_e_clow_shi_m183
+	remove_country_modifier = acg_mec_e_clow_shi_m184
+	remove_country_modifier = acg_mec_e_clow_shi_m185
+	remove_country_modifier = acg_mec_e_clow_shi_m186
+	remove_country_modifier = acg_mec_e_clow_shi_m187
+	remove_country_modifier = acg_mec_e_clow_shi_m188
+	remove_country_modifier = acg_mec_e_clow_shi_m189
+	remove_country_modifier = acg_mec_e_clow_shi_m190
+	remove_country_modifier = acg_mec_e_clow_shi_m191
+	remove_country_modifier = acg_mec_e_clow_shi_m192
+	remove_country_modifier = acg_mec_e_clow_shi_m193
+	remove_country_modifier = acg_mec_e_clow_shi_m194
+	remove_country_modifier = acg_mec_e_clow_shi_m195
+	remove_country_modifier = acg_mec_e_clow_shi_m196
+	remove_country_modifier = acg_mec_e_clow_shi_m197
+	remove_country_modifier = acg_mec_e_clow_shi_m198
+	remove_country_modifier = acg_mec_e_clow_shi_m199
+	remove_country_modifier = acg_mec_e_clow_shi_m200
+}
+
+# ------------------------------------------------------------
+# 雨牌：帝国权威 100 档（由脚本生成，勿手改单条）
+#   每个神罗成员国：三系各 +权威；是小樱臣属的再加一次；小樱每有一个臣属额外 +10
+# ------------------------------------------------------------
+acg_mec_e_clow_yu_effect = {
+	if = {
+		limit = { NOT = { imperial_authority = 0 } }
+		add_imperial_authority = 20
+	}
+	else_if = {
+		limit = { imperial_authority = 100 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 100
+			add_dip_power = 100
+			add_mil_power = 100
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 100
+				add_dip_power = 100
+				add_mil_power = 100
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 99 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 99
+			add_dip_power = 99
+			add_mil_power = 99
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 99
+				add_dip_power = 99
+				add_mil_power = 99
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 98 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 98
+			add_dip_power = 98
+			add_mil_power = 98
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 98
+				add_dip_power = 98
+				add_mil_power = 98
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 97 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 97
+			add_dip_power = 97
+			add_mil_power = 97
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 97
+				add_dip_power = 97
+				add_mil_power = 97
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 96 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 96
+			add_dip_power = 96
+			add_mil_power = 96
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 96
+				add_dip_power = 96
+				add_mil_power = 96
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 95 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 95
+			add_dip_power = 95
+			add_mil_power = 95
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 95
+				add_dip_power = 95
+				add_mil_power = 95
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 94 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 94
+			add_dip_power = 94
+			add_mil_power = 94
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 94
+				add_dip_power = 94
+				add_mil_power = 94
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 93 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 93
+			add_dip_power = 93
+			add_mil_power = 93
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 93
+				add_dip_power = 93
+				add_mil_power = 93
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 92 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 92
+			add_dip_power = 92
+			add_mil_power = 92
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 92
+				add_dip_power = 92
+				add_mil_power = 92
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 91 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 91
+			add_dip_power = 91
+			add_mil_power = 91
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 91
+				add_dip_power = 91
+				add_mil_power = 91
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 90 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 90
+			add_dip_power = 90
+			add_mil_power = 90
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 90
+				add_dip_power = 90
+				add_mil_power = 90
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 89 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 89
+			add_dip_power = 89
+			add_mil_power = 89
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 89
+				add_dip_power = 89
+				add_mil_power = 89
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 88 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 88
+			add_dip_power = 88
+			add_mil_power = 88
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 88
+				add_dip_power = 88
+				add_mil_power = 88
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 87 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 87
+			add_dip_power = 87
+			add_mil_power = 87
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 87
+				add_dip_power = 87
+				add_mil_power = 87
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 86 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 86
+			add_dip_power = 86
+			add_mil_power = 86
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 86
+				add_dip_power = 86
+				add_mil_power = 86
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 85 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 85
+			add_dip_power = 85
+			add_mil_power = 85
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 85
+				add_dip_power = 85
+				add_mil_power = 85
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 84 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 84
+			add_dip_power = 84
+			add_mil_power = 84
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 84
+				add_dip_power = 84
+				add_mil_power = 84
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 83 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 83
+			add_dip_power = 83
+			add_mil_power = 83
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 83
+				add_dip_power = 83
+				add_mil_power = 83
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 82 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 82
+			add_dip_power = 82
+			add_mil_power = 82
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 82
+				add_dip_power = 82
+				add_mil_power = 82
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 81 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 81
+			add_dip_power = 81
+			add_mil_power = 81
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 81
+				add_dip_power = 81
+				add_mil_power = 81
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 80 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 80
+			add_dip_power = 80
+			add_mil_power = 80
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 80
+				add_dip_power = 80
+				add_mil_power = 80
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 79 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 79
+			add_dip_power = 79
+			add_mil_power = 79
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 79
+				add_dip_power = 79
+				add_mil_power = 79
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 78 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 78
+			add_dip_power = 78
+			add_mil_power = 78
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 78
+				add_dip_power = 78
+				add_mil_power = 78
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 77 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 77
+			add_dip_power = 77
+			add_mil_power = 77
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 77
+				add_dip_power = 77
+				add_mil_power = 77
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 76 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 76
+			add_dip_power = 76
+			add_mil_power = 76
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 76
+				add_dip_power = 76
+				add_mil_power = 76
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 75 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 75
+			add_dip_power = 75
+			add_mil_power = 75
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 75
+				add_dip_power = 75
+				add_mil_power = 75
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 74 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 74
+			add_dip_power = 74
+			add_mil_power = 74
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 74
+				add_dip_power = 74
+				add_mil_power = 74
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 73 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 73
+			add_dip_power = 73
+			add_mil_power = 73
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 73
+				add_dip_power = 73
+				add_mil_power = 73
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 72 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 72
+			add_dip_power = 72
+			add_mil_power = 72
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 72
+				add_dip_power = 72
+				add_mil_power = 72
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 71 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 71
+			add_dip_power = 71
+			add_mil_power = 71
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 71
+				add_dip_power = 71
+				add_mil_power = 71
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 70 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 70
+			add_dip_power = 70
+			add_mil_power = 70
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 70
+				add_dip_power = 70
+				add_mil_power = 70
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 69 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 69
+			add_dip_power = 69
+			add_mil_power = 69
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 69
+				add_dip_power = 69
+				add_mil_power = 69
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 68 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 68
+			add_dip_power = 68
+			add_mil_power = 68
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 68
+				add_dip_power = 68
+				add_mil_power = 68
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 67 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 67
+			add_dip_power = 67
+			add_mil_power = 67
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 67
+				add_dip_power = 67
+				add_mil_power = 67
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 66 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 66
+			add_dip_power = 66
+			add_mil_power = 66
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 66
+				add_dip_power = 66
+				add_mil_power = 66
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 65 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 65
+			add_dip_power = 65
+			add_mil_power = 65
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 65
+				add_dip_power = 65
+				add_mil_power = 65
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 64 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 64
+			add_dip_power = 64
+			add_mil_power = 64
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 64
+				add_dip_power = 64
+				add_mil_power = 64
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 63 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 63
+			add_dip_power = 63
+			add_mil_power = 63
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 63
+				add_dip_power = 63
+				add_mil_power = 63
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 62 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 62
+			add_dip_power = 62
+			add_mil_power = 62
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 62
+				add_dip_power = 62
+				add_mil_power = 62
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 61 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 61
+			add_dip_power = 61
+			add_mil_power = 61
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 61
+				add_dip_power = 61
+				add_mil_power = 61
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 60 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 60
+			add_dip_power = 60
+			add_mil_power = 60
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 60
+				add_dip_power = 60
+				add_mil_power = 60
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 59 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 59
+			add_dip_power = 59
+			add_mil_power = 59
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 59
+				add_dip_power = 59
+				add_mil_power = 59
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 58 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 58
+			add_dip_power = 58
+			add_mil_power = 58
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 58
+				add_dip_power = 58
+				add_mil_power = 58
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 57 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 57
+			add_dip_power = 57
+			add_mil_power = 57
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 57
+				add_dip_power = 57
+				add_mil_power = 57
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 56 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 56
+			add_dip_power = 56
+			add_mil_power = 56
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 56
+				add_dip_power = 56
+				add_mil_power = 56
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 55 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 55
+			add_dip_power = 55
+			add_mil_power = 55
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 55
+				add_dip_power = 55
+				add_mil_power = 55
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 54 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 54
+			add_dip_power = 54
+			add_mil_power = 54
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 54
+				add_dip_power = 54
+				add_mil_power = 54
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 53 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 53
+			add_dip_power = 53
+			add_mil_power = 53
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 53
+				add_dip_power = 53
+				add_mil_power = 53
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 52 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 52
+			add_dip_power = 52
+			add_mil_power = 52
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 52
+				add_dip_power = 52
+				add_mil_power = 52
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 51 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 51
+			add_dip_power = 51
+			add_mil_power = 51
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 51
+				add_dip_power = 51
+				add_mil_power = 51
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 50 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 50
+			add_dip_power = 50
+			add_mil_power = 50
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 50
+				add_dip_power = 50
+				add_mil_power = 50
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 49 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 49
+			add_dip_power = 49
+			add_mil_power = 49
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 49
+				add_dip_power = 49
+				add_mil_power = 49
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 48 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 48
+			add_dip_power = 48
+			add_mil_power = 48
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 48
+				add_dip_power = 48
+				add_mil_power = 48
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 47 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 47
+			add_dip_power = 47
+			add_mil_power = 47
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 47
+				add_dip_power = 47
+				add_mil_power = 47
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 46 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 46
+			add_dip_power = 46
+			add_mil_power = 46
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 46
+				add_dip_power = 46
+				add_mil_power = 46
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 45 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 45
+			add_dip_power = 45
+			add_mil_power = 45
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 45
+				add_dip_power = 45
+				add_mil_power = 45
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 44 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 44
+			add_dip_power = 44
+			add_mil_power = 44
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 44
+				add_dip_power = 44
+				add_mil_power = 44
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 43 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 43
+			add_dip_power = 43
+			add_mil_power = 43
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 43
+				add_dip_power = 43
+				add_mil_power = 43
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 42 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 42
+			add_dip_power = 42
+			add_mil_power = 42
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 42
+				add_dip_power = 42
+				add_mil_power = 42
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 41 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 41
+			add_dip_power = 41
+			add_mil_power = 41
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 41
+				add_dip_power = 41
+				add_mil_power = 41
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 40 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 40
+			add_dip_power = 40
+			add_mil_power = 40
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 40
+				add_dip_power = 40
+				add_mil_power = 40
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 39 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 39
+			add_dip_power = 39
+			add_mil_power = 39
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 39
+				add_dip_power = 39
+				add_mil_power = 39
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 38 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 38
+			add_dip_power = 38
+			add_mil_power = 38
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 38
+				add_dip_power = 38
+				add_mil_power = 38
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 37 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 37
+			add_dip_power = 37
+			add_mil_power = 37
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 37
+				add_dip_power = 37
+				add_mil_power = 37
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 36 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 36
+			add_dip_power = 36
+			add_mil_power = 36
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 36
+				add_dip_power = 36
+				add_mil_power = 36
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 35 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 35
+			add_dip_power = 35
+			add_mil_power = 35
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 35
+				add_dip_power = 35
+				add_mil_power = 35
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 34 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 34
+			add_dip_power = 34
+			add_mil_power = 34
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 34
+				add_dip_power = 34
+				add_mil_power = 34
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 33 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 33
+			add_dip_power = 33
+			add_mil_power = 33
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 33
+				add_dip_power = 33
+				add_mil_power = 33
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 32 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 32
+			add_dip_power = 32
+			add_mil_power = 32
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 32
+				add_dip_power = 32
+				add_mil_power = 32
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 31 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 31
+			add_dip_power = 31
+			add_mil_power = 31
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 31
+				add_dip_power = 31
+				add_mil_power = 31
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 30 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 30
+			add_dip_power = 30
+			add_mil_power = 30
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 30
+				add_dip_power = 30
+				add_mil_power = 30
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 29 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 29
+			add_dip_power = 29
+			add_mil_power = 29
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 29
+				add_dip_power = 29
+				add_mil_power = 29
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 28 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 28
+			add_dip_power = 28
+			add_mil_power = 28
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 28
+				add_dip_power = 28
+				add_mil_power = 28
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 27 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 27
+			add_dip_power = 27
+			add_mil_power = 27
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 27
+				add_dip_power = 27
+				add_mil_power = 27
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 26 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 26
+			add_dip_power = 26
+			add_mil_power = 26
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 26
+				add_dip_power = 26
+				add_mil_power = 26
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 25 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 25
+			add_dip_power = 25
+			add_mil_power = 25
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 25
+				add_dip_power = 25
+				add_mil_power = 25
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 24 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 24
+			add_dip_power = 24
+			add_mil_power = 24
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 24
+				add_dip_power = 24
+				add_mil_power = 24
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 23 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 23
+			add_dip_power = 23
+			add_mil_power = 23
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 23
+				add_dip_power = 23
+				add_mil_power = 23
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 22 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 22
+			add_dip_power = 22
+			add_mil_power = 22
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 22
+				add_dip_power = 22
+				add_mil_power = 22
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 21 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 21
+			add_dip_power = 21
+			add_mil_power = 21
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 21
+				add_dip_power = 21
+				add_mil_power = 21
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 20 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 20
+			add_dip_power = 20
+			add_mil_power = 20
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 20
+				add_dip_power = 20
+				add_mil_power = 20
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 19 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 19
+			add_dip_power = 19
+			add_mil_power = 19
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 19
+				add_dip_power = 19
+				add_mil_power = 19
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 18 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 18
+			add_dip_power = 18
+			add_mil_power = 18
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 18
+				add_dip_power = 18
+				add_mil_power = 18
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 17 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 17
+			add_dip_power = 17
+			add_mil_power = 17
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 17
+				add_dip_power = 17
+				add_mil_power = 17
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 16 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 16
+			add_dip_power = 16
+			add_mil_power = 16
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 16
+				add_dip_power = 16
+				add_mil_power = 16
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 15 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 15
+			add_dip_power = 15
+			add_mil_power = 15
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 15
+				add_dip_power = 15
+				add_mil_power = 15
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 14 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 14
+			add_dip_power = 14
+			add_mil_power = 14
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 14
+				add_dip_power = 14
+				add_mil_power = 14
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 13 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 13
+			add_dip_power = 13
+			add_mil_power = 13
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 13
+				add_dip_power = 13
+				add_mil_power = 13
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 12 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 12
+			add_dip_power = 12
+			add_mil_power = 12
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 12
+				add_dip_power = 12
+				add_mil_power = 12
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 11 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 11
+			add_dip_power = 11
+			add_mil_power = 11
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 11
+				add_dip_power = 11
+				add_mil_power = 11
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 10 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 10
+			add_dip_power = 10
+			add_mil_power = 10
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 9 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 9
+			add_dip_power = 9
+			add_mil_power = 9
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 9
+				add_dip_power = 9
+				add_mil_power = 9
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 8 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 8
+			add_dip_power = 8
+			add_mil_power = 8
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 8
+				add_dip_power = 8
+				add_mil_power = 8
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 7 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 7
+			add_dip_power = 7
+			add_mil_power = 7
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 7
+				add_dip_power = 7
+				add_mil_power = 7
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 6 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 6
+			add_dip_power = 6
+			add_mil_power = 6
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 6
+				add_dip_power = 6
+				add_mil_power = 6
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 5 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 5
+			add_dip_power = 5
+			add_mil_power = 5
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 5
+				add_dip_power = 5
+				add_mil_power = 5
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 4 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 4
+			add_dip_power = 4
+			add_mil_power = 4
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 4
+				add_dip_power = 4
+				add_mil_power = 4
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 3 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 3
+			add_dip_power = 3
+			add_mil_power = 3
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 3
+				add_dip_power = 3
+				add_mil_power = 3
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 2 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 2
+			add_dip_power = 2
+			add_mil_power = 2
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 2
+				add_dip_power = 2
+				add_mil_power = 2
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+	else_if = {
+		limit = { imperial_authority = 1 }
+		every_country = {
+			limit = { is_part_of_hre = yes }
+			add_adm_power = 1
+			add_dip_power = 1
+			add_mil_power = 1
+			if = {
+				limit = { is_subject_of = ROOT }
+				add_adm_power = 1
+				add_dip_power = 1
+				add_mil_power = 1
+			}
+		}
+		every_country = {
+			limit = { is_subject_of = ROOT is_part_of_hre = yes }
+			ROOT = {
+				add_adm_power = 10
+				add_dip_power = 10
+				add_mil_power = 10
+			}
+		}
+	}
+}
+
+# ------------------------------------------------------------
+# 甘牌：发展省份时按类型额外 +1（省份作用域：THIS = 省，owner = 国家）
+# 全局 20 次额度，用尽自动拔牌
+# ------------------------------------------------------------
+acg_mec_e_clow_dev_adm_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = acg_mec_e_clow_gan
+				check_variable = { which = acg_mec_e_clow_gan_uses value = 1 }
+			}
+		}
+		add_base_tax = 1
+		owner = {
+			subtract_variable = { which = acg_mec_e_clow_gan_uses value = 1 }
+			if = {
+				limit = { NOT = { check_variable = { which = acg_mec_e_clow_gan_uses value = 1 } } }
+				remove_estate_privilege = acg_mec_e_clow_gan
+			}
+		}
+	}
+}
+
+acg_mec_e_clow_dev_dip_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = acg_mec_e_clow_gan
+				check_variable = { which = acg_mec_e_clow_gan_uses value = 1 }
+			}
+		}
+		add_base_production = 1
+		owner = {
+			subtract_variable = { which = acg_mec_e_clow_gan_uses value = 1 }
+			if = {
+				limit = { NOT = { check_variable = { which = acg_mec_e_clow_gan_uses value = 1 } } }
+				remove_estate_privilege = acg_mec_e_clow_gan
+			}
+		}
+	}
+}
+
+acg_mec_e_clow_dev_mil_effect = {
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = acg_mec_e_clow_gan
+				check_variable = { which = acg_mec_e_clow_gan_uses value = 1 }
+			}
+		}
+		add_base_manpower = 1
+		owner = {
+			subtract_variable = { which = acg_mec_e_clow_gan_uses value = 1 }
+			if = {
+				limit = { NOT = { check_variable = { which = acg_mec_e_clow_gan_uses value = 1 } } }
+				remove_estate_privilege = acg_mec_e_clow_gan
+			}
+		}
+	}
+}
+# ------------------------------------------------------------
+# 和平条款：把目标的某张牌转给小樱（THIS = 小樱，FROM = 目标）
+# ------------------------------------------------------------
+acg_mec_e_clow_take_card_effect = {
+	if = {
+		limit = { FROM = { has_country_modifier = $MOD$ } }
+		FROM = { remove_country_modifier = $MOD$ }
+		set_country_flag = $HELD$
+	}
+}

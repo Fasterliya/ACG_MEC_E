@@ -1,0 +1,58 @@
+# ============================================================
+# 小樱 SKR：库洛牌 · 王牌专属外交行动（new diplomatic actions 系统）
+#
+# 【设计】王牌授予后，可对小国发起一次「以库洛牌之力附庸」，不计 100 发展度上限。
+#   每次消耗 1 次额度（3 次），用完自动拔牌。
+#
+# 【写法依据】
+#   VANILLA4\common\new_diplomatic_actions\00_diplomatic_actions.txt:1-60（格式）、:208-320（实例）
+#   THE\common\new_diplomatic_actions\THE_TFR_shadow_diplomatic_action.txt:1-72（自定义行动实例）
+#   kb\03-diplomacy-war-cb-treaty.md §2
+#
+# 【作用域】ROOT = 发起方（小樱），FROM = 目标
+# ============================================================
+
+acg_mec_e_clow_wang_vassalize = {
+	category = influence
+
+	alert_index = 6
+	alert_tooltip = ICON_VASSAL
+
+	require_acceptance = yes
+
+	is_visible = {
+		has_estate_privilege = acg_mec_e_clow_wang
+		variable_arithmetic_trigger = {
+			check_variable = { which = acg_mec_e_clow_wang_uses value = 1 }
+		}
+		is_subject = no
+		FROM = { is_subject = no }
+	}
+
+	is_allowed = {
+		NOT = { war_with = FROM }
+		NOT = { truce_with = FROM }
+	}
+
+	on_accept = {
+		custom_tooltip = acg_mec_e_clow_wang_vassalize_tt
+		hidden_effect = {
+			create_subject = {
+				subject_type = vassal
+				subject = FROM
+			}
+			subtract_variable = { which = acg_mec_e_clow_wang_uses value = 1 }
+			if = {
+				limit = { NOT = { check_variable = { which = acg_mec_e_clow_wang_uses value = 1 } } }
+				remove_estate_privilege = acg_mec_e_clow_wang
+			}
+		}
+	}
+
+	ai_acceptance = {
+		add_entry = {
+			name = OPINION
+			export_to_variable = { variable_name = ai_value value = 50 }
+		}
+	}
+}

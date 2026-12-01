@@ -1,0 +1,83 @@
+# ============================================================
+# 小樱 SKR：库洛牌阶层灾难
+#
+# 【触发】库洛牌阶层影响力 > 100，且忠诚 < 30
+# 【持续】10 年（靠 can_end 里的 had_country_flag days = 3650 判定）
+# 【开/收】ACG_MEC_E_clow.100 散牌 / ACG_MEC_E_clow.101 收尾
+#
+# 【写法依据】
+#   VANILLA4\common\disasters\estate_nobility_disaster.txt:1-120
+#   kb\01-estate-privilege-disaster.md §3
+# ============================================================
+
+acg_mec_e_clow_disaster = {
+
+	potential = {
+		has_estate = estate_acg_mec_e_clow_card
+	}
+
+	can_start = {
+		has_any_disaster = no
+		estate_influence = {
+			estate = estate_acg_mec_e_clow_card
+			influence = 100
+		}
+		NOT = {
+			estate_loyalty = {
+				estate = estate_acg_mec_e_clow_card
+				loyalty = 30
+			}
+		}
+	}
+
+	can_stop = {
+		OR = {
+			has_any_disaster = yes
+			NOT = {
+				estate_influence = {
+					estate = estate_acg_mec_e_clow_card
+					influence = 100
+				}
+			}
+		}
+	}
+
+	progress = {
+		modifier = {
+			factor = 1
+			NOT = {
+				estate_loyalty = {
+					estate = estate_acg_mec_e_clow_card
+					loyalty = 30
+				}
+			}
+		}
+		modifier = {
+			factor = 0.5
+			estate_loyalty = {
+				estate = estate_acg_mec_e_clow_card
+				loyalty = 30
+			}
+		}
+	}
+
+	can_end = {
+		custom_trigger_tooltip = {
+			tooltip = ACG_MEC_E_clow_disaster_end_tt
+			had_country_flag = {
+				flag = acg_mec_e_clow_disaster_started
+				days = 3650
+			}
+		}
+	}
+
+	modifier = {
+		global_unrest = 3
+		stability_cost_modifier = 0.25
+	}
+
+	on_start = ACG_MEC_E_clow.100
+	on_end = ACG_MEC_E_clow.101
+	on_monthly = {
+	}
+}

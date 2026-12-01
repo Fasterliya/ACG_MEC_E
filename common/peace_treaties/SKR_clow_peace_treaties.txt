@@ -1,0 +1,55 @@
+# ============================================================
+# 小樱 SKR：库洛牌 · 和平条款「夺取库洛牌」
+#
+# 【设计】25 分条款。THIS = 取方（小樱），FROM = 给方。
+#   签完：目标失去该牌修正，小樱拿到该牌（解锁对应特权）。
+# 【写法依据】VANILLA4\common\peace_treaties\00_peace_treaties.txt:9-61
+# ============================================================
+
+acg_mec_e_clow_take_card = {
+	category = 6
+
+	warscore_cost = {
+		no_provinces = 25.0
+	}
+
+	is_visible = {
+		FROM = {
+			OR = {
+				has_country_modifier = acg_mec_e_clow_hold_wang
+				has_country_modifier = acg_mec_e_clow_hold_gan
+				has_country_modifier = acg_mec_e_clow_hold_xiang
+				has_country_modifier = acg_mec_e_clow_hold_xiao
+				has_country_modifier = acg_mec_e_clow_hold_ge
+				has_country_modifier = acg_mec_e_clow_hold_lei
+				has_country_modifier = acg_mec_e_clow_hold_shi
+				has_country_modifier = acg_mec_e_clow_hold_hua
+				has_country_modifier = acg_mec_e_clow_hold_qu
+				has_country_modifier = acg_mec_e_clow_hold_yu
+				has_country_modifier = acg_mec_e_clow_hold_jing
+			}
+		}
+	}
+
+	is_allowed = {
+		always = yes
+	}
+
+	effect = {
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_wang_held MOD = acg_mec_e_clow_hold_wang }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_gan_held MOD = acg_mec_e_clow_hold_gan }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_xiang_held MOD = acg_mec_e_clow_hold_xiang }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_xiao_held MOD = acg_mec_e_clow_hold_xiao }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_ge_held MOD = acg_mec_e_clow_hold_ge }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_lei_held MOD = acg_mec_e_clow_hold_lei }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_shi_held MOD = acg_mec_e_clow_hold_shi }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_hua_held MOD = acg_mec_e_clow_hold_hua }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_qu_held MOD = acg_mec_e_clow_hold_qu }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_yu_held MOD = acg_mec_e_clow_hold_yu }
+		acg_mec_e_clow_take_card_effect = { HELD = acg_mec_e_clow_jing_held MOD = acg_mec_e_clow_hold_jing }
+	}
+
+	ai_weight = {
+		export_to_variable = { variable_name = ai_value value = 0 }
+	}
+}

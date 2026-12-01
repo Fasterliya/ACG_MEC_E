@@ -1,0 +1,342 @@
+# ============================================================
+# 小樱 SKR：库洛牌 · 事件
+#
+# 【事件表】
+#   1-8    随机池出牌（甘/消/雷/矢/花/驱/雨/镜）MTTH 360 个月
+#   100    阶层灾难开始：散牌 + 解锁夺回 cb
+#   101    阶层灾难结束
+#   200    雷击（宣战钩子发给进攻方全体）
+#   800-840 持续型到期移除（翔/歌/花/雨/镜）
+#   850    驱牌：授予次日拔牌
+#   900    全局出牌冷却结束（25 年）
+#
+# 【依据】kb\02-on-action-scope.md、kb\04-script-patterns-pitfalls.md
+# ============================================================
+
+namespace = ACG_MEC_E_clow
+
+# ------------------------------------------------------------
+# 随机池出牌（8 张）
+# 触发资格：有小樱的库洛牌阶层（= 库洛魔法使改革）+ 全局无 cd + 该牌未出世
+# ------------------------------------------------------------
+country_event = {
+	id = ACG_MEC_E_clow.1
+	title = ACG_MEC_E_clow.1.t
+	desc = ACG_MEC_E_clow.1.d
+	is_triggered_only = no
+	trigger = {
+		has_estate = estate_acg_mec_e_clow_card
+		NOT = { has_country_flag = acg_mec_e_clow_global_cd }
+		NOT = { has_country_flag = acg_mec_e_clow_gan_spawned }
+	}
+	mean_time_to_happen = { months = 360 }
+	immediate = {
+		hidden_effect = {
+			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_gan_spawned MOD = acg_mec_e_clow_hold_gan }
+		}
+	}
+	option = { name = ACG_MEC_E_clow.1.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.2
+	title = ACG_MEC_E_clow.2.t
+	desc = ACG_MEC_E_clow.2.d
+	trigger = {
+		has_estate = estate_acg_mec_e_clow_card
+		NOT = { has_country_flag = acg_mec_e_clow_global_cd }
+		NOT = { has_country_flag = acg_mec_e_clow_xiao_spawned }
+	}
+	mean_time_to_happen = { months = 360 }
+	immediate = {
+		hidden_effect = {
+			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_xiao_spawned MOD = acg_mec_e_clow_hold_xiao }
+		}
+	}
+	option = { name = ACG_MEC_E_clow.2.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.3
+	title = ACG_MEC_E_clow.3.t
+	desc = ACG_MEC_E_clow.3.d
+	trigger = {
+		has_estate = estate_acg_mec_e_clow_card
+		NOT = { has_country_flag = acg_mec_e_clow_global_cd }
+		NOT = { has_country_flag = acg_mec_e_clow_lei_spawned }
+	}
+	mean_time_to_happen = { months = 360 }
+	immediate = {
+		hidden_effect = {
+			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_lei_spawned MOD = acg_mec_e_clow_hold_lei }
+		}
+	}
+	option = { name = ACG_MEC_E_clow.3.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.4
+	title = ACG_MEC_E_clow.4.t
+	desc = ACG_MEC_E_clow.4.d
+	trigger = {
+		has_estate = estate_acg_mec_e_clow_card
+		NOT = { has_country_flag = acg_mec_e_clow_global_cd }
+		NOT = { has_country_flag = acg_mec_e_clow_shi_spawned }
+	}
+	mean_time_to_happen = { months = 360 }
+	immediate = {
+		hidden_effect = {
+			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_shi_spawned MOD = acg_mec_e_clow_hold_shi }
+		}
+	}
+	option = { name = ACG_MEC_E_clow.4.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.5
+	title = ACG_MEC_E_clow.5.t
+	desc = ACG_MEC_E_clow.5.d
+	trigger = {
+		has_estate = estate_acg_mec_e_clow_card
+		NOT = { has_country_flag = acg_mec_e_clow_global_cd }
+		NOT = { has_country_flag = acg_mec_e_clow_hua_spawned }
+	}
+	mean_time_to_happen = { months = 360 }
+	immediate = {
+		hidden_effect = {
+			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_hua_spawned MOD = acg_mec_e_clow_hold_hua }
+		}
+	}
+	option = { name = ACG_MEC_E_clow.5.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.6
+	title = ACG_MEC_E_clow.6.t
+	desc = ACG_MEC_E_clow.6.d
+	trigger = {
+		has_estate = estate_acg_mec_e_clow_card
+		NOT = { has_country_flag = acg_mec_e_clow_global_cd }
+		NOT = { has_country_flag = acg_mec_e_clow_qu_spawned }
+	}
+	mean_time_to_happen = { months = 360 }
+	immediate = {
+		hidden_effect = {
+			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_qu_spawned MOD = acg_mec_e_clow_hold_qu }
+		}
+	}
+	option = { name = ACG_MEC_E_clow.6.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.7
+	title = ACG_MEC_E_clow.7.t
+	desc = ACG_MEC_E_clow.7.d
+	trigger = {
+		has_estate = estate_acg_mec_e_clow_card
+		NOT = { has_country_flag = acg_mec_e_clow_global_cd }
+		NOT = { has_country_flag = acg_mec_e_clow_yu_spawned }
+	}
+	mean_time_to_happen = { months = 360 }
+	immediate = {
+		hidden_effect = {
+			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_yu_spawned MOD = acg_mec_e_clow_hold_yu }
+		}
+	}
+	option = { name = ACG_MEC_E_clow.7.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.8
+	title = ACG_MEC_E_clow.8.t
+	desc = ACG_MEC_E_clow.8.d
+	trigger = {
+		has_estate = estate_acg_mec_e_clow_card
+		NOT = { has_country_flag = acg_mec_e_clow_global_cd }
+		NOT = { has_country_flag = acg_mec_e_clow_jing_spawned }
+	}
+	mean_time_to_happen = { months = 360 }
+	immediate = {
+		hidden_effect = {
+			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_jing_spawned MOD = acg_mec_e_clow_hold_jing }
+		}
+	}
+	option = { name = ACG_MEC_E_clow.8.a }
+}
+
+# ------------------------------------------------------------
+# 灾难开始：散牌 + 解锁夺回 cb
+# ------------------------------------------------------------
+country_event = {
+	id = ACG_MEC_E_clow.100
+	title = ACG_MEC_E_clow.100.t
+	desc = ACG_MEC_E_clow.100.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_disaster_started
+			set_country_flag = acg_mec_e_clow_cb_unlocked
+			acg_mec_e_clow_scatter_effect = yes
+		}
+	}
+	option = { name = ACG_MEC_E_clow.100.a }
+}
+
+# ------------------------------------------------------------
+# 灾难结束
+# ------------------------------------------------------------
+country_event = {
+	id = ACG_MEC_E_clow.101
+	title = ACG_MEC_E_clow.101.t
+	desc = ACG_MEC_E_clow.101.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = acg_mec_e_clow_disaster_started
+		}
+	}
+	option = { name = ACG_MEC_E_clow.101.a }
+}
+
+# ------------------------------------------------------------
+# 雷击：被雷牌保护的防守方开战时，发给进攻方全体
+# ------------------------------------------------------------
+country_event = {
+	id = ACG_MEC_E_clow.200
+	title = ACG_MEC_E_clow.200.t
+	desc = ACG_MEC_E_clow.200.d
+	is_triggered_only = yes
+	option = {
+		name = ACG_MEC_E_clow.200.a
+		add_corruption = 10
+	}
+	option = {
+		name = ACG_MEC_E_clow.200.b
+		add_stability = -1
+	}
+	option = {
+		name = ACG_MEC_E_clow.200.c
+		add_government_reform_progress = -75
+	}
+}
+
+# ------------------------------------------------------------
+# 持续型到期：800 翔 / 810 歌 / 820 花 / 830 雨 / 840 镜
+# ------------------------------------------------------------
+country_event = {
+	id = ACG_MEC_E_clow.800
+	title = ACG_MEC_E_clow.800.t
+	desc = ACG_MEC_E_clow.800.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { has_estate_privilege = acg_mec_e_clow_xiang }
+				remove_estate_privilege = acg_mec_e_clow_xiang
+			}
+		}
+	}
+	option = { name = ACG_MEC_E_clow.800.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.810
+	title = ACG_MEC_E_clow.810.t
+	desc = ACG_MEC_E_clow.810.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { has_estate_privilege = acg_mec_e_clow_ge }
+				remove_estate_privilege = acg_mec_e_clow_ge
+			}
+		}
+	}
+	option = { name = ACG_MEC_E_clow.810.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.820
+	title = ACG_MEC_E_clow.820.t
+	desc = ACG_MEC_E_clow.820.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_estate_privilege = acg_mec_e_clow_hua
+					NOT = { is_at_war = yes }
+				}
+				remove_estate_privilege = acg_mec_e_clow_hua
+			}
+		}
+	}
+	option = { name = ACG_MEC_E_clow.820.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.830
+	title = ACG_MEC_E_clow.830.t
+	desc = ACG_MEC_E_clow.830.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { has_estate_privilege = acg_mec_e_clow_yu }
+				remove_estate_privilege = acg_mec_e_clow_yu
+			}
+		}
+	}
+	option = { name = ACG_MEC_E_clow.830.a }
+}
+
+country_event = {
+	id = ACG_MEC_E_clow.840
+	title = ACG_MEC_E_clow.840.t
+	desc = ACG_MEC_E_clow.840.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { has_estate_privilege = acg_mec_e_clow_jing }
+				remove_estate_privilege = acg_mec_e_clow_jing
+			}
+		}
+	}
+	option = { name = ACG_MEC_E_clow.840.a }
+}
+
+# ------------------------------------------------------------
+# 驱牌：授予次日拔牌
+# ------------------------------------------------------------
+country_event = {
+	id = ACG_MEC_E_clow.850
+	title = ACG_MEC_E_clow.850.t
+	desc = ACG_MEC_E_clow.850.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = { has_estate_privilege = acg_mec_e_clow_qu }
+				remove_estate_privilege = acg_mec_e_clow_qu
+			}
+		}
+	}
+	option = { name = ACG_MEC_E_clow.850.a }
+}
+
+# ------------------------------------------------------------
+# 全局出牌冷却结束
+# ------------------------------------------------------------
+country_event = {
+	id = ACG_MEC_E_clow.900
+	title = ACG_MEC_E_clow.900.t
+	desc = ACG_MEC_E_clow.900.d
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = acg_mec_e_clow_global_cd
+		}
+	}
+	option = { name = ACG_MEC_E_clow.900.a }
+}

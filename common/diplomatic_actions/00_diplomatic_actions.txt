@@ -144,7 +144,6 @@ declarewar = {
 			}
 		}
 	}
-	
 	condition = {
 		tooltip = CANNOT_DECLARE_WARS_TEUTONS_HRE
 		potential = {
@@ -156,143 +155,85 @@ declarewar = {
 			FROM = { is_part_of_hre = no }
 		}
 	}
-	#ACG_MEC
-	condition = {
-		tooltip = ACG_MEC_E_cannot_deaclare
-		potential = { 
-			ai = yes
-			NOT = {
-				is_year = 1464
-			}
-			FROM = {
-				ai = no
-			}
-		}
-		allow = { 
-			always = no
-		}
-	}
 	effect = {
 		on_war_declaration_effect = yes
-		if = { #灵梦相关内容
-		limit = {
-			FROM = { 
-				has_country_flag = stand_trial_from_NBL
+		acg_mec_e_clow_war_declared_effect = yes
+		if = {
+			limit = { 
+				mission_completed = hun_the_anatolian_threat
+				NOT = {
+					has_country_flag = hun_declared_first_war_against_tur
+				}
+				FROM = { tag = TUR }
 			}
-			ROOT = { 
-				culture_group = DF_Project
-			}
-		}
-		ROOT = { 
-			add_country_modifier = { 
-				name = NBL_diolomatic_trial_modifier
+			add_country_modifier = {
+				name = hun_avenge_varna
 				duration = -1
-			}	
+			}
+			set_country_flag = hun_declared_first_war_against_tur
 		}
-	}
-	if = {	#战车学院
-	limit = {
-		has_government_attribute = enables_gup_customs
-	}
-	add_country_modifier = {
-		name = gup_government_modifier
-		duration = 730
-	}
-}
-if = {	#魔力宝石
-limit = {
-	has_age_ability = ab_Magic_Gem
-	NOT = {
-		has_country_modifier = ab_Magic_Gem_modifier
-	}
-}
-add_country_modifier = {
-	name = ab_Magic_Gem_modifier
-	duration = -1
-}
-}
-if = {	#某个战争和和平相关的政府改革
-limit = {
-	has_government_attribute = enables_Developing_productivity_reform_customs
-}
-remove_country_modifier = Developing_productivity_reform_modifier_1
-add_country_modifier = {
-	name = Developing_productivity_reform_modifier_2
-	duration = -1
-}
-}
-if = {	#谭雅
-limit = {
-	has_government_attribute = Die_Starke_ist_die_Gerechtigkeit_reform
-}
-FROM = {
-	add_country_modifier = {
-		name = "Angst_vor_einem_starken_Feind"
-		duration = -1
-	}
-}
-}
-if = {
-	limit = { 
-		mission_completed = hun_the_anatolian_threat
-		NOT = {
-			has_country_flag = hun_declared_first_war_against_tur
+		if = {
+			limit = { 
+				has_country_flag = nor_norwegian_independence_modifier
+				FROM = { tag = DAN }
+			}
+			add_country_modifier = {
+				name = nor_norwegian_independence_war_mod
+				duration = -1
+			}
 		}
-		FROM = { tag = TUR }
-	}
-	add_country_modifier = {
-		name = hun_avenge_varna
-		duration = -1
-	}
-	set_country_flag = hun_declared_first_war_against_tur
-}
-if = {
-	limit = { 
-		has_country_flag = nor_norwegian_independence_modifier
-		FROM = { tag = DAN }
-	}
-	add_country_modifier = {
-		name = nor_norwegian_independence_war_mod
-		duration = -1
-	}
-}
-if = {
-	limit = {
-		has_country_flag = teu_joined_the_hre
-		tag = TEU
-		is_part_of_hre = yes
-		FROM = { is_part_of_hre = yes }
-	}
-	clr_country_flag = teu_joined_the_hre
-	country_event = {
-		id = flavor_teu.33
-		days = 10
-	}
-}
-if = {
-	limit = {
-		has_country_flag = ned_no_stab_loss_on_independence_flag
-		war_with = BUR
-		has_casus_belli = {
-			type = cb_independence_war
-			target = FROM
+		if = {
+			limit = {
+				has_country_flag = teu_joined_the_hre
+				tag = TEU
+				is_part_of_hre = yes
+				FROM = { is_part_of_hre = yes }
+			}
+			clr_country_flag = teu_joined_the_hre
+			country_event = {
+				id = flavor_teu.33
+				days = 10
+			}
 		}
-	}
-	clr_country_flag = ned_no_stab_loss_on_independence_flag
-	add_stability = 1
-}
-hidden_effect = {
-	if = {
-		limit = {
-			tag = SL9
+		if = {
+			limit = {
+				has_country_flag = ned_no_stab_loss_on_independence_flag
+				war_with = BUR
+				has_casus_belli = {
+					type = cb_independence_war
+					target = FROM
+				}
+			}
+			clr_country_flag = ned_no_stab_loss_on_independence_flag
+			add_stability = 1
 		}
-		country_event = {
-			id = flavorSL9.17
-			days = 5
-		}
+		if = {
+            limit = {
+                NOT = { has_global_flag = flavor_ita_7_fired }
+                FROM = {
+                    is_emperor = yes
+                }
+                is_in_war = {
+                    attacker_leader = ROOT
+                    defender_leader = FROM
+                    casus_belli = cb_ita_dismantle_hre
+                }
+            }
+            set_global_flag = flavor_ita_7_fired
+            every_elector = {
+                limit = {
+                    NOT = { 
+                        OR = {
+                            alliance_with = ROOT
+                            is_subject_of = ROOT
+                        }
+                    }
+                    NOT = { is_emperor = yes }
+                }
+                country_event = { id = flavor_ita.7 }
+            }
+        }
 	}
-}
-}
 }
 
 allianceaction = {
@@ -404,59 +345,9 @@ allianceaction = {
 			NOT = { FROM = { has_government_attribute = cannot_form_alliances } }
 		}
 	}
-	#ACG_MEC
-	condition = {
-		tooltip = FROM_CANNOT_MAKE_ALLIANCES_1
-		potential = {
-			ai = yes
-			num_of_allies = 1
-			NOT = {
-				total_development = 100
-			}
-			FROM = {
-				ai = yes
-			}
-		}
-		allow = {
-			always = no
-		}
-	}
-	condition = {
-		tooltip = FROM_CANNOT_MAKE_ALLIANCES_2
-		potential = {
-			ai = yes
-			NOT = {
-				is_year = 1449
-			}
-			FROM = {
-				ai = yes
-			}
-		}
-		allow = { 
-			always = no
-		}
-	}
 	effect = {
-		if = {	#acgu
-		limit = {
-			has_government_attribute = enables_kirara_customs
-		}
-		add_country_modifier = {
-			name = kirara_government_modifier
-			duration = 1825
-		}
+		change_asha_vahishta = { value = 2 }
 	}
-	change_asha_vahishta = { value = 2 }
-	if = { 
-		limit = { 
-			tag = NBL
-		}	
-		change_variable = {
-			which = ACGR_shenpan_var
-			value = 2
-		}
-	}
-}
 }
 
 enforce_peace = {
@@ -506,15 +397,6 @@ royal_marriage = {
 	}
 	effect = {
 		change_asha_vahishta = { value = 0.5 }
-		if = { 
-			limit = { 
-				tag = NBL
-			}	
-			change_variable = {
-				which = ACGR_shenpan_var
-				value = 0.5
-			}
-		}
 	}
 }
 
@@ -527,28 +409,10 @@ threaten_war = {
 	effect = {
 		change_asha_vahishta = { value = -10 }
 	}
-	if = { 
-		limit = { 
-			tag = NBL
-		}	
-		change_variable = {
-			which = ACGR_shenpan_var
-			value = 10
-		}
-	}
 }
 insultaction = {
 	effect = {
 		change_asha_vahishta = { value = -5 }
-		if = { 
-			limit = { 
-				tag = NBL
-			}	
-			change_variable = {
-				which = ACGR_shenpan_var
-				value = -5
-			}
-		}
 	}
 }
 giftaction = {
@@ -559,41 +423,11 @@ giftaction = {
 fabricate_claim = {
 	effect = {
 		change_asha_vahishta = { value = -1 }
-		if = {
-			limit = {
-				has_country_modifier = sl_sp_1_5
-			}
-			add_government_power = { 
-				mechanic_type = revue_starlight_government_authority_mechanic_1
-				power_type = revue_starlight_government_authority
-				value = 1
-			}
-		}
-		if = {
-			limit = {
-				has_country_modifier = sl_sp_1_5
-				mission_completed = sl9_mission_7_5
-			}
-			add_government_power = { 
-				mechanic_type = revue_starlight_government_authority_mechanic_1
-				power_type = revue_starlight_government_authority
-				value = 1
-			}
-		}
 	}
 }
 break_marriage = {
 	effect = {
 		change_asha_vahishta = { value = -1 }
-		if = { 
-			limit = { 
-				tag = NBL
-			}	
-			change_variable = {
-				which = ACGR_shenpan_var
-				value = -1
-			}
-		}
 		if = {
 			limit = {
 				has_country_flag = received_burgundian_marriage
@@ -613,36 +447,19 @@ break_marriage = {
 takeondebt = {
 	effect = {
 		change_asha_vahishta = { value = 2 }
-		if = { 
-			limit = { 
-				tag = NBL
-			}	
-			change_variable = {
-				which = ACGR_shenpan_var
-				value = 2
-			}
-		}
 	}
 }
 influence_nation = {
 	effect = {
 		change_asha_vahishta = { value = 2 }
-		if = { 
-			limit = { 
-				tag = NBL
-			}	
-			change_variable = {
-				which = ACGR_shenpan_var
-				value = 2
-			}
-		}
+		
 		if = {
 			limit = {
 				has_country_flag = GER_buff_influence_nation_flag
 			}
 			add_favors = {
-				who = FROM
-				amount = 5
+			   who = FROM
+			   amount = 5
 			}
 		}
 	}
@@ -650,15 +467,7 @@ influence_nation = {
 intervene_in_war = {
 	effect = {
 		change_asha_vahishta = { value = 50 }
-		if = { 
-			limit = { 
-				tag = NBL
-			}	
-			change_variable = {
-				which = ACGR_shenpan_var
-				value = 50
-			}
-		}
+		
 		if = {
 			limit = {
 				has_country_flag = GER_buff_great_power_interactions_flag
@@ -957,102 +766,5 @@ ask_for_tributary_state_action = {
 break_alliance = {
 	effect = {
 		on_alliance_broken_effect = yes
-	}
-}
-
-callaction = {
-	condition = {
-		tooltip = KSN_MAGHREB_CB_NO_ALLY_CALL_TT
-		potential = {
-			ROOT = {
-				is_in_war = {
-					defender_leader = ROOT
-					casus_belli = cb_ksn_maghreb
-				}
-			}
-		}
-		allow = {
-			always = no
-		}
-	}
-	condition = {
-		tooltip = NNM_MAGHREB_CB_NO_ALLY_CALL_TT
-		potential = {
-			ROOT = {
-				is_in_war = {
-					defender_leader = ROOT
-					casus_belli = cb_nnm_magical_girl_duel
-				}
-			}
-		}
-		allow = {
-			always = no
-		}
-	}
-	condition = {
-		tooltip = SKR_GERMAN_CB_NO_ALLY_CALL_TT
-		potential = {
-			ROOT = {
-				is_in_war = {
-					defender_leader = ROOT
-					casus_belli = cb_skr_german_unification
-				}
-			}
-		}
-		allow = {
-			always = no
-		}
-	}
-	condition = {
-		tooltip = SKR_ITALIAN_CB_NO_ALLY_CALL_TT
-		potential = {
-			ROOT = {
-				is_in_war = {
-					defender_leader = ROOT
-					casus_belli = cb_skr_italian_unification
-				}
-			}
-		}
-		allow = {
-			always = no
-		}
-	}
-	condition = {
-		tooltip = YYK_ITALIAN_CB_NO_ALLY_CALL_TT
-		potential = {
-			ROOT = {
-				is_in_war = {
-					defender_leader = ROOT
-					casus_belli = cb_yyk_italian_unification
-				}
-			}
-		}
-		allow = {
-			always = no
-		}
-	}
-	#ACG_MEC_MSK —— 茵蒂克丝讨伐战：防守方无法召唤盟友
-	condition = {
-		tooltip = ACG_MEC_MSK_INX_CB_NO_ALLY_CALL_TT
-		potential = {
-			OR = {
-				ROOT = {
-					is_in_war = {
-						defender_leader = ROOT
-						casus_belli = cb_msk_index_war
-					}
-				}
-				ROOT = {
-					is_in_war = {
-						attacker_leader = ROOT
-						casus_belli = cb_msk_index_war
-					}
-				}
-			}
-			
-		}
-		allow = {
-			always = no
-		}
 	}
 }

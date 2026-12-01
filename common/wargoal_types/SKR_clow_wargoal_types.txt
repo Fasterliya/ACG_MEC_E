@@ -1,0 +1,46 @@
+# ============================================================
+# 小樱 SKR：库洛牌 · 战争目标
+# 【写法依据】VANILLA4\common\wargoal_types\00_wargoal_types.txt:564-593
+# ============================================================
+
+acg_mec_e_clow_seize_wargoal = {
+	type = superiority
+	attacker = {
+		badboy_factor = 0.75
+		prestige_factor = 1
+		peace_cost_factor = 0.75
+		peace_options = {
+			po_demand_provinces
+		}
+	}
+	defender = {
+		badboy_factor = 0.75
+		prestige_factor = 1
+		peace_cost_factor = 0.75
+		peace_options = {
+			po_demand_provinces
+		}
+	}
+	war_name = ACG_MEC_E_clow_seize_war_name
+}
+
+acg_mec_e_clow_reclaim_wargoal = {
+	type = superiority
+	attacker = {
+		badboy_factor = 0.25
+		prestige_factor = 1
+		peace_cost_factor = 0.25
+		peace_options = {
+			po_demand_provinces
+		}
+	}
+	defender = {
+		badboy_factor = 0.25
+		prestige_factor = 1
+		peace_cost_factor = 0.25
+		peace_options = {
+			po_demand_provinces
+		}
+	}
+	war_name = ACG_MEC_E_clow_reclaim_war_name
+}

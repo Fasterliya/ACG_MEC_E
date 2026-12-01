@@ -64,6 +64,17 @@ estate_acg_mec_e_clow_card = {
 	# 还必须在这里列出来才会被载入（原版 426 个特权定义全部被 estates 文件引用，孤儿 = 0）。
 	privileges = {
 		acg_mec_e_clow_card_privilege
+		acg_mec_e_clow_wang
+		acg_mec_e_clow_gan
+		acg_mec_e_clow_xiang
+		acg_mec_e_clow_xiao
+		acg_mec_e_clow_ge
+		acg_mec_e_clow_lei
+		acg_mec_e_clow_shi
+		acg_mec_e_clow_hua
+		acg_mec_e_clow_qu
+		acg_mec_e_clow_yu
+		acg_mec_e_clow_jing
 	}
 
 	# 议程：暂不发议程。要发就照 THE_KEI_estate.txt:161-196 抄 estate_nobles_* 那套 id。

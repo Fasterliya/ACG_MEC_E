@@ -1,0 +1,69 @@
+# ============================================================
+# 小樱 SKR：库洛牌 · 两条宣战理由
+#
+# 【夺取库洛牌】cb_acg_mec_e_clow_seize
+#   随时可用：目标身上挂着任意一张「牌持有修正」即可宣战。
+#   AE / 战争分数惩罚较轻（-25%）。
+#
+# 【夺回卡牌】cb_acg_mec_e_clow_reclaim
+#   灾难洗牌后解锁（flag: acg_mec_e_clow_cb_unlocked），更强（-75%）。
+#
+# 【写法依据】VANILLA4\common\cb_types\00_cb_types.txt:16-59
+# ============================================================
+
+cb_acg_mec_e_clow_seize = {
+	valid_for_subject = no
+
+	prerequisites_self = {
+		has_estate = estate_acg_mec_e_clow_card
+	}
+
+	prerequisites = {
+		FROM = {
+			OR = {
+				has_country_modifier = acg_mec_e_clow_hold_wang
+				has_country_modifier = acg_mec_e_clow_hold_gan
+				has_country_modifier = acg_mec_e_clow_hold_xiang
+				has_country_modifier = acg_mec_e_clow_hold_xiao
+				has_country_modifier = acg_mec_e_clow_hold_ge
+				has_country_modifier = acg_mec_e_clow_hold_lei
+				has_country_modifier = acg_mec_e_clow_hold_shi
+				has_country_modifier = acg_mec_e_clow_hold_hua
+				has_country_modifier = acg_mec_e_clow_hold_qu
+				has_country_modifier = acg_mec_e_clow_hold_yu
+				has_country_modifier = acg_mec_e_clow_hold_jing
+			}
+		}
+	}
+
+	war_goal = acg_mec_e_clow_seize_wargoal
+}
+
+cb_acg_mec_e_clow_reclaim = {
+	valid_for_subject = no
+
+	prerequisites_self = {
+		has_estate = estate_acg_mec_e_clow_card
+		has_country_flag = acg_mec_e_clow_cb_unlocked
+	}
+
+	prerequisites = {
+		FROM = {
+			OR = {
+				has_country_modifier = acg_mec_e_clow_hold_wang
+				has_country_modifier = acg_mec_e_clow_hold_gan
+				has_country_modifier = acg_mec_e_clow_hold_xiang
+				has_country_modifier = acg_mec_e_clow_hold_xiao
+				has_country_modifier = acg_mec_e_clow_hold_ge
+				has_country_modifier = acg_mec_e_clow_hold_lei
+				has_country_modifier = acg_mec_e_clow_hold_shi
+				has_country_modifier = acg_mec_e_clow_hold_hua
+				has_country_modifier = acg_mec_e_clow_hold_qu
+				has_country_modifier = acg_mec_e_clow_hold_yu
+				has_country_modifier = acg_mec_e_clow_hold_jing
+			}
+		}
+	}
+
+	war_goal = acg_mec_e_clow_reclaim_wargoal
+}
