@@ -1,0 +1,65 @@
+spriteTypes = {
+
+	# ============================================================
+	# 小樱 SKR：库洛牌特权图标
+	# 素材来源：EU5 ACGV 的 clow_cards_*.dds（128x128 PNG 内容）
+	# 处理：统一重采样到 64x64、无压缩 A8R8G8B8 + 7 级 mip，
+	#       与 VANILLA4\gfx\interface\privileges\*.dds 完全同规格。
+	# 引用：common\estate_privileges\ACG_MEC_E_SKR_clow_privileges.txt 的 icon 字段
+	# ============================================================
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_wang"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_wang.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_gan"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_gan.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_xiang"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_xiang.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_xiao"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_xiao.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_ge"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_ge.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_lei"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_lei.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_shi"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_shi.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_hua"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_hua.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_qu"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_qu.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_yu"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_yu.dds"
+	}
+
+	spriteType = {
+		name = "privilege_acg_mec_e_clow_jing"
+		texturefile = "gfx/interface/privileges/acg_mec_e_clow_jing.dds"
+	}
+}

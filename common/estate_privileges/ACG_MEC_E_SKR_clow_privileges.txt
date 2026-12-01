@@ -24,7 +24,7 @@
 # 王牌 The King：触发型，3 次外交附庸，威望 +1
 # ------------------------------------------------------------
 acg_mec_e_clow_wang = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_wang
 	loyalty = -0.10
 	benefits = {
 		prestige = 1
@@ -59,7 +59,7 @@ acg_mec_e_clow_wang = {
 # 甘牌 The Sweet：触发型，20 次发展额外 +1 对应发展度
 # ------------------------------------------------------------
 acg_mec_e_clow_gan = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_gan
 	loyalty = -0.10
 	can_select = {
 		has_country_flag = acg_mec_e_clow_gan_held
@@ -91,7 +91,7 @@ acg_mec_e_clow_gan = {
 # 翔牌 The Fly：持续型 20 年，移动速度 +10%、陆军操练效率 +50%
 # ------------------------------------------------------------
 acg_mec_e_clow_xiang = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_xiang
 	loyalty = -0.10
 	benefits = {
 		movement_speed = 0.10
@@ -121,7 +121,7 @@ acg_mec_e_clow_xiang = {
 # 消牌 The Erase：主动型，撤牌时全局 AE -50、所有间谍网清零
 # ------------------------------------------------------------
 acg_mec_e_clow_xiao = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_xiao
 	loyalty = -0.10
 	can_select = {
 		has_country_flag = acg_mec_e_clow_xiao_held
@@ -152,7 +152,7 @@ acg_mec_e_clow_xiao = {
 # 歌牌 The Song：持续型 + 撤牌按与初音未来关系五档发教廷影响力
 # ------------------------------------------------------------
 acg_mec_e_clow_ge = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_ge
 	loyalty = -0.10
 	benefits = {
 		diplomatic_reputation = 2
@@ -187,7 +187,7 @@ acg_mec_e_clow_ge = {
 # 雷牌 The Thunder：触发型，被宣战时由 declarewar 钩子触发，触发即拔，cd 5 年
 # ------------------------------------------------------------
 acg_mec_e_clow_lei = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_lei
 	loyalty = -0.10
 	can_select = {
 		has_country_flag = acg_mec_e_clow_lei_held
@@ -217,7 +217,7 @@ acg_mec_e_clow_lei = {
 # 矢牌 The Arrow：主动型，撤牌时按教廷影响力换 5 场战斗的步战/士气打击
 # ------------------------------------------------------------
 acg_mec_e_clow_shi = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_shi
 	loyalty = -0.10
 	can_select = {
 		has_country_flag = acg_mec_e_clow_shi_held
@@ -248,7 +248,7 @@ acg_mec_e_clow_shi = {
 # 花牌 The Flower：持续型 20 年，发展成本 -10%、厌战 -0.10；开战时被拔，cd 10 年
 # ------------------------------------------------------------
 acg_mec_e_clow_hua = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_hua
 	loyalty = -0.10
 	benefits = {
 		development_cost = -0.10
@@ -283,7 +283,7 @@ acg_mec_e_clow_hua = {
 # 驱牌 The Dash：触发型，授予即立刻结算一次周期魔法，次日隐藏事件拔牌，cd 15 年
 # ------------------------------------------------------------
 acg_mec_e_clow_qu = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_qu
 	loyalty = -0.10
 	can_select = {
 		has_country_flag = acg_mec_e_clow_qu_held
@@ -316,7 +316,7 @@ acg_mec_e_clow_qu = {
 # 雨牌 The Rain：持续型 + 撤牌按帝国权威给神罗成员国三系点数
 # ------------------------------------------------------------
 acg_mec_e_clow_yu = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_yu
 	loyalty = -0.10
 	benefits = {
 		imperial_authority = 0.5
@@ -351,7 +351,7 @@ acg_mec_e_clow_yu = {
 # 镜牌 The Mirror：持续型 20 年，陆军士气 +15%、冲击伤害 +10%
 # ------------------------------------------------------------
 acg_mec_e_clow_jing = {
-	icon = privilege_empty_throne
+	icon = privilege_acg_mec_e_clow_jing
 	loyalty = -0.10
 	benefits = {
 		land_morale = 0.15

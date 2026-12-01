@@ -1,0 +1,364 @@
+﻿l_english:
+ # ============================================================
+ # S1j SKRÿ“^mLrÿ°eû|ßu	ÿ,g0WS
+ # f‡eµO‡eöNÿ²NØNT1u(u7bxÛ localisation/0
+ # ============================================================
+
+ # ---------- 6–BSyrCg ----------
+ acg_mec_e_clow_wang:0 "“^mLr·‹s"
+ acg_mec_e_clow_wang_desc:0 "‹sLr²‹ïSc	gw„vßu¡VKNÿY0\n§YˆcˆNTïS(uN^SY²NLˆ¨RD–¸^ÖNýVÿóY	N!kÿNN×S 100 ÑSUS¦^NP–P–6R0§!"
+ acg_mec_e_clow_gan:0 "“^mLr·u"
+ acg_mec_e_clow_gan_desc:0 "uLr0Nv™w)noš0\n§Y¥cNeg 20 !kÑSUSwýNÿÏk!kýO˜YÐcGS 1 ¹pùR”^ÑSUS¦^0§!"
+ acg_mec_e_clow_xiang:0 "“^mLr·Ô"
+ acg_mec_e_clow_xiang_desc:0 "ÔLrKˆNÎ˜N,‚„v:g¨R0\n§Yûy¨R¦^ +10%ÿF–›QÍdÃuHe‡s +50%0§!"
+ acg_mec_e_clow_xiao:0 "“^mLr·ˆm"
+ acg_mec_e_clow_xiao_desc:0 "ˆmLrýw©‹XR(W,g«Žám»S0\n§YIN¨Rûyd–öeÿNb	gýV¶RùR`O„vµOeuib.V -50ÿNb	gô•ŒQnö–0§!"
+ acg_mec_e_clow_ge:0 "“^mLr·Lk"
+ acg_mec_e_clow_ge_desc:0 "LkLråNnó—ôuû|ºNÃV0\n§YY²NðX‰Š +20ûyd–öe	cNRó—*geg„vsQû|ÙuúQYe÷^qVÍT›R0§!"
+ acg_mec_e_clow_lei:0 "“^mLr·÷–"
+ acg_mec_e_clow_lei_desc:0 "÷–Lr(W`O«ˆ±RböeM–N÷–—0\n§YjO:N2–¡V¹e†˜–ˆ«ˆ±RböeÿÛIe¹ehQSOb×S÷–ûQ0æ‰ÑSTsSIR»yKb0§!"
+ acg_mec_e_clow_shi:0 "“^mLr·âw"
+ acg_mec_e_clow_shi_desc:0 "âwLrŠbáOðNSjO=zKN›R0\n§YIN¨Rûyd–öenzzYe÷^qVÍT›Rÿ	cÏk¹p +1% ekuQjObýw›RNëXlSbûQÿcíu 5 :Wb—e0§!"
+ acg_mec_e_clow_hua:0 "“^mLr·±‚"
+ acg_mec_e_clow_hua_desc:0 "±‚Lr©‹W0W‚US0\n§YÑSUSb,g -10%ÿŒSb¦^ -0.100b‰NrÑSöeOêLˆ»yKb0§!"
+ acg_mec_e_clow_qu:0 "“^mLr·qš"
+ acg_mec_e_clow_qu_desc:0 "qšLr¬P¨RTYAm0\n§YˆcˆNöeËzIR˜YÓu—rN!khTgT›Õlÿ–TêLˆ»yKbÿ·QtS 15 t^0§!"
+ acg_mec_e_clow_yu:0 "“^mLr·è–"
+ acg_mec_e_clow_yu_desc:0 "è–Lr¦mýl^yW0\n§Y^ýVCgZ +0.50ûyd–öe	cSVMR^ýVCgZN^ýVã^SpeÏ‘ÿ:N^yWø‹¦ŒT`OêñT&^eg	Nû|¹ppe0§!"
+ acg_mec_e_clow_jing:0 "“^mLr·j•"
+ acg_mec_e_clow_jing_desc:0 "j•Lr.fgqb:W0\n§YF–›QëXl +15%ÿ²QûQ2O³R +10%0§!"
+
+ # ---------- +RýVc	gîOck ----------
+ acg_mec_e_clow_hold_wang:0 "“^mLr·‹sKNZ‹S"
+ acg_mec_e_clow_hold_gan:0 "“^mLr·uKNƒlW"
+ acg_mec_e_clow_hold_xiang:0 "“^mLr·ÔKN¾uÎ˜"
+ acg_mec_e_clow_hold_xiao:0 "“^mLr·ˆmKN–¡l"
+ acg_mec_e_clow_hold_ge:0 "“^mLr·LkKNnó—"
+ acg_mec_e_clow_hold_lei:0 "“^mLr·÷–KN—`"
+ acg_mec_e_clow_hold_shi:0 "“^mLr·âwKNz‘N"
+ acg_mec_e_clow_hold_hua:0 "“^mLr·±‚KNAu±‚"
+ acg_mec_e_clow_hold_qu:0 "“^mLr·qšKNTYAm"
+ acg_mec_e_clow_hold_yu:0 "“^mLr·è–KNu—"
+ acg_mec_e_clow_hold_jing:0 "“^mLr·j•KN.fgq"
+
+ # ---------- 6–BSŒp¾– ----------
+ acg_mec_e_clow_disaster:0 "“^mLrÍSlV"
+ acg_mec_e_clow_disaster_desc:0 "“^mLr„va×V‹SÇ†Nc	gw„vðXó—0àVÚ‹N³åNb‹Ù›NäSw„v›RÏ‘0"
+ ACG_MEC_E_clow_disaster_end_tt:0 "“^mLrÍSlVòTs^o`ÿcíu 10 t^	ÿ"
+
+ # ---------- úQLr‹NöN 1-8 ----------
+ ACG_MEC_E_clow.1.t:0 "uLr°sN"
+ ACG_MEC_E_clow.1.d:0 "Ü¹e.Oegˆmo`ÿN.V“^mLr(W+RýV„vW0WN>fbV†N0ƒR	éb†NêñT„vc	gwÿwN=f`O0"
+ ACG_MEC_E_clow.1.a:0 "°‹NƒR„vMOn0"
+ ACG_MEC_E_clow.2.t:0 "ˆmLr°sN"
+ ACG_MEC_E_clow.2.d:0 "	gºNÁ‰0RÐgµ^ÎW^Ì‘„vºNìNNN0Wˆm1Y0ˆmLròTÏuúQN0"
+ ACG_MEC_E_clow.2.a:0 "°‹NƒR„vMOn0"
+ ACG_MEC_E_clow.3.t:0 "÷–Lr°sN"
+ ACG_MEC_E_clow.3.d:0 "÷–‘NØvŽ(WNGrN^SŽN`O„v)YzzN0÷–LrŒb0R†N°e„vINºN0"
+ ACG_MEC_E_clow.3.a:0 "°‹NƒR„vMOn0"
+ ACG_MEC_E_clow.4.t:0 "âwLr°sN"
+ ACG_MEC_E_clow.4.d:0 "Ðg*NýV¶R„vSKbýV6qŒvÑSŒv-N0âwLròTÏu²‹IN0"
+ ACG_MEC_E_clow.4.a:0 "°‹NƒR„vMOn0"
+ ACG_MEC_E_clow.5.t:0 "±‚Lr°sN"
+ ACG_MEC_E_clow.5.d:0 "NGrRƒ0WNYKNô•Ván±‚0±‚LrK„0R†N+RºNKbÌ‘0"
+ ACG_MEC_E_clow.5.a:0 "°‹NƒR„vMOn0"
+ ACG_MEC_E_clow.6.t:0 "qšLr°sN"
+ ACG_MEC_E_clow.6.d:0 "³lAm9eS0FU–NYCSÌ‘0qšLr(W+RYTYAm0"
+ ACG_MEC_E_clow.6.a:0 "°‹NƒR„vMOn0"
+ ACG_MEC_E_clow.7.t:0 "è–Lr°sN"
+ ACG_MEC_E_clow.7.d:0 "ÐgMOTIN„vCgZýV6q3zúV—VNT8^t0è–Lr(WÿfÖN‘dNw)Y0"
+ ACG_MEC_E_clow.7.a:0 "°‹NƒR„vMOn0"
+ ACG_MEC_E_clow.8.t:0 "j•Lr°sN"
+ ACG_MEC_E_clow.8.d:0 "b:WNúQ°s†NPqV,‚„v›Q–0j•LròT«ˆÖNºNácOO0"
+ ACG_MEC_E_clow.8.a:0 "°‹NƒR„vMOn0"
+
+ # ---------- Œp¾– ----------
+ ACG_MEC_E_clow.100.t:0 "“^mLrÍSlV"
+ ACG_MEC_E_clow.100.d:0 "àVÚ‹‹SNOOÙ›NäSw„v›RÏ‘0Nb	g„vLrTöe1c1QY¦uÿÞ˜TÆ‰Î‘KNYƒRìNK„Û†NR:V„vKbÌ‘0"
+ ACG_MEC_E_clow.100.a:0 "ÅV‰˜ŠbƒRìNhQè:YÞVeg0"
+ ACG_MEC_E_clow.101.t:0 "ÍSlVs^o`"
+ ACG_MEC_E_clow.101.d:0 "“^mLr„všš¨RÈuŽNs^o`0ïSƒRìNòTÏuN(W`OKbÌ‘†N0"
+ ACG_MEC_E_clow.101.a:0 "b‰N=f=UN„vTrHh0"
+
+ # ---------- ÷–ûQ ----------
+ ACG_MEC_E_clow.200.t:0 "÷–ûQ"
+ ACG_MEC_E_clow.200.d:0 "`OTc	g÷–Lr„výV¶R±Rb0)Yzz(W`O4Yv˜ÂˆV`O:N-N÷–ûQKNR0"
+ ACG_MEC_E_clow.200.a:0 "b×S÷–ûQÿP% +100"
+ ACG_MEC_E_clow.200.b:0 "›Q–ƒnceÿ3zšR¦^ -10"
+ ACG_MEC_E_clow.200.c:0 "?eäN)TOWÿ?eœ^9ei—Û¦^ -750"
+
+ # ---------- cíu‹W0Rg ----------
+ ACG_MEC_E_clow.800.t:0 "ÔLr»y»S"
+ ACG_MEC_E_clow.800.d:0 "ŒNASt^„vQY¦u0Rg0ÔLr–Î˜ce»SÿIr…VNN!k«ˆˆcˆN0"
+ ACG_MEC_E_clow.800.a:0 "åwS†N0"
+ ACG_MEC_E_clow.810.t:0 "LkLrbkGk"
+ ACG_MEC_E_clow.810.d:0 "LkðXjP†N0LkLrÞV0RaSŒQñmY0"
+ ACG_MEC_E_clow.810.a:0 "åwS†N0"
+ ACG_MEC_E_clow.820.t:0 "±‚LrËQö–"
+ ACG_MEC_E_clow.820.d:0 "±‚gòTKS0±‚Lr»yKb0"
+ ACG_MEC_E_clow.820.a:0 "åwS†N0"
+ ACG_MEC_E_clow.830.t:0 "è–LrbkGk"
+ ACG_MEC_E_clow.830.d:0 "è–K„r^†N0è–LrÞV0RaSŒQ0"
+ ACG_MEC_E_clow.830.a:0 "åwS†N0"
+ ACG_MEC_E_clow.840.t:0 "j•Lr—fám"
+ ACG_MEC_E_clow.840.d:0 "PqVce»Sÿj•LrRVMO0"
+ ACG_MEC_E_clow.840.a:0 "åwS†N0"
+
+ # ---------- qšLr ----------
+ ACG_MEC_E_clow.850.t:0 "qšLr(uKS"
+ ACG_MEC_E_clow.850.d:0 "N!k˜Y„vT›Õl*mAmòTÏuŒmeQ0qšLrúQQY¦uÿÛeQ·QtS0"
+ ACG_MEC_E_clow.850.a:0 "åwS†N0"
+
+ # ---------- hQNS·QtS ----------
+ ACG_MEC_E_clow.900.t:0 "SpSŒg¨R"
+ ACG_MEC_E_clow.900.d:0 "SpSKNfNQ!kVËYûu˜0NN.V“^mLr–öeïSýw°sN0"
+ ACG_MEC_E_clow.900.a:0 "–öeÆQY0"
+
+ # ---------- CB ----------
+ cb_acg_mec_e_clow_seize:0 ":YÖS“^mLr"
+ cb_acg_mec_e_clow_reclaim:0 ":YÞVaSLr"
+
+ # ---------- b‰Nîvh ----------
+ ACG_MEC_E_clow_seize_war_name:0 ":YÖS“^mLrb‰N"
+ ACG_MEC_E_clow_reclaim_war_name:0 ":YÞVaSLrb‰N"
+
+ # ---------- ŒTs^ag>k ----------
+ acg_mec_e_clow_take_card:0 ":YÖS“^mLr"
+ acg_mec_e_clow_take_card_desc:0 "[FROM.GetName] S1Y»SƒRc	g„v“^mLrÿaSLrRVŽN [THIS.GetName] Nb	g0"
+ CB_ALLOWED_acg_mec_e_clow_take_card:0 ":YÖS“^mLr"
+ PEACE_acg_mec_e_clow_take_card:0 ":YÖS“^mLr"
+
+ # ---------- ‹sLrY²NLˆ¨R ----------
+ acg_mec_e_clow_wang_vassalize:0 "åN‹sKNTD–¸^"
+ acg_mec_e_clow_wang_vassalize_desc:0 "‹sLrAQ¸‹`OàeÆ‰žR›RîTÝÿSùR¹e³u:ND–¸^0Ïk!kD–¸^ˆmwN!k‹sLr˜¦^0"
+
+ # ---------- âwLr 200 chÿTTÿpe<P1uîOck,gSOê¨RUS:y	ÿ----------
+ acg_mec_e_clow_shi_m1:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m2:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m3:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m4:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m5:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m6:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m7:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m8:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m9:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m10:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m11:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m12:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m13:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m14:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m15:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m16:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m17:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m18:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m19:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m20:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m21:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m22:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m23:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m24:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m25:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m26:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m27:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m28:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m29:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m30:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m31:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m32:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m33:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m34:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m35:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m36:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m37:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m38:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m39:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m40:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m41:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m42:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m43:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m44:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m45:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m46:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m47:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m48:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m49:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m50:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m51:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m52:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m53:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m54:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m55:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m56:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m57:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m58:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m59:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m60:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m61:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m62:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m63:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m64:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m65:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m66:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m67:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m68:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m69:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m70:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m71:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m72:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m73:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m74:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m75:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m76:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m77:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m78:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m79:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m80:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m81:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m82:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m83:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m84:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m85:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m86:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m87:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m88:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m89:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m90:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m91:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m92:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m93:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m94:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m95:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m96:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m97:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m98:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m99:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m100:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m101:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m102:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m103:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m104:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m105:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m106:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m107:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m108:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m109:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m110:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m111:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m112:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m113:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m114:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m115:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m116:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m117:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m118:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m119:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m120:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m121:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m122:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m123:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m124:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m125:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m126:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m127:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m128:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m129:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m130:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m131:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m132:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m133:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m134:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m135:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m136:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m137:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m138:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m139:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m140:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m141:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m142:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m143:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m144:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m145:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m146:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m147:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m148:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m149:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m150:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m151:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m152:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m153:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m154:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m155:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m156:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m157:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m158:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m159:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m160:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m161:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m162:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m163:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m164:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m165:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m166:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m167:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m168:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m169:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m170:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m171:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m172:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m173:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m174:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m175:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m176:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m177:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m178:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m179:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m180:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m181:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m182:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m183:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m184:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m185:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m186:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m187:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m188:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m189:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m190:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m191:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m192:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m193:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m194:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m195:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m196:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m197:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m198:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m199:0 "âwLrKN=g"
+ acg_mec_e_clow_shi_m200:0 "âwLrKN=g"
+
+ ### CUSTOM_TOOLTIP
+ # ---------- “^mLryrCgÿˆcˆN / ²d• ----------
+ acg_mec_e_clow_wang_grant_tt:0 "ˆcˆN0§Y‹s§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\ncíuHeœgÿZg §G+1.0§!/t^\nã‰•Y²NLˆ¨R0§YåN‹sKNTD–¸^§!0ÿïS(u §G3§! !kÿN×S §Y100§! ÑSUS¦^NP–P–6R"
+ acg_mec_e_clow_wang_revoke_tt:0 "²d•0§Y‹s§!0Tÿ\n1Y»SZg §G+1.0§!/t^\n*g(uŒR„vD–¸^!kpejOŸ^\nÛeQ·QtSÿ§Y10§! t^"
+ acg_mec_e_clow_gan_grant_tt:0 "ˆcˆN0§Yu§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\n·ƒ—V˜¦^ÿ§G20§! !k\nÏk!kÑSUSwýNÿùR”^ÑSUS¦^˜Y §G+1§! ¹p\n˜¦^(uKSê¨R²d•ÿÛeQ·QtSÿ§Y10§! t^"
+ acg_mec_e_clow_gan_revoke_tt:0 "²d•0§Yu§!0Tÿ\niRYOÑSUS˜¦^jOŸ^\nÛeQ·QtSÿ§Y10§! t^"
+ acg_mec_e_clow_xiang_grant_tt:0 "ˆcˆN0§YÔ§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\ncíu §Y20§! t^ÿûy¨R¦^ §G+10.0%§!ÿF–›QÍdÃuHe‡s §G+50.0%§!\n0Rgê¨R²d•ÿàe·QtS"
+ acg_mec_e_clow_xiang_revoke_tt:0 "²d•0§YÔ§!0Tÿ\n1Y»Sûy¨R¦^ §G+10.0%§! NF–›QÍdÃuHe‡s §G+50.0%§!\n,gLràe·QtSÿïSËzsSÍ‘°eˆcˆN"
+ acg_mec_e_clow_xiao_grant_tt:0 "ˆcˆN0§Yˆm§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\nˆcˆNT §Y5§! t^…QàeÕl²d•\n²d•öeN!k'`Óu—rÿNb	gýV¶RùR`O„vµOeuib.V §G-50§!ÿNb	gˆ”ùR`O„vô•ŒQnö–"
+ acg_mec_e_clow_xiao_revoke_tt:0 "²d•0§Yˆm§!0öeÓu—rÿ\nNb	gýV¶RùR`O„vµOeuib.V §G-50§!\nNb	gˆ”ùR`O„vô•ŒQnö–\nÛeQ·QtSÿ§Y10§! t^"
+ acg_mec_e_clow_ge_grant_tt:0 "ˆcˆN0§YLk§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\ncíuHeœgÿY²NðX‰Š §G+2.0§!\ncíu §Y20§! t^ÿ0Rgb²d•öe	cN §YRó—*geg§! „vsQû|ÑS>eYe÷^qVÍT›Rÿ\n    sQû| §Y20§! ÊSåNNÿ§G+10§!\n    sQû| §Y50§! ÊSåNNÿ§G+25§!\n    sQû| §Y100§! ÊSåNNÿ§G+50§!\n    sQû| §Y150§! ÊSåNNÿ§G+75§!\n    sQû| §Y200§! ÊSåNNÿ§G+100§!\n    å‚Ró—*geg=f`O„v^SýVÿ˜Y §G+20§!"
+ acg_mec_e_clow_ge_revoke_tt:0 "²d•0§YLk§!0öeÓu—rÿ\n1Y»SY²NðX‰Š §G+2.0§!\n	cN §YRó—*geg§! „vsQû|ÑS>eYe÷^qVÍT›Rÿ\n    sQû| §Y20§! ÊSåNNÿ§G+10§!\n    sQû| §Y50§! ÊSåNNÿ§G+25§!\n    sQû| §Y100§! ÊSåNNÿ§G+50§!\n    sQû| §Y150§! ÊSåNNÿ§G+75§!\n    sQû| §Y200§! ÊSåNNÿ§G+100§!\n    å‚Ró—*geg=f`O„v^SýVÿ˜Y §G+20§!\nÛeQ·QtSÿ§Y10§! t^"
+ acg_mec_e_clow_lei_grant_tt:0 "ˆcˆN0§Y÷–§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\n`OjO:N2–¡V¹e†˜–ˆ«ˆ±Rböeæ‰ÑSÿÛIe¹ehQSOb×S0§Y÷–ûQ§!0\n    §MP%§!ÿ§R+10§!\n    §M3zšR¦^§!ÿ§R-1§!\n    §M?eœ^9ei—Û¦^§!ÿ§R-75§!\næ‰ÑSTËzsS²d•ÿÛeQ·QtSÿ§Y5§! t^"
+ acg_mec_e_clow_lei_revoke_tt:0 "²d•0§Y÷–§!0Tÿ\n1Y»S«ˆ±Rböe„v0§Y÷–ûQ§!0ÍSûQ\nÛeQ·QtSÿ§Y5§! t^"
+ acg_mec_e_clow_shi_grant_tt:0 "ˆcˆN0§Yâw§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\nˆcˆNT §Y5§! t^…QàeÕl²d•\n²d•öenzzYe÷^qVÍT›Rÿ	cÏk §G1§! ¹p·ƒ—VÿekuQjObýw›R §G+1.0%§!0ëXlSbûQ §G+1.0%§!ÿNP– §Y200§! ¹p	ÿ\nHeœgcíu §Y5§! :Wb—e"
+ acg_mec_e_clow_shi_revoke_tt:0 "²d•0§Yâw§!0öeÓu—rÿ\nnzzYe÷^qVÍT›R\nÏk §G1§! ¹pYe÷^qVÍT›RÿekuQjObýw›R §G+1.0%§!0ëXlSbûQ §G+1.0%§!ÿNP– §Y200§! ¹p	ÿ\ncíu §Y5§! :Wb—e\nÛeQ·QtSÿ§Y10§! t^"
+ acg_mec_e_clow_hua_grant_tt:0 "ˆcˆN0§Y±‚§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\ncíu §Y20§! t^ÿÑSUSb,g §G-10.0%§!ÿŒSb¦^ §G-0.10§!\nb‰NrÑSöeê¨R²d•ÿÛeQ·QtSÿ§Y10§! t^\n^—böe0RgRàe·QtS"
+ acg_mec_e_clow_hua_revoke_tt:0 "²d•0§Y±‚§!0Tÿ\n1Y»SÑSUSb,g §G-10.0%§! NŒSb¦^ §G-0.10§!\nÛeQ·QtSÿ§Y10§! t^"
+ acg_mec_e_clow_qu_grant_tt:0 "ˆcˆN0§Yqš§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\nËzIR˜YÓu—rN!khTgT›ÕlÿIrTY†˜N!kµNúQ	ÿ\n!kåeê¨R²d•ÿÛeQ·QtSÿ§Y15§! t^"
+ acg_mec_e_clow_qu_revoke_tt:0 "²d•0§Yqš§!0Tÿ\nàe˜YÓu—r\nÛeQ·QtSÿ§Y15§! t^"
+ acg_mec_e_clow_yu_grant_tt:0 "ˆcˆN0§Yè–§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\ncíuHeœgÿ^ýVCgZ §G+0.5§!\ncíu §Y20§! t^ÿ0Rgb²d•öe	cSVMR^ýVCgZÓu—rÿ\n    Ïk*N^yWbXTýVÿLˆ?e/Y²N/›Q‹NT §G+CgZ<P§! ¹p\n    å‚=f`O„v^ýVã^SÿÏk¹pQT §G+TNpe<P§! ¹p\n    `OÏk	gN*N^ýVã^Sÿ˜YT §G+10§! ¹p\n    å‚^ýVCgZSŽN §Y0§!ÿNÑS>e¹ppeÿ9e:N·ƒ—V §G20§! ^ýVCgZ"
+ acg_mec_e_clow_yu_revoke_tt:0 "²d•0§Yè–§!0öeÓu—rÿ\n1Y»S^ýVCgZ §G+0.5§!\nå‚SVMR^ýVCgZSŽN §Y0§!ÿ·ƒ—V §G20§! ^ýVCgZ\n&TR	cSVMR^ýVCgZÓu—rÿ\n    Ïk*N^yWbXTýVÿLˆ?e/Y²N/›Q‹NT §G+CgZ<P§! ¹p\n    å‚=f`O„v^ýVã^SÿÏk¹pQT §G+TNpe<P§! ¹p\n    `OÏk	gN*N^ýVã^Sÿ˜YT §G+10§! ¹p\nÛeQ·QtSÿ§Y10§! t^"
+ acg_mec_e_clow_jing_grant_tt:0 "ˆcˆN0§Yj•§!0Tÿ\nˆmwT›Õl<Pÿ§R50§!¹p\ncíu §Y20§! t^ÿF–›QëXl §G+15.0%§!ÿ²QûQ2O³R §G+10.0%§!\n0Rgê¨R²d•ÿàe·QtS"
+ acg_mec_e_clow_jing_revoke_tt:0 "²d•0§Yj•§!0Tÿ\n1Y»SF–›QëXl §G+15.0%§! N²QûQ2O³R §G+10.0%§!\n,gLràe·QtSÿïSËzsSÍ‘°eˆcˆN"
+
+ # ---------- ‹sLrY²NLˆ¨R ----------
+ acg_mec_e_clow_wang_vassalize_tt:0 "åN0§Y‹s§!0KN›RD–¸^ §Y[From.GetName]§!ÿ\nˆmw‹sLr˜¦^ÿ§R1§! !k\nàeÆ‰ÑSUS¦^NP–ÿôv¥c³u:ND–¸^\n˜¦^(uKSöe0§Y‹s§!0ê¨R»yKb"
+ ### CUSTOM_TOOLTIP_END
