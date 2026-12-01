@@ -1,0 +1,16 @@
+﻿l_english:
+
+ ### CLOW CARD ESTATE ###
+ # “^mLr6–BS,gSOÿcommon/estates/ACG_MEC_E_SKR_estate.txt
+ # ã‰•ÿSKR_clow_card_reform „v custom_attributesÿcommon/government_reforms/SKR_government_reforms.txt	ÿ
+ estate_acg_mec_e_clow_card: "“^mLr"
+ estate_acg_mec_e_clow_card_desc: "“^mLrN=fãlÿw=fåNS1j„vT››R:NQY¦u0ÄR¿RŽNaSLrKN-N„väSwa×V0Î˜04l0kp0÷–0QRNþvÏkN.VLrýácNwNýN›RÏ‘ÿmND–&^NwNýNagöN0SVƒRìN„vqVÍT›R³YØšöeÿaSLr„vðXó—OÖvÇgXN„v‰Nº‹0"
+
+ # yrCg!jgÿcommon/estate_privileges/ACG_MEC_E_SKR_privileges.txt
+ acg_mec_e_clow_card_privilege: "“^mLrQY¦u"
+ acg_mec_e_clow_card_privilege_desc: "N“^mLrËzNQY¦uÿ©‹ƒRìN„v›RÏ‘(WÙ*NýV¶RKNNAm¨R0\nÙ=fNag!jgyrCgÿàVÚ‹NqVÍT›RT +5%ÿHeœghYuzzÿ›OTíu.VaSLrY6R9e™Q0"
+
+ # ?eSO9ei— custom_attributes „vã‰•Ðc:yÿSKR_clow_card_reform N	ÿ
+ # ŸSHrT>k keyÿmechanic_enables_estate_janissaries_yesÿdomination_l_english.yml:2133	ÿ
+ mechanic_enables_estate_acg_mec_e_clow_card_yes: "=T(u§Y“^mLr§!6–BS0"
+ mechanic_enables_estate_acg_mec_e_clow_card: "=T(u§Y“^mLr§!6–BS0"

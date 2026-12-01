@@ -1,0 +1,71 @@
+# ============================================================
+# 小樱 SKR：库洛牌阶层（真·新阶层类型，不是 custom_name 改名）
+#
+# 【写法依据】
+#   原版 1.37.5 的 15 个阶层全都是硬编码类型，没有「新增阶层」实例；
+#   新阶层的唯一工程蓝本是参考工程 THE：
+#     THE\common\estates\THE_SEJ_estates.txt:1-83        estate_sej_downfall_guard
+#       （icon / base_influence / color / trigger / country_modifier_* /
+#         land_ownership_modifier / influence_from_dev_modifier /
+#         influence_modifier / loyalty_modifier / privileges 全套）
+#     THE\common\estates\THE_KEI_estate.txt:45-197      estate_the_haniwa
+#       （同上 + agendas 清单）
+#   字段语义回原版核对：
+#     VANILLA4\common\estates\08_janissaries.txt:1-1325  各字段实例
+#     VANILLA4\common\estates\999_special.txt:3-16       空壳阶层的最小合法写法
+#
+# 【解锁链（学原版耶尼切里，不是 tag 门控）】
+#   common\government_reforms\SKR_government_reforms.txt:1-21
+#     SKR_clow_card_reform -> custom_attributes = { enables_estate_acg_mec_e_clow_card = yes }
+#   原版同款：
+#     VANILLA4\common\government_reforms\06_government_reforms_common.txt:2191-2195
+#       custom_attributes = { enables_estate_janissaries = yes }
+#     VANILLA4\common\estates\08_janissaries.txt:7-25
+#       trigger = { ... has_government_attribute = enables_estate_janissaries ... }
+#   改挂在哪条改革上，阶层就跟着那条改革出现/消失。
+#
+# 【图标】
+#   icon = 12 = 原版 estates_icons.dds 第 12 帧（耶尼切里那张）。
+#   帧数上限：VANILLA4\interface\countryestatesview.gfx:3-6  noOfFrames = 15
+#   本 mod 没有自带 estates_icons.dds，也没覆盖 countryestatesview.gfx，
+#   所以 icon 只能写 1..15；写 16+ 会取不到贴图。要换专属图，得先加 dds 再改 noOfFrames
+#   （THE 就是这么扩展到 25 帧的：THE\interface\countryestatesview_touhou.gfx:1-14）。
+# ============================================================
+
+estate_acg_mec_e_clow_card = {
+	icon = 12
+	color = { 255 105 180 }
+
+	base_influence = 10
+	influence_from_dev_modifier = 1.0
+
+	# 只有持有「库洛魔法使」政体改革（带上述 custom_attributes）的国家才有这个阶层
+	trigger = {
+		has_government_attribute = enables_estate_acg_mec_e_clow_card
+	}
+
+	# 三段修正：按需求留空，数值自己填。
+	# 写法参考 VANILLA4\common\estates\08_janissaries.txt:28-39（happy/neutral/angry）
+	country_modifier_happy = { }
+	country_modifier_neutral = { }
+	country_modifier_angry = { }
+
+	# 阶层领地自带的修正（乘在该阶层占有的省份上），留空
+	land_ownership_modifier = { }
+
+	# 省份归哪个阶层：原版 16 个阶层文件 100% 都写这个字段，不写会有副作用。
+	# factor = 1 表示和其它阶层平分省份；想让库洛牌先不抢地（王冠领地 0% 份额）就改 factor = 0。
+	# 参考 VANILLA4\common\estates\08_janissaries.txt:45-71（带条件加权的完整写法）
+	province_independence_weight = {
+		factor = 1
+	}
+
+	# 特权登记：EU4 没有特权自动加载机制，common\estate_privileges\ 里定义了
+	# 还必须在这里列出来才会被载入（原版 426 个特权定义全部被 estates 文件引用，孤儿 = 0）。
+	privileges = {
+		acg_mec_e_clow_card_privilege
+	}
+
+	# 议程：暂不发议程。要发就照 THE_KEI_estate.txt:161-196 抄 estate_nobles_* 那套 id。
+	agendas = { }
+}

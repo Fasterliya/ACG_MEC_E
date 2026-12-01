@@ -1,0 +1,45 @@
+# ============================================================
+# 小樱 SKR：库洛牌阶层的特权（模板空壳）
+#
+# 【怎么用】一张卡牌 = 一条特权。复制 acg_mec_e_clow_card_privilege 整块，
+#   改 key（建议 acg_mec_e_card_windy_privilege 这种），改 icon、改数值，
+#   再把它加进 common\estates\ACG_MEC_E_SKR_estate.txt 的 privileges = { } 里。
+#
+# 【写法依据】
+#   原版字段全表：VANILLA4\common\estate_privileges\XX_example.txt:1-30
+#   原版实例（icon / land_share / max_absolutism / loyalty / influence /
+#              can_select / on_granted / penalties / conditional_modifier）：
+#       VANILLA4\common\estate_privileges\02_noble_privileges.txt:1-30
+#   小数写法（loyalty = 0.05 / influence = 0.05）：同上 6-7 行
+#   自定义阶层的特权挂法：THE\common\estate_privileges\THE_SEJ_privileges.txt:1-20
+#       （loyalty / influence / can_select = { has_estate = estate_sej_downfall_guard }）
+#
+# 【图标】icon 填 sprite 名，不是序号。可用的都是已存在的特权 sprite，
+#   本 mod 没有自带特权图，先用原版的 privilege_empty_throne
+#   （VANILLA4\interface\countryestatesview.gfx 里 name = "privilege_empty_throne" 那一项）。
+# ============================================================
+
+acg_mec_e_clow_card_privilege = {
+	icon = privilege_empty_throne
+
+	# 授予这条特权带来的忠诚 / 影响力变化（小数，0.05 = 5%）
+	loyalty = 0.05
+	influence = 0.05
+
+	# 只有真有这个阶层，这条特权才会出现在可授予列表里
+	can_select = {
+		has_estate = estate_acg_mec_e_clow_card
+	}
+
+	# 正面修正 / 负面修正：留空，自己填（填了就会在特权说明里自动列出来）
+	benefits = { }
+	penalties = { }
+
+	# 其它常用字段，需要时取消注释：
+	# land_share = 5                 # 授予时把 5% 王冠领地让给该阶层
+	# max_absolutism = -5            # 对最大专制主义的影响
+	# on_granted = { }               # 授予瞬间执行的效果（add_country_modifier 之类）
+	# on_revoked = { }               # 撤销瞬间执行的效果
+	# can_revoke = { always = yes }  # 撤销条件
+	# cooldown_years = 20            # 授予后多少年内不能撤销
+}

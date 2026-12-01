@@ -15,6 +15,18 @@ SKR_clow_card_reform = {
 		legitimacy = 1
 		governing_capacity = 200
 	}
+
+	# 启用「库洛牌」阶层（原版耶尼切里同款写法）：
+	#   VANILLA4\common\government_reforms\06_government_reforms_common.txt:2191-2195
+	#     custom_attributes = { enables_estate_janissaries = yes }
+	# 阶层本体 trigger 里用 has_government_attribute 读这个属性：
+	#   VANILLA4\common\estates\08_janissaries.txt:7-25
+	# 阶层本体：common\estates\ACG_MEC_E_SKR_estate.txt
+	# 本地化 key：mechanic_enables_estate_acg_mec_e_clow_card_yes
+	custom_attributes = {
+		enables_estate_acg_mec_e_clow_card = yes
+	}
+
 	conditional = {
 		allow = { always = yes }
 	}

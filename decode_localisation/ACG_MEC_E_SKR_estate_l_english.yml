@@ -1,0 +1,16 @@
+l_english:
+
+ ### CLOW CARD ESTATE ###
+ # 库洛牌阶层本体：common/estates/ACG_MEC_E_SKR_estate.txt
+ # 解锁：SKR_clow_card_reform 的 custom_attributes（common/government_reforms/SKR_government_reforms.txt）
+ estate_acg_mec_e_clow_card: "库洛牌"
+ estate_acg_mec_e_clow_card_desc: "库洛牌不是臣民，而是以小樱的魔力为契约、寄宿于卡牌之中的古老意志。风、水、火、雷、剑与盾——每一张牌都握着一份力量，也附带着一份条件。当它们的影响力足够高时，卡牌的声音会盖过朝堂上的争论。"
+
+ # 特权模板：common/estate_privileges/ACG_MEC_E_SKR_privileges.txt
+ acg_mec_e_clow_card_privilege: "库洛牌契约"
+ acg_mec_e_clow_card_privilege_desc: "与库洛牌立下契约，让它们的力量在这个国家之上流动。\n这是一条模板特权：忠诚与影响力各 +5%，效果栏留空，供后续逐张卡牌复制改写。"
+
+ # 政体改革 custom_attributes 的解锁提示（SKR_clow_card_reform 上）
+ # 原版同款 key：mechanic_enables_estate_janissaries_yes（domination_l_english.yml:2133）
+ mechanic_enables_estate_acg_mec_e_clow_card_yes: "启用§Y库洛牌§!阶层。"
+ mechanic_enables_estate_acg_mec_e_clow_card: "启用§Y库洛牌§!阶层。"
