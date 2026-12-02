@@ -84,10 +84,14 @@
 
 ### AI_ACCEPTANCE
  ACG_MEC_E_SKR_ANNEX_BONUS: "àVb¹e(W^ýV-N„vÏu%„"
+ ACG_MEC_E_SKR_KING_BONUS: "àV“^mLr„vZT"
 ### AI_ACCEPTANCE_END
 
 ### L2_CUSTOM_TOOLTIP
  acg_mec_e_SKR_demand_annex_tt: "[From.GetName] b:NbýV„v §M^ýVÝO²b†˜§!ÿv^¡‹eQ^ýVÝO²b†˜peÏ‘0"
+ acg_mec_e_SKR_hts_protection_tt: "å‚ §M*gegYe÷^§!ÿHTS	ÿÝO	gbýV^SýV«ŽýNÿcíu·ƒ—Vÿt^¦^Ye÷^qVÍT›R §G+1§!0.OYe:V¦^ §G+2.0%§!"
+ acg_mec_e_SKR_clow_power: "^ýV:g6R›RÏ‘"
+ acg_mec_e_SKR_hts_power: "„‹s„v‡^²b"
  acg_mec_e_SKR_supervision_tt: "[From.GetName] lS:NbýV„v §M^ýVã^S§!0"
  acg_mec_e_SKR_supervision_cost_tt: "	cùR¹eÑSUS¦^cbd–ÿÏk §G1§! ¹pÑSUS¦^ §R-1§! Lˆ?e¹pÿå‚ƒR=f^ýVÝO²b†˜ÿQ	cÏk §G2§! ¹pÑSUS¦^ §R-1§! ^ýVCgZÿLˆ?e¹pgNOïScb0R -100	ÿ0"
  acg_mec_e_SKR_lis_imperial_subject_tt: "§MÌ‘¯e,g§! l:Nb¹e„v §M^ýVã^S§!ÿv^ùRbýV·ƒ—V §G+150§! ‹Ya0"

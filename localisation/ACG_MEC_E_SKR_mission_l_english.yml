@@ -105,3 +105,20 @@
  acg_mec_e_SKR_imperial_supervision_desc: "Šb [From.GetName] ÎNê»l^SýV6e't:N §M^ýVã^S§!ÿƒR²NúQ8fNY²N„vêINCgÿïSåN«ˆbìNTv^teT0"
  acg_mec_e_SKR_imperial_supervision_tooltip: "Šb [From.GetName] lS:NbýV„v §M^ýVã^S§!0"
 ### DIPLOMATIC_ACTION_END
+
+### TRANSPARENT
+ ACG_MEC_E_SKR_transparent.1.t: "8ce"
+ ACG_MEC_E_SKR_transparent.1.d: "±.VLr(W`Ocô•ýV6qØS‰†N0¸ub—Ø=fŸSeg„vþVHhÿ¹tSùRNNIQÿÏP«ˆŒÎNÙ*NNLu‰‰¹b»S†NNSWW0\n\n“^mLr«ˆfS„v¬wô•ÿƒR°‹OO„vN‰N¹p¡lØSêS=fNQ=f0¸u0†N0"
+ ACG_MEC_E_SKR_transparent.1.a: "&&"
+ acg_mec_e_SKR_transparent_drift: "fLr8ce"
+ acg_mec_e_SKR_cb_transparent: "fLr"
+ acg_mec_e_SKR_cb_transparent_desc: "Lr«ˆfSKNTÿ1SNQ^SŽN¸u„vNLu†N0ŠbƒRÿbÞVegÿ=f6eÏ…w„v,gýw0"
+ ACG_MEC_E_SKR_transparent.2.t: "Î˜jP†N"
+ ACG_MEC_E_SKR_transparent.2.d: "±5–«ˆ˜bweg„vÎ˜ŒgV†N0›Q–Í‘°e)ŽÞVêñT„vÍ‘Ï‘Ì‘LròTÏuÞV0R¸u„v¶r`ÿ‰RY—0WºŽ(W`OKbÌ‘0"
+ ACG_MEC_E_SKR_transparent.2.a: "&&"
+ ACG_MEC_E_SKR_WAR_NAME_TRANSPARENT: "fLrb‰N"
+ po_acg_take_transparent: ":YLr"
+ po_acg_take_transparent_desc: ":YÖSùR¹ec	g„vhQèfLrÿv^ŠbvQ†˜W³ueQ^y1WWlš^ýV0"
+ CB_ALLOWED_po_acg_take_transparent: ":YLr"
+ PEACE_po_acg_take_transparent: ":YLr"
+### TRANSPARENT_END
