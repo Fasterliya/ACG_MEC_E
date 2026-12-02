@@ -4,76 +4,125 @@ acg_mec_e_SKR_mission_slot_1 = {
 	ai = yes
 	has_country_shield = yes
 	potential = { tag = SKR } 
-
+	
 	acg_mec_e_SKR_mission_1_1 = {
 		icon = mission_unknown_mission
 		position = 1
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
+		
+		trigger = { 
+			if = {
+				limit = { 
+					ai = yes
+				}
+				is_year = 1450
+			}
+			else = {
+				always = yes
+			}
+		} 
+		
 		effect = { 
 			add_prestige = 25
+			add_splendor = 50
 			# 触发事件「封印之书」
-			# 	主要说明介绍小樱库洛牌的触发机制
+			# 	主要说明介绍小樱库洛牌的出现，收集机制
 			# 选项1
 			# 	了解
-		 } 
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_1_2 = {
 		icon = mission_unknown_mission
 		position = 2
 		required_missions = { acg_mec_e_SKR_mission_1_1 } 
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		
+		trigger = { 
+			# custom_trigger_tooltip = {
+			# 	tooltip = xxxxxx (自定义，保持前缀acg_mec_e规则)
+			# }
+			# # 计数ROOT至少获得第一张牌
+			# 使用calc_true_if 写法
+		} 
+		
+		effect = { 
+			
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_1_3 = {
 		icon = mission_unknown_mission
 		position = 3
 		required_missions = { acg_mec_e_SKR_mission_1_2 } 
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
+		
+		trigger = { 
+			# 判断至少获得解锁4张库洛牌
+			# 判断custom_trigger_tooltip变量库洛牌的解放次数，根据使用特权，不同的三种特权各自的结算方式中结算时，结算时都会+1技术，
+			# 已经至少使用3次
+		} 
+		
 		effect = {  } 
 	}
-
+	
 	acg_mec_e_SKR_mission_1_4 = {
 		icon = mission_unknown_mission
 		position = 4
 		required_missions = { acg_mec_e_SKR_mission_1_3 } 
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
+		
+		trigger = { 
+			# custom_trigger_tooltip继续使用这个，tt的本地化中可以通过[Root.variable.GetValue]的写法来写出0/3这样还差几次的本地化写法
+			# 至少解放次数计数超过 10次
+		} 
+		
 		effect = {  } 
 	}
-
+	
 	acg_mec_e_SKR_mission_1_5 = {
 		icon = mission_unknown_mission
 		position = 5
 		required_missions = { acg_mec_e_SKR_mission_1_4 } 
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		
+		trigger = { 
+			#所有卡牌均出世（除了王牌）
+			#所有卡牌均被ROOT拥有（除了王牌）
+		} 
+		
+		effect = { 
+			add_prestige = 25
+			#获得修正「最后的审判」持续到游戏结束：库洛牌阶层忠诚均衡点+10%，全阶层特权槽+1，阶层互动的冷却-20% 全阶层影响力-5% 年度威望+0.5
+			#解锁「王牌」出世的事件，小樱将会持有王牌解锁
+			#解锁征服改革3级「透明牌」
+			#机制的decode loc
+			#在拥有此改革时，在结算除了王牌以外的牌特权时，会有10%的概率逸散事件，逸散事件「逸散事件」有10个，对应除了王牌以外的所有牌
+			#逸散有两种结果，25%并且抽选视野内的ai国家，非root的属国的国家获得修正，修正远高于之前的国家修正。75%概率由小樱的卡牌直接升级特权，特权升级为透明牌类型，效果修正均得到加强
+			#就是写一个升级的flag，写一个新的透明牌版本的特权和机制重写一遍，根据升级的flag互斥升级，并且升级时移除那个初级版本。如甘升级效果：接下来的20次种地可以额外提高2点发展度，并且在发展度到30时，获得全建筑升级效果：（使用p社的所有upgrade_tax_building = yes,可以有fort production manpower forcelimit等写法）
+			#获得透明牌的国家，SKR获得争对其的特殊cb「透明牌」-25%ae -25%战争分数花费，必须勾选特殊条款「夺牌」，25分数，夺牌后继承库洛牌。并且将其加入神圣罗马帝国
+			#使用oa灭亡国家或者使用王牌的附庸机制附庸的国家，SKR也会出事件获得其卡牌。	
+			#每张牌的升级效果你可以一个一个和我讨论请教之后再确认		
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_1_7 = {
 		icon = mission_unknown_mission
 		position = 7
 		required_missions = { acg_mec_e_SKR_mission_1_5 } 
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		
+		trigger = { 
+			#至少2个类型的牌升级为透明牌
+		} 
+		
+		effect = { 
+			add_adm_power = 75
+			add_dip_power = 75
+			add_mil_power = 75
+			#王牌的基础同意倾向额外+20，tt来源写任务名称 无色透明
+			#获得修正「无色透明」持续到游戏结束：直属州治理成本-15% 撤销阶层特权槽的忠诚度变化 +5% 免费外交政策+1 
+		} 
 	}
 }
 acg_mec_e_SKR_mission_slot_2 = {
@@ -82,17 +131,33 @@ acg_mec_e_SKR_mission_slot_2 = {
 	ai = yes
 	has_country_shield = yes
 	potential = { tag = SKR } 
-
+	
 	acg_mec_e_SKR_mission_2_1 = {
 		icon = mission_unknown_mission
 		position = 1
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		
+		trigger = { 
+			if = {
+				limit = { 
+					ai = yes
+				}
+				always = yes
+			}
+			else = {
+				TMY = {
+					alliance_with = ROOT
+				}
+			}
+		} 
+		
+		effect = { 
+			# 触发，翔牌出世的事件,这个事件使得小樱直接解锁「翔」牌特权
+			# 添加事件预览tt
+			# 添加与知世TMY的关系修正50，信任度添加20
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_2_2 = {
 		icon = mission_unknown_mission
 		position = 2
@@ -100,43 +165,107 @@ acg_mec_e_SKR_mission_slot_2 = {
 			acg_mec_e_SKR_mission_2_1
 			acg_mec_e_SKR_mission_3_1
 		}
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			owned_by = TMY
+		} 
+		
+		trigger = { 
+			alliance_with = TMY
+			marriage_with = TMY
+			TMY = {
+				has_opinion = {
+					who = ROOT
+					value = 150
+				}
+			}
+		} 
+		
+		effect = { 
+			add_dip_power = 75	
+			# TMY触发事件「决心」
+			# 选项1.成为SKR的附庸国
+			# 选项2.不会发生，取消SKR和TMY的历史友邦 ，可知性让SKR可以看到选择
+			# 若TMY发展度大于100或者与SKR处于战争中，则选择1的factor改成乘以0，否则为99，选项2为1
+			# 事件预览tt
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_2_3 = {
 		icon = mission_unknown_mission
 		position = 3
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = {
+			area = silesia_area
+			NOT = {
+				OR = {
+					owned_by = ROOT
+					owned_by_subject_of = ROOT
+				}
+			}
+		} 
+		
+		trigger = { 
+			silesia_area = {
+				type = all
+				owned_by = ROOT
+			}
+		} 
+		
+		effect = { 
+			# 获得修正「神滨之约」持续到游戏结束： 外交官+2 年度教廷影响力+0.25
+			# custom_tooltip = 
+			# 
+			add_adm_power = 75
+			# 解锁特殊外交行动 new diplomatic action「帝国外交行动：要求归附」
+			# 争对所有属于hre的国家，可以被接纳和拒绝。根据好感度，发展度对比等等类似原版附庸的硬性要求和变化要求。
+			# SKR作为ai的使用倾向极高，不顾一切的会去使用这个，并且若SKR为ai时，对方接纳度+15
+			# 效果：对方成为ROOT的特殊附庸「帝国保护领」，保持较高的独立外交性，受到宗主国的保护，并且会加入宗主国的战争，不能向同类型的附庸开战，但是可以自由扩张
+			# 「帝国保护领」可以通过 new diplomatic action「帝国外交行动：帝国监管」转变为自治能力更低的附属国「帝国臣属」，并且这个转化dip是不需要同意，可以按照发展度挡位消耗帝国威望转化
+			# 针对自己的附庸国使用「帝国监管」不消耗帝国权威就可以直接转变为「帝国臣属」
+			# 「帝国保护领」转而帝国监管，根据每点对方的发展度需要花费0.5点帝国权威，除此之外的每点发展度需要1点行政点（通过export对方的发展度变量，然后运算使用while来扣除帝国权威和行政点，由于行政点至少为-100，所以把条件tt写清楚和预计扣除的行政点写法tt里）
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_2_4 = {
 		icon = mission_unknown_mission
 		position = 4
 		required_missions = { acg_mec_e_SKR_mission_2_3 } 
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		
+		trigger = { 
+			# 条件1. 帝国事变东方的二次元身份已经结束
+			# 条件2.任意国家使用any检测已经成为了root的「帝国保护领」
+		} 
+		
+		effect = { 
+			add_prestige = 25
+			# 获得50力量投射，不会衰减
+			# 分支奖励
+			# 若root的陆军上限和发展度均高于 118罗马的拥有者
+			# 解锁cb，争对所有对于 持有意大利region任意省份，不是神圣罗马帝国成员的国家。这场战争ae-25% 战争分数花费-25%
+			# 可以索取省份，附庸，必须勾选特殊条款「回归帝国」20分之后才能索取
+			# 「回归帝国」：对方from 的所有领土和自身加入帝国，并且成为root的「帝国保护领」，帝国权威增长15
+			
+			# 若root的陆军上限和发展度不满足， else
+			# 则：获得修正「德意志经营重心」持续到游戏结束 发展成本-15% 建造时间-20%
+			# 行政点+100 军事点+100 外交点+100
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_2_6 = {
 		icon = mission_unknown_mission
 		position = 6
 		required_missions = { acg_mec_e_SKR_mission_1_5 } 
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		
+		trigger = { 
+			# 条件：使用「王牌」尝试附庸1次任意发展度高于100的国家（使用在对应的位置满足条件技术）
+			# 使用custom_trigger_tooltip
+		} 
+		
+		effect = { 
+			add_prestige_or_monarch_power = 10
+			# 获得修正「牌之主」持续到游戏结束：库洛牌阶层忠诚均衡点+10% 改善关系+25%
+		} 
 	}
 }
 acg_mec_e_SKR_mission_slot_3 = {
@@ -145,85 +274,174 @@ acg_mec_e_SKR_mission_slot_3 = {
 	ai = yes
 	has_country_shield = yes
 	potential = { tag = SKR } 
-
+	
 	acg_mec_e_SKR_mission_3_1 = {
 		icon = mission_unknown_mission
 		position = 1
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		
+		trigger = { 
+			OR = {
+				army_size_percentage = 0.90
+				army_size = 15
+			}
+		} 
+		
+		effect = { 
+			# 获得修正「库洛魔法使」持续10年 陆军士气+10% 陆军维护费-10%
+			# 解锁争对IRH的cb「强迫附庸」 持续15年
+			silesia_area = {
+				add_permanent_claim = ROOT
+			}
+			moravia_area = {
+				add_permanent_claim = ROOT
+			}
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_3_2 = {
 		icon = mission_unknown_mission
 		position = 2
 		required_missions = { acg_mec_e_SKR_mission_3_1 } 
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			OR = {
+				area = silesia_area
+				area = bohemia_area
+				area = moravia_area
+				area = erzgebirge_area
+			}
+		} 
+		
+		trigger = { 
+			silesia_area = { type = all owned_by = ROOT }
+			moravia_area = { type = all owned_by = ROOT }
+			bohemia_area = { type = all owned_by = ROOT }
+			erzgebirge_area = { type = all owned_by = ROOT }
+		} 
+		
+		effect = { 
+			add_adm_power = 75
+			# 获得修正 「波西米亚王冠」持续到游戏结束
+			# 	建造花费 -10%
+			# 	国内贸易竞争力 +33%
+			# 	提升贸易中心等级花费 -25%
+		} 
 	}
-
-	acg_mec_e_SKR_mission_3_3 = {
-		icon = mission_unknown_mission
-		position = 3
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
-	}
-
-	acg_mec_e_SKR_mission_3_4 = {
-		icon = mission_unknown_mission
-		position = 4
-		required_missions = { acg_mec_e_SKR_mission_3_3 } 
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
-	}
-
-	acg_mec_e_SKR_mission_3_5 = {
-		icon = mission_unknown_mission
-		position = 5
-		required_missions = { acg_mec_e_SKR_mission_2_4 } 
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
-	}
-
-	acg_mec_e_SKR_mission_3_6 = {
-		icon = mission_unknown_mission
-		position = 6
-		required_missions = { acg_mec_e_SKR_mission_3_5 } 
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
-	}
-
-	acg_mec_e_SKR_mission_3_7 = {
-		icon = mission_unknown_mission
-		position = 7
-		required_missions = {
-			acg_mec_e_SKR_mission_2_6
-			acg_mec_e_SKR_mission_3_6
-			acg_mec_e_SKR_mission_4_6
+	
+	acg_mec_e_SKR_mission_3_3 = { #初音
+	icon = mission_unknown_mission
+	position = 3
+	provinces_to_highlight = {  } 
+	
+	trigger = { 
+		HTS = {
+			has_opinion = {
+				who = ROOT
+				value = 180
+			}
 		}
-		provinces_to_highlight = {  } 
+		alliance_with = HTS
+	} 
+	
+	effect = { 
+		# HTS触发事件「来自萌王的保护」 选项1 效果成为SKR的帝国臣属（factor99若发展度大于50或与SKR处于战争中则乘以0）， 选项2 拒绝，HTS和SKR互相信任-10（factor1，若发展度低于50或与SKR为盟友，则乘以0）
+		# tt若保有HTS作为我们的附庸国，持续获得修正：年度教廷影响力+1，传教强度 +2.0% 实现方法：SKR的1级government reform的单独写一个解锁的mechanic能力，参考NNM的hidden power写法，注意此hidden power始终存在于这个reform，只是buff的条件是HTS是root附庸且完成这个任务的时候才解锁，就是0时就有，并且不会增长）
+		add_stability = 1
+		add_splendor = 75
+		#分支奖励 若当前教廷影响力大于0，每根据1点教廷影响力获得1点行政点（实现方法，单独写一个scripted effect使用if limit200次，若大于等于200给200，然后一直枚举到若大于等于1给1）
+	} 
+}
 
-		trigger = {  } 
+acg_mec_e_SKR_mission_3_4 = {
+	icon = mission_unknown_mission
+	position = 4
+	required_missions = { acg_mec_e_SKR_mission_3_3 } 
+	provinces_to_highlight = {  } 
+	
+	trigger = { 
+		always = no
+		
+	} 
+	
+	effect = { 
+		#预留任务，不做
+	} 
+}
 
-		effect = {  } 
+acg_mec_e_SKR_mission_3_5 = {
+	icon = mission_unknown_mission
+	position = 5
+	required_missions = { acg_mec_e_SKR_mission_2_4 } 
+	provinces_to_highlight = {  } 
+	
+	trigger = { 
+		# 条件1.所有神圣罗马帝国领土均由神圣罗马帝国的一部分的国家持有
+		# 条件2.「帝国保护领」已经存在5个（calcif计数真值计算附庸国类型的对应数量）
+	} 
+	
+	effect = { 
+		# 获得100魔法值
+		# 获得修正「附庸诸侯」： 年度威望+0.5 持续10年
+		# tt，然后hidden解锁flag，与另一个HTS存在的trigger检测mechanic一样，也是government reform1初始自带的mechanic，加一个新的0-1000的power（一开始就有）只是效果修正的trigger才刚解锁，任务hidden理解遍历while计数一次附庸国类型，给power加1点，之后每次通过对应的「外交行动」转化国家为帝国「帝国保护领时」，解锁flag的效果额外提升1点这个power，来达到mechanic power计算的效果
+		# 达到的效果就是，现在每有1位帝国保护领，额外获得+2的周期性魔法值获得的修正。也就是这个mechanicpower满值1000时对应2000的这个修正，正好是每1对应2，不会自然变动
+	} 
+}
+
+acg_mec_e_SKR_mission_3_6 = {
+	icon = mission_unknown_mission
+	position = 6
+	required_missions = { acg_mec_e_SKR_mission_3_5 } 
+	provinces_to_highlight = {  } 
+	
+	trigger = { 
+		# 条件1.所有神圣罗马帝国诸侯持续25年未陷入战争
+		# 条件2.所有的神圣罗马帝国诸侯均为我们的「帝国保护领」或普通附庸，或「帝国臣属」
+	} 
+	
+	effect = { 
+		# 获得修正「帝国的和平」持续到游戏结束：全国叛乱度-2，行政效率+5%，外交官+1，商品产出修正+10%，周期性魔法值+15
+		# custom tooltip，治下所有省份-100分离主义
+	} 
+}
+
+acg_mec_e_SKR_mission_3_7 = {
+	icon = mission_unknown_mission
+	position = 7
+	required_missions = {
+		acg_mec_e_SKR_mission_2_6
+		acg_mec_e_SKR_mission_3_6
+		acg_mec_e_SKR_mission_4_6
 	}
+	provinces_to_highlight = { 
+		OR = {
+			region = north_german_region
+			region = south_german_region
+			region = italy_region
+		}
+		NOT = {
+			OR = {
+				owned_by = ROOT
+				owned_by_subject_of = ROOT
+			}
+		}
+	} 
+	
+	trigger = { 
+		total_development = 1500
+		is_great_power = yes
+	} 
+	
+	effect = { 
+		#王牌的外交行动「」升级，附庸发展度上限提升到1200，在此之前的王牌改成上限600点发展度的trigger，triggertt写清楚，升级的实现方法「写两个同名外交行动，再任务解锁的flag中互斥即可」
+		#王牌的外交行动「」基础同意倾向提升20
+		#获得修正「萌王」持续到游戏结束：步兵作战能力+15% 正统信仰人力修正+25% 每月自治度变化-0.05 附庸提供的陆军上限+100%
+		
+		#分支奖励tt
+		#若完成任务时，我们或者我们的属国拥有 北德意志，南德意志，意大利区域的所有省份
+		#获得修正「重建的二次元帝国」持续到游戏结束：陆军士气15% 全国人力修正+25% 顾问花费-15% 传教强度+1.0%
+		#行政科技提升1级
+	} 
+}
 }
 acg_mec_e_SKR_mission_slot_4 = {
 	slot = 4
@@ -231,17 +449,36 @@ acg_mec_e_SKR_mission_slot_4 = {
 	ai = yes
 	has_country_shield = yes
 	potential = { tag = SKR } 
-
+	
 	acg_mec_e_SKR_mission_4_1 = {
 		icon = mission_unknown_mission
 		position = 1
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			
+		} 
+		
+		trigger = { 
+			266 = {
+				OR = {
+					development = 30
+					has_production_building_trigger = yes
+				}
+				has_tax_building_trigger = yes
+			}
+		} 
+		
+		effect = { 
+			north_german_region = {
+				add_permanent_claim = ROOT
+			}
+			#省份266（布拉格），获得省份修正持续到游戏结束：贸易竞争力+50，本地生产效率+15%，本地建造时间-25%（省份修正均为本地修正）
+			#分支奖励tt1
+			#若通过发展度完成任务，获得add treasury 500金钱
+			#分支奖励tt
+			#若通过大教堂完成任务，治下所有erzgebirge_area bohemia_area,获得本地税收+33%，思潮传播+100%，持续25年
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_4_2 = {
 		icon = mission_unknown_mission
 		position = 2
@@ -250,42 +487,102 @@ acg_mec_e_SKR_mission_slot_4 = {
 			acg_mec_e_SKR_mission_5_1
 		}
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		
+		trigger = { 
+			# OR = {
+			# 	条件1.与首都位于north german地区的2个国家结盟，且对root好感度高于150,信任度高于60
+			# 	条件2.num of 北德意志region的省份value持有8个，
+			# }
+		} 
+		
+		effect = {  
+			add_dip_power = 75
+			#分支奖励tt，
+			#若通过外交结盟完成任务，则帝国外交行动「要求归附」让对方成为「帝国保护领」的基础概率提升20
+			#分支奖励tt
+			#若通过征服完成任务，为至多我们持有的，北德region的，未持有核心的省份添加核心。陆军传统+25
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_4_3 = {
 		icon = mission_unknown_mission
 		position = 3
 		required_missions = { acg_mec_e_SKR_mission_4_2 } 
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			region = north_german_region
+			NOT = {
+				owns_or_subject_of = ROOT
+			}
+		} 
+		
+		trigger = { 
+			north_german_region = {
+				type = all
+				owns_or_subject_of = ROOT
+			}
+		} 
+		
+		effect = { 
+			# 获得修正「北德魔法使诸邦」持续到游戏结束，帝国威望增长+25%，科技花费-5%
+			add_prestige = 10
+			add_stability_or_adm_power = 1
+			add_adm_power = 50
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_4_5 = {
 		icon = mission_unknown_mission
 		position = 5
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			is_part_of_hre = yes
+			NOT = {
+				religion = ROOT
+			}
+		} 
+		
+		trigger = { 
+			# 条件1.拥有4位盟友OR2位是选帝侯的盟友
+			# 条件2.外交声誉至少为2OR宗教理念已完成
+		} 
+		
+		effect = { 
+			# 获得修正「边邑敕令」持续15年
+			# 省份战争分数花费 -5% ，教士忠诚均衡点 +10% 传教士 +1
+			#
+			# 解锁争对拥有hre的领土，且宗教非未来教廷的国家，解锁cb「恢复帝国边境」
+			# 可以索取省份，附庸，和强迫改教，分数花费-50% ae-50%
+			# 索取的省份限制是is part of hre
+			# 在这场战争中割让的省份（on action 省份转移割让的oa），直接会转变为未来教廷，每次获得5教廷影响力
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_4_6 = {
 		icon = mission_unknown_mission
 		position = 6
 		required_missions = { acg_mec_e_SKR_mission_5_5 } 
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			region = carpathia_region
+			NOT = {
+				OR = {
+					owned_by = ROOT
+					owned_by_subject_of = ROOT
+				}
+			}
+		} 
+		
+		trigger = { 
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 20
+				region = carpathia_region
+			}
+		} 
+		
+		effect = { 
+			add_prestige = 10
+			add_dip_power = 75
+			# 获得修正「匈牙利国王」持续25年
+			# 每年威望+1 稳定度花费-15% 核心化花费-10%
+		} 
 	}
 }
 acg_mec_e_SKR_mission_slot_5 = {
@@ -294,60 +591,191 @@ acg_mec_e_SKR_mission_slot_5 = {
 	ai = yes
 	has_country_shield = yes
 	potential = { tag = SKR } 
-
+	
 	acg_mec_e_SKR_mission_5_1 = {
 		icon = mission_unknown_mission
 		position = 1
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			province_id = 4725
+		} 
+		
+		trigger = { 
+			4725 = {
+				development = 10
+				has_trade_building_trigger = yes
+				has_production_building_trigger = yes
+			}
+		} 
+		
+		effect = { 
+			# 获得争对LIS的「强迫附庸」cb 持续100年
+			add_legitimacy = 10
+			add_prestige = 10
+			austria_proper_area = {
+				add_permanent_claim = ROOT
+			}
+			inner_austria_area = {
+				add_permanent_claim = ROOT
+			}
+			# 触发事件「库特纳霍拉银矿」
+			# 选择1 进行大肆开发： 4725产物变为金矿
+			# 选择2 通过引入移民来建设生产，效果：
+			# 使用add_or_upgrade_production_building = yes 升级4725的工坊，并且
+			# for循环，随机10点生产发展度分配到我们的核心省份
+			# 使用custom tooltip，和事件预览，获得修正「因德日赫产业」持续到游戏结束 年利息-0.5
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_5_3 = {
 		icon = mission_unknown_mission
 		position = 3
 		required_missions = { acg_mec_e_SKR_mission_5_1 } 
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			OR = {
+				area = austria_proper_area
+				area = inner_austria_area
+			}
+			NOT = {
+				OR = {
+					owned_by = ROOT
+					owned_by_subject_of = ROOT
+				}
+			}
+		} 
+		
+		trigger = { 
+			OR = {
+				LIS = {
+					is_subject_of = ROOT
+				}
+				AND = {
+					austria_proper_area = {
+						type = all
+						owned_by = ROOT
+					}
+					inner_austria_area = {
+						type = all
+						owned_by = ROOT
+					}
+				}
+			}
+		} 
+		
+		effect = { 
+			# 获得修正「零之秘宝」持续到游戏结束 科技花费-5% 理念花费-5%
+			# 分支任务奖励tt
+			# 若通过附庸LIS完成任务：LIS转变为ROOT的附庸国类型「帝国臣属」，获得争对ROOT的好感度修正+150，若「消牌」未现世，则直接触发现世事件并由小樱解锁的事件
+			# 若通过征服LIS领土完成任务：行政点数+150，使用tt：所有国家对于root清除30的侵略扩张影响
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_5_4 = {
 		icon = mission_unknown_mission
 		position = 4
 		required_missions = { acg_mec_e_SKR_mission_4_3 } 
 		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		
+		trigger = { 
+			#在小樱的治下，我们的省份发展度至少手动提升（0/30），使用variable计数，on start初始设置时初始情况下set 0，每次on development 三大类的oa时候+1，使用custom trigger tooltip提示
+			bohemia_area = {
+				is_prosperous = yes
+			}
+			erzgebirge_area = {
+				is_prosperous = yes
+			}
+			num_of_owned_provinces_with = {
+				value = 8
+				NOT = {
+					possible_buildings = 2
+				}
+			}
+		} 
+		
+		effect = { 
+			add_splendor = 200
+			add_adm_power = 50
+			add_dip_power = 50
+			add_mil_power = 50
+			# 分支任务TT，若我们处于黄金时代，将获得以下修正「黄金时代」持续到游戏结束：陆军士气+5%，海军士气+5% 所有点数花费-5% 商品产出修正+5% 最大专制度+5 繁荣度增长+0.5
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_5_5 = {
 		icon = mission_unknown_mission
 		position = 5
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			owned_by = ROOT
+			NOT = {
+				has_forcelimit_building_trigger = yes
+			}
+		} 
+		
+		trigger = { 
+			if = {
+				limit = {
+					ai = yes
+				}
+				land_forcelimit = 40
+			}
+			else = {
+				OR = {
+					has_commanding_three_star = yes	 #三星将领
+					num_of_regiments_at_full_drill = 25 #操练部队
+				}
+				land_forcelimit = 40
+				num_of_provinces_owned_or_owned_by_subjects_with = {
+					value = 8
+					has_forcelimit_building_trigger = yes
+				}
+			}
+		} 
+		
+		effect = { 
+			# 分支奖励tt
+			# 若通过操练部队完成任务，获得修正「中央军制改革」持续到游戏结束 操练度损失-25% 操练度获取+20% 训练度+5%
+			# 若通过三星奖励完成任务，获得修正「中央军权改革」持续到游戏结束 陆军将领冲击+1 陆军将领火力+1
+			add_prestige = 15
+			poland_region = {
+				add_permanent_claim = ROOT
+			}
+			carpathia_region = {
+				add_permanent_claim = ROOT
+			}
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_5_6 = {
 		icon = mission_unknown_mission
 		position = 6
 		required_missions = { acg_mec_e_SKR_mission_5_5 } 
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			region = poland_region
+			NOT = {
+				OR = {
+					owned_by = ROOT
+					owned_by_subject_of = ROOT
+				}
+			}
+		} 
+		
+		trigger = { 
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 15
+				region = poland_region
+			}
+		} 
+		
+		effect = { 
+			#获得修正「波兰王冠」持续到游戏结束：年度正统性+0.5 商人团+1 生产效率+10%
+			add_dip_power = 200
+			add_mercantilism = 10
+			# custom_tooltip = x
+			# 分支奖励tt，若我们在波兰region至少有8个工坊
+			# 则：随机的20点生产发展度分配到我们满足条件的省份
+			# 满足的省份获得 本地修正持续到游戏结束 本地商品产出修正+33%
+		} 
 	}
-
+	
 	acg_mec_e_SKR_mission_5_7 = {
 		icon = mission_unknown_mission
 		position = 7
@@ -355,10 +783,35 @@ acg_mec_e_SKR_mission_slot_5 = {
 			acg_mec_e_SKR_mission_5_6
 			acg_mec_e_SKR_mission_4_6
 		}
-		provinces_to_highlight = {  } 
-
-		trigger = {  } 
-
-		effect = {  } 
+		provinces_to_highlight = { 
+			OR = {
+				region = poland_region
+				region = carpathia_region
+			}
+			NOT = {
+				owns_or_subject_of = ROOT
+			}
+		} 
+		
+		trigger = {
+			num_of_provinces_owned_or_owned_by_subjects_with = {
+				value = 30
+				OR = {
+					region = poland_region
+					region = carpathia_region
+				}
+			}
+		} 
+		
+		effect = { 
+			add_adm_power = 200
+			add_dip_power = 200
+			add_army_tradition = 25
+			# 分支奖励
+			# 若年份不晚于1550年，且施法等级达到5（acg有变量），且法术强度至少为15（acgr magic government mechanic_1的值governmentpower，tt）
+			# 获得修正「波兰与匈牙利的皇帝」 外交关系+1，步兵火力+1，理念花费-10%，科技花费-10%，持续到游戏结束
+			# 否则
+			# 获得修正「波兰与匈牙利的皇帝」 外交关系+1，步兵火力+1，理念花费-10%，科技花费-10%，持续15年
+		 } 
 	}
 }
