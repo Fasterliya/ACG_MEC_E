@@ -461,9 +461,9 @@ acg_mec_e_SKR_mission_slot_4 = {
 			266 = {
 				OR = {
 					development = 30
-					has_production_building_trigger = yes
+					has_tax_building_trigger = yes
 				}
-				has_tax_building_trigger = yes
+				has_production_building_trigger = yes
 			}
 		} 
 		
@@ -475,7 +475,7 @@ acg_mec_e_SKR_mission_slot_4 = {
 			#分支奖励tt1
 			#若通过发展度完成任务，获得add treasury 500金钱
 			#分支奖励tt
-			#若通过大教堂完成任务，治下所有erzgebirge_area bohemia_area,获得本地税收+33%，思潮传播+100%，持续25年
+			#若通过教堂完成任务，治下所有erzgebirge_area bohemia_area,获得本地税收+33%，思潮传播+100%，持续25年
 		} 
 	}
 	
