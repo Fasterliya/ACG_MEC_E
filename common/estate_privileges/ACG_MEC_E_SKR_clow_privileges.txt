@@ -95,7 +95,7 @@ acg_mec_e_clow_xiang = {
 	loyalty = -0.10
 	benefits = {
 		movement_speed = 0.10
-		army_drill_gain = 0.50
+		drill_gain_modifier = 0.50
 	}
 	can_select = {
 		has_country_flag = acg_mec_e_clow_xiang_held

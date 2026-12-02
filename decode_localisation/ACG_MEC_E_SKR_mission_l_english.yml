@@ -1,0 +1,79 @@
+l_english:
+### EVENT
+ ACG_MEC_E_clow.300.t: "封印之书"
+ ACG_MEC_E_clow.300.d: "王都的旧书库里，那本落了二十年的褐色皮册被人翻开了。书脊上烫着一行早已褪色的名字，扉页夹着的符纸在你指尖碎成灰。\n\n书页之间，十一张卡牌各自散落——它们不是死物，风从字缝里穿过时，纸面会轻轻颤一下。这些是§Y库洛牌§!，每一张都寄居着一个「§Y库洛§!」。\n\n它们会自己选择现世的地方，落在一个与你毫不相干的国家手里；也会被人抢走、被人献上、被人当作交易的筹码。若你的库洛牌阶层失序——忠诚太低而势力太大——它们会在一夜之间散给整个大陆的强权。\n\n把十一张全部收回，是这本书留给你的唯一一道题。"
+ ACG_MEC_E_clow.300.a: "我明白了。"
+
+ ACG_MEC_E_clow.301.t: "最后一张"
+ ACG_MEC_E_clow.301.d: "十张牌在你掌心排开时，封印之书的最后一页自己翻了过来。\n\n那一页上什么都没画，只在正中压着一枚没有落款的印记。你伸手去取，指腹先触到的不是纸，是某种近乎沉默的重量——§Y王§!。\n\n它不需要被收服。它一直在等你把其余十张带回来。"
+ ACG_MEC_E_clow.301.a: "收下它。"
+
+ ACG_MEC_E_clow.302.t: "风把纸带来了"
+ ACG_MEC_E_clow.302.d: "窗没开，纸却已经从桌面上浮起来。\n\n那是§Y翔§!——它在你面前停了一息，像一只认路的鸟，然后落回你手里，安静得仿佛从未离开。\n\n知世在门外笑了一声：「它自己来找你的。」"
+ ACG_MEC_E_clow.302.a: "我知道。"
+
+ ACG_MEC_E_clow.303.t: "决心"
+ ACG_MEC_E_clow.303.d: "知世把摄像机放在桌上，镜头没开。\n\n「我想了很久。」她说得很慢，「你做你要做的事，我做我能做的事。但如果只是站在旁边看，那我不过是你故事里的一个配角。」\n\n她抬起眼：「让我站到你这边来。不是被你保护的那一边。」"
+ ACG_MEC_E_clow.303.a: "那么，就站到我身边。"
+ ACG_MEC_E_clow.303.b: "这条路，你不该跟上来。"
+
+ ACG_MEC_E_clow.304.t: "来自萌王的保护"
+ ACG_MEC_E_clow.304.d: "使节带来了一封盖着未来教廷印玺的信，措辞客气，落款处却只写着一个字：§Y葱§!。\n\n信里说，教廷愿意把这片土地置于自己的羽翼之下——名义上臣属，实际上仍由你自己作主；教廷不问你的内政，只在你被人围攻时替你出面。\n\n代价是，从今以后你在帝国的位置上，要被记在她的名下。"
+ ACG_MEC_E_clow.304.a: "接受这份庇护。"
+ ACG_MEC_E_clow.304.b: "不必了。"
+
+ ACG_MEC_E_clow.305.t: "库特纳霍拉银矿"
+ ACG_MEC_E_clow.305.d: "矿脉的旧图纸摊在桌上，勘测的人指着山腹：「底下还有东西，而且比上面这些更值钱。」\n\n两条路摆在面前：\n\n一是直接往下挖——把整座山翻过来，让它吐出它藏了几百年的东西。快，粗暴，管用。\n\n二是把外面的人请进来。他们懂怎么把石头变成产业，怎么让一座矿养活一座城，而不只是养活一支军队。慢，麻烦，但长久了算你的。"
+ ACG_MEC_E_clow.305.a: "往下挖。"
+ ACG_MEC_E_clow.305.b: "把人请进来。"
+
+ ACG_MEC_E_clow.306.t: "无声的歌"
+ ACG_MEC_E_clow.306.d: "没有风，没有声音，桌上的纸却自己立了起来。\n\n§Y歌§!——它在你面前安静地停了很久，久到你以为它不打算选你。然后它慢慢落下来，贴在你手背上，凉得像一句没说出口的话。\n\n「它在等你听。」知世轻声说。"
+ ACG_MEC_E_clow.306.a: "我在听。"
+### EVENT_END
+
+### MODIFER
+ acg_mec_e_SKR_last_judgment: "最后的审判"
+ acg_mec_e_SKR_colorless_transparent: "无色透明"
+ acg_mec_e_SKR_shenbin_pact: "神滨之约"
+ acg_mec_e_SKR_german_economy: "德意志经营重心"
+ acg_mec_e_SKR_card_master: "牌之主"
+ acg_mec_e_SKR_clow_magician: "库洛魔法使"
+ acg_mec_e_SKR_bohemian_crown: "波西米亚王冠"
+ acg_mec_e_SKR_vassal_princes: "附庸诸侯"
+ acg_mec_e_SKR_empire_peace: "帝国的和平"
+ acg_mec_e_SKR_moe_king: "萌王"
+ acg_mec_e_SKR_rebuilt_empire: "重建的二次元帝国"
+ acg_mec_e_SKR_north_german_states: "北德魔法使诸邦"
+ acg_mec_e_SKR_border_edict: "边邑敕令"
+ acg_mec_e_SKR_hungarian_king: "匈牙利国王"
+ acg_mec_e_SKR_jindrich_industry: "因德日赫产业"
+ acg_mec_e_SKR_zero_treasure: "零之秘宝"
+ acg_mec_e_SKR_golden_age: "黄金时代"
+ acg_mec_e_SKR_central_army_reform: "中央军制改革"
+ acg_mec_e_SKR_central_command_reform: "中央军权改革"
+ acg_mec_e_SKR_polish_crown: "波兰王冠"
+ acg_mec_e_SKR_polish_hungarian_emperor: "波兰与匈牙利的皇帝"
+ acg_mec_e_SKR_prague_boom: "布拉格的繁荣"
+ acg_mec_e_SKR_institution_boom: "学园都市"
+ acg_mec_e_SKR_polish_trade_boom: "波兰工坊"
+### MODIFER_END
+
+### CB
+ acg_mec_e_SKR_cb_return_empire: "回归帝国"
+ acg_mec_e_SKR_cb_return_empire_desc: "意大利的土地本就属于帝国。它被外人拿在手里太久了，久到连他们自己都忘了它是谁的。"
+ acg_mec_e_SKR_cb_reclaim_hre: "恢复帝国边境"
+ acg_mec_e_SKR_cb_reclaim_hre_desc: "神罗的边境之内，不该有异教的旗帜。把失地收回来，让它们重新回到教廷的注视之下。"
+ ACG_MEC_E_SKR_WAR_NAME_RETURN_EMPIRE: "回归帝国战争"
+ ACG_MEC_E_SKR_WAR_NAME_RECLAIM_HRE: "恢复帝国边境战争"
+### CB_END
+
+### DIPOMATIC
+ po_acg_return_to_empire: "回归帝国"
+ po_acg_return_to_empire_desc: "对方的全部领土与自身一同加入神圣罗马帝国，并接受帝国的庇护。"
+### DIPOMATIC_END
+
+### GOVERNEMNT
+ acg_mec_e_SKR_transparent_reform: "透明牌"
+ acg_mec_e_SKR_transparent_reform_desc: "被透明化的库洛牌不再是纸。它们变成光、变成风、变成某种介于存在与不存在之间的东西——而持有它们的人，开始学会用另一种方式使用它们。"
+### GOVERNEMNT_END

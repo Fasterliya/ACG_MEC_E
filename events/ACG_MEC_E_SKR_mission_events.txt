@@ -1,0 +1,218 @@
+# 库洛牌任务树 · L1 事件
+# namespace 沿用 ACG_MEC_E_clow，编号从 300 起，避开现有 1-8 / 100 / 101 / 200 / 800 / 810 / 820 / 830 / 840 / 850 / 900 / 999
+# 说明：本工程的持有形态是「旗标 + 阶层特权」，事件只负责把 _spawned / _held 旗标打上，
+#       特权能否授予由 <card>_held 旗标在特权 is_valid 里判定（见 common/estate_privileges/ACG_MEC_E_SKR_clow_privileges.txt）
+namespace = ACG_MEC_E_clow
+
+# ── 300 封印之书（1_1）────────────────────────────────────────
+# 玩家读完知道四件事：11 张牌 / 随机出世 / 可被别国抢 / 灾难会把牌打散
+country_event = {
+	id = ACG_MEC_E_clow.300
+	title = ACG_MEC_E_clow.300.t
+	desc = ACG_MEC_E_clow.300.d
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = ACG_MEC_E_clow.300.a
+	}
+}
+
+# ── 301 王牌出世（1_5）───────────────────────────────────────
+country_event = {
+	id = ACG_MEC_E_clow.301
+	title = ACG_MEC_E_clow.301.t
+	desc = ACG_MEC_E_clow.301.d
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = ACG_MEC_E_clow.301.a
+		set_country_flag = acg_mec_e_clow_wang_spawned
+		set_country_flag = acg_mec_e_clow_wang_held
+		custom_tooltip = acg_mec_e_SKR_card_unlock_tt
+	}
+}
+
+# ── 302 翔牌出世（2_1）───────────────────────────────────────
+country_event = {
+	id = ACG_MEC_E_clow.302
+	title = ACG_MEC_E_clow.302.t
+	desc = ACG_MEC_E_clow.302.d
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = ACG_MEC_E_clow.302.a
+		set_country_flag = acg_mec_e_clow_xiang_spawned
+		set_country_flag = acg_mec_e_clow_xiang_held
+		custom_tooltip = acg_mec_e_SKR_card_unlock_tt
+	}
+}
+
+# ── 303 决心（2_2，在 TMY 身上触发，SKR 可见）──────────────────
+# 选 1：成为 SKR 附庸；发展度 ≥100 或正与 SKR 交战时 AI 权重归零
+# 选 2：取消历史友邦；发展度 <50 或与 SKR 结盟时 AI 权重归零
+country_event = {
+	id = ACG_MEC_E_clow.303
+	title = ACG_MEC_E_clow.303.t
+	desc = ACG_MEC_E_clow.303.d
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		tag = SKR
+	}
+
+	option = {
+		name = ACG_MEC_E_clow.303.a
+		vassalize = FROM
+		ai_chance = {
+			factor = 99
+			modifier = {
+				factor = 0
+				total_development = 100
+			}
+			modifier = {
+				factor = 0
+				war_with = FROM
+			}
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_clow.303.b
+		remove_historical_friend = FROM
+		FROM = {
+			remove_historical_friend = ROOT
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { total_development = 50 }
+			}
+			modifier = {
+				factor = 0
+				alliance_with = FROM
+			}
+		}
+	}
+}
+
+# ── 304 来自萌王的保护（3_3，在 HTS 身上触发，SKR 可见）──────────
+# 选 1：成为 SKR 的「帝国臣属」（附庸类型本体在 L2，这里只打待转化旗标）
+# 选 2：拒绝，互相信任 -10
+country_event = {
+	id = ACG_MEC_E_clow.304
+	title = ACG_MEC_E_clow.304.t
+	desc = ACG_MEC_E_clow.304.d
+	is_triggered_only = yes
+	major = yes
+	major_trigger = {
+		tag = SKR
+	}
+
+	option = {
+		name = ACG_MEC_E_clow.304.a
+		set_country_flag = acg_mec_e_SKR_hts_imperial_subject_pending
+		custom_tooltip = acg_mec_e_SKR_hts_subject_tt
+		ai_chance = {
+			factor = 99
+			modifier = {
+				factor = 0
+				total_development = 50
+			}
+			modifier = {
+				factor = 0
+				war_with = FROM
+			}
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_clow.304.b
+		add_trust = {
+			who = FROM
+			value = -10
+		}
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { total_development = 50 }
+			}
+			modifier = {
+				factor = 0
+				alliance_with = FROM
+			}
+		}
+	}
+}
+
+# ── 305 库特纳霍拉银矿（5_1）──────────────────────────────────
+# 选 1：4725 产物转为金矿
+# 选 2：升级 4725 工坊 + 10 点生产发展度随机分到核心省 + 「因德日赫产业」永久修正
+country_event = {
+	id = ACG_MEC_E_clow.305
+	title = ACG_MEC_E_clow.305.t
+	desc = ACG_MEC_E_clow.305.d
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = ACG_MEC_E_clow.305.a
+		4725 = {
+			change_trade_goods = gold
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_clow.305.b
+		4725 = {
+			add_or_upgrade_production_building = yes
+		}
+		# 10 次循环：每次随机挑一个核心省 +1 生产发展度
+		set_variable = {
+			which = acg_mec_e_SKR_dev_loop
+			value = 10
+		}
+		while = {
+			limit = {
+				check_variable = {
+					which = acg_mec_e_SKR_dev_loop
+					value = 1
+				}
+			}
+			random_owned_province = {
+				limit = {
+					is_core = ROOT
+				}
+				add_base_production = 1
+			}
+			subtract_variable = {
+				which = acg_mec_e_SKR_dev_loop
+				value = 1
+			}
+		}
+		add_country_modifier = {
+			name = acg_mec_e_SKR_jindrich_industry
+			duration = -1
+		}
+	}
+}
+
+# ── 306 歌牌出世（3_4）───────────────────────────────────────
+country_event = {
+	id = ACG_MEC_E_clow.306
+	title = ACG_MEC_E_clow.306.t
+	desc = ACG_MEC_E_clow.306.d
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = ACG_MEC_E_clow.306.a
+		set_country_flag = acg_mec_e_clow_ge_spawned
+		set_country_flag = acg_mec_e_clow_ge_held
+		custom_tooltip = acg_mec_e_SKR_card_unlock_tt
+	}
+}

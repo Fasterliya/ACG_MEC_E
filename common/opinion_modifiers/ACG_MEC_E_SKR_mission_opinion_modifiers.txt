@@ -1,0 +1,8 @@
+# 库洛牌任务树 · L1 关系修正
+# 2_1：与知世（TMY）结盟时，给 TMY 挂一条一次性 +50 关系修正
+# 块格式照原版 common/opinion_modifiers/00_opinion_modifiers.txt:702-705（opinion + yearly_decay）
+
+acg_mec_e_SKR_tomoeda_bond = {
+	opinion = 50
+	yearly_decay = 0
+}

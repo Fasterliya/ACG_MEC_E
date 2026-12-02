@@ -13,14 +13,26 @@
 
 on_adm_development = {
 	acg_mec_e_clow_dev_adm_effect = yes
+	# 5_4：手动发展度计数（省份作用域，owner = 国家）
+	owner = {
+		acg_mec_e_SKR_dev_count_effect = yes
+	}
 }
 
 on_dip_development = {
 	acg_mec_e_clow_dev_dip_effect = yes
+	# 5_4：手动发展度计数（省份作用域，owner = 国家）
+	owner = {
+		acg_mec_e_SKR_dev_count_effect = yes
+	}
 }
 
 on_mil_development = {
 	acg_mec_e_clow_dev_mil_effect = yes
+	# 5_4：手动发展度计数（省份作用域，owner = 国家）
+	owner = {
+		acg_mec_e_SKR_dev_count_effect = yes
+	}
 }
 
 on_battle_won_country = {

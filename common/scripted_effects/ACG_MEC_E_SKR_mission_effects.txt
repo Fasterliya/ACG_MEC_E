@@ -1,0 +1,261 @@
+# 库洛牌任务树 · L1 封装效果
+# 本工程硬规范：scripted_effects 的 key 一律以 _effect 结尾
+# 变量写法取自 ACG1：加值用 change_variable，初始化用 set_variable（ACG1 events/ManaEvent.txt:73-76 / :103-106）
+
+# ── 解放计数：每张牌完成一次结算 → +1 ─────────────────────────────
+# 变量只增不清零；读取点在 1_3（≥3）与 1_4（≥10）
+acg_mec_e_SKR_release_count_effect = {
+	change_variable = {
+		which = acg_mec_e_SKR_clow_release_count
+		value = 1
+	}
+}
+
+# 变量初始化（on_startup 调一次；变量不存在时先给 0，避免脏读）
+acg_mec_e_SKR_init_release_count_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = acg_mec_e_SKR_release_count_ready }
+		}
+		set_variable = {
+			which = acg_mec_e_SKR_clow_release_count
+			value = 0
+		}
+		set_country_flag = acg_mec_e_SKR_release_count_ready
+	}
+}
+
+# ── 5_4：手动发展度计数（三类发展各 +1，共 30 上限由节点 trigger 自行判 ≥30）──
+acg_mec_e_SKR_dev_count_effect = {
+	if = {
+		limit = {
+			has_country_flag = acg_mec_e_SKR_dev_count_ready
+		}
+		change_variable = {
+			which = acg_mec_e_SKR_dev_count
+			value = 1
+		}
+	}
+}
+
+acg_mec_e_SKR_init_dev_count_effect = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = acg_mec_e_SKR_dev_count_ready }
+		}
+		set_variable = {
+			which = acg_mec_e_SKR_dev_count
+			value = 0
+		}
+		set_country_flag = acg_mec_e_SKR_dev_count_ready
+	}
+}
+
+# ── 3_3 分支：教廷影响力 1 点换 1 点行政点，200 封顶 ────────────────
+# 用降序 if / else_if 阶梯：命中最高档即停，等效「每 1 点换 1 点」
+# papal_influence 作为 trigger 的原版用法：missions/EMP_Bavarian_Missions.txt:683
+acg_mec_e_SKR_papal_to_adm_effect = {
+	if = {
+		limit = { papal_influence = 200 }
+		add_adm_power = 200
+	}
+	else_if = { limit = { papal_influence = 199 } add_adm_power = 199 }
+	else_if = { limit = { papal_influence = 198 } add_adm_power = 198 }
+	else_if = { limit = { papal_influence = 197 } add_adm_power = 197 }
+	else_if = { limit = { papal_influence = 196 } add_adm_power = 196 }
+	else_if = { limit = { papal_influence = 195 } add_adm_power = 195 }
+	else_if = { limit = { papal_influence = 194 } add_adm_power = 194 }
+	else_if = { limit = { papal_influence = 193 } add_adm_power = 193 }
+	else_if = { limit = { papal_influence = 192 } add_adm_power = 192 }
+	else_if = { limit = { papal_influence = 191 } add_adm_power = 191 }
+	else_if = { limit = { papal_influence = 190 } add_adm_power = 190 }
+	else_if = { limit = { papal_influence = 189 } add_adm_power = 189 }
+	else_if = { limit = { papal_influence = 188 } add_adm_power = 188 }
+	else_if = { limit = { papal_influence = 187 } add_adm_power = 187 }
+	else_if = { limit = { papal_influence = 186 } add_adm_power = 186 }
+	else_if = { limit = { papal_influence = 185 } add_adm_power = 185 }
+	else_if = { limit = { papal_influence = 184 } add_adm_power = 184 }
+	else_if = { limit = { papal_influence = 183 } add_adm_power = 183 }
+	else_if = { limit = { papal_influence = 182 } add_adm_power = 182 }
+	else_if = { limit = { papal_influence = 181 } add_adm_power = 181 }
+	else_if = { limit = { papal_influence = 180 } add_adm_power = 180 }
+	else_if = { limit = { papal_influence = 179 } add_adm_power = 179 }
+	else_if = { limit = { papal_influence = 178 } add_adm_power = 178 }
+	else_if = { limit = { papal_influence = 177 } add_adm_power = 177 }
+	else_if = { limit = { papal_influence = 176 } add_adm_power = 176 }
+	else_if = { limit = { papal_influence = 175 } add_adm_power = 175 }
+	else_if = { limit = { papal_influence = 174 } add_adm_power = 174 }
+	else_if = { limit = { papal_influence = 173 } add_adm_power = 173 }
+	else_if = { limit = { papal_influence = 172 } add_adm_power = 172 }
+	else_if = { limit = { papal_influence = 171 } add_adm_power = 171 }
+	else_if = { limit = { papal_influence = 170 } add_adm_power = 170 }
+	else_if = { limit = { papal_influence = 169 } add_adm_power = 169 }
+	else_if = { limit = { papal_influence = 168 } add_adm_power = 168 }
+	else_if = { limit = { papal_influence = 167 } add_adm_power = 167 }
+	else_if = { limit = { papal_influence = 166 } add_adm_power = 166 }
+	else_if = { limit = { papal_influence = 165 } add_adm_power = 165 }
+	else_if = { limit = { papal_influence = 164 } add_adm_power = 164 }
+	else_if = { limit = { papal_influence = 163 } add_adm_power = 163 }
+	else_if = { limit = { papal_influence = 162 } add_adm_power = 162 }
+	else_if = { limit = { papal_influence = 161 } add_adm_power = 161 }
+	else_if = { limit = { papal_influence = 160 } add_adm_power = 160 }
+	else_if = { limit = { papal_influence = 159 } add_adm_power = 159 }
+	else_if = { limit = { papal_influence = 158 } add_adm_power = 158 }
+	else_if = { limit = { papal_influence = 157 } add_adm_power = 157 }
+	else_if = { limit = { papal_influence = 156 } add_adm_power = 156 }
+	else_if = { limit = { papal_influence = 155 } add_adm_power = 155 }
+	else_if = { limit = { papal_influence = 154 } add_adm_power = 154 }
+	else_if = { limit = { papal_influence = 153 } add_adm_power = 153 }
+	else_if = { limit = { papal_influence = 152 } add_adm_power = 152 }
+	else_if = { limit = { papal_influence = 151 } add_adm_power = 151 }
+	else_if = { limit = { papal_influence = 150 } add_adm_power = 150 }
+	else_if = { limit = { papal_influence = 149 } add_adm_power = 149 }
+	else_if = { limit = { papal_influence = 148 } add_adm_power = 148 }
+	else_if = { limit = { papal_influence = 147 } add_adm_power = 147 }
+	else_if = { limit = { papal_influence = 146 } add_adm_power = 146 }
+	else_if = { limit = { papal_influence = 145 } add_adm_power = 145 }
+	else_if = { limit = { papal_influence = 144 } add_adm_power = 144 }
+	else_if = { limit = { papal_influence = 143 } add_adm_power = 143 }
+	else_if = { limit = { papal_influence = 142 } add_adm_power = 142 }
+	else_if = { limit = { papal_influence = 141 } add_adm_power = 141 }
+	else_if = { limit = { papal_influence = 140 } add_adm_power = 140 }
+	else_if = { limit = { papal_influence = 139 } add_adm_power = 139 }
+	else_if = { limit = { papal_influence = 138 } add_adm_power = 138 }
+	else_if = { limit = { papal_influence = 137 } add_adm_power = 137 }
+	else_if = { limit = { papal_influence = 136 } add_adm_power = 136 }
+	else_if = { limit = { papal_influence = 135 } add_adm_power = 135 }
+	else_if = { limit = { papal_influence = 134 } add_adm_power = 134 }
+	else_if = { limit = { papal_influence = 133 } add_adm_power = 133 }
+	else_if = { limit = { papal_influence = 132 } add_adm_power = 132 }
+	else_if = { limit = { papal_influence = 131 } add_adm_power = 131 }
+	else_if = { limit = { papal_influence = 130 } add_adm_power = 130 }
+	else_if = { limit = { papal_influence = 129 } add_adm_power = 129 }
+	else_if = { limit = { papal_influence = 128 } add_adm_power = 128 }
+	else_if = { limit = { papal_influence = 127 } add_adm_power = 127 }
+	else_if = { limit = { papal_influence = 126 } add_adm_power = 126 }
+	else_if = { limit = { papal_influence = 125 } add_adm_power = 125 }
+	else_if = { limit = { papal_influence = 124 } add_adm_power = 124 }
+	else_if = { limit = { papal_influence = 123 } add_adm_power = 123 }
+	else_if = { limit = { papal_influence = 122 } add_adm_power = 122 }
+	else_if = { limit = { papal_influence = 121 } add_adm_power = 121 }
+	else_if = { limit = { papal_influence = 120 } add_adm_power = 120 }
+	else_if = { limit = { papal_influence = 119 } add_adm_power = 119 }
+	else_if = { limit = { papal_influence = 118 } add_adm_power = 118 }
+	else_if = { limit = { papal_influence = 117 } add_adm_power = 117 }
+	else_if = { limit = { papal_influence = 116 } add_adm_power = 116 }
+	else_if = { limit = { papal_influence = 115 } add_adm_power = 115 }
+	else_if = { limit = { papal_influence = 114 } add_adm_power = 114 }
+	else_if = { limit = { papal_influence = 113 } add_adm_power = 113 }
+	else_if = { limit = { papal_influence = 112 } add_adm_power = 112 }
+	else_if = { limit = { papal_influence = 111 } add_adm_power = 111 }
+	else_if = { limit = { papal_influence = 110 } add_adm_power = 110 }
+	else_if = { limit = { papal_influence = 109 } add_adm_power = 109 }
+	else_if = { limit = { papal_influence = 108 } add_adm_power = 108 }
+	else_if = { limit = { papal_influence = 107 } add_adm_power = 107 }
+	else_if = { limit = { papal_influence = 106 } add_adm_power = 106 }
+	else_if = { limit = { papal_influence = 105 } add_adm_power = 105 }
+	else_if = { limit = { papal_influence = 104 } add_adm_power = 104 }
+	else_if = { limit = { papal_influence = 103 } add_adm_power = 103 }
+	else_if = { limit = { papal_influence = 102 } add_adm_power = 102 }
+	else_if = { limit = { papal_influence = 101 } add_adm_power = 101 }
+	else_if = { limit = { papal_influence = 100 } add_adm_power = 100 }
+	else_if = { limit = { papal_influence = 99 } add_adm_power = 99 }
+	else_if = { limit = { papal_influence = 98 } add_adm_power = 98 }
+	else_if = { limit = { papal_influence = 97 } add_adm_power = 97 }
+	else_if = { limit = { papal_influence = 96 } add_adm_power = 96 }
+	else_if = { limit = { papal_influence = 95 } add_adm_power = 95 }
+	else_if = { limit = { papal_influence = 94 } add_adm_power = 94 }
+	else_if = { limit = { papal_influence = 93 } add_adm_power = 93 }
+	else_if = { limit = { papal_influence = 92 } add_adm_power = 92 }
+	else_if = { limit = { papal_influence = 91 } add_adm_power = 91 }
+	else_if = { limit = { papal_influence = 90 } add_adm_power = 90 }
+	else_if = { limit = { papal_influence = 89 } add_adm_power = 89 }
+	else_if = { limit = { papal_influence = 88 } add_adm_power = 88 }
+	else_if = { limit = { papal_influence = 87 } add_adm_power = 87 }
+	else_if = { limit = { papal_influence = 86 } add_adm_power = 86 }
+	else_if = { limit = { papal_influence = 85 } add_adm_power = 85 }
+	else_if = { limit = { papal_influence = 84 } add_adm_power = 84 }
+	else_if = { limit = { papal_influence = 83 } add_adm_power = 83 }
+	else_if = { limit = { papal_influence = 82 } add_adm_power = 82 }
+	else_if = { limit = { papal_influence = 81 } add_adm_power = 81 }
+	else_if = { limit = { papal_influence = 80 } add_adm_power = 80 }
+	else_if = { limit = { papal_influence = 79 } add_adm_power = 79 }
+	else_if = { limit = { papal_influence = 78 } add_adm_power = 78 }
+	else_if = { limit = { papal_influence = 77 } add_adm_power = 77 }
+	else_if = { limit = { papal_influence = 76 } add_adm_power = 76 }
+	else_if = { limit = { papal_influence = 75 } add_adm_power = 75 }
+	else_if = { limit = { papal_influence = 74 } add_adm_power = 74 }
+	else_if = { limit = { papal_influence = 73 } add_adm_power = 73 }
+	else_if = { limit = { papal_influence = 72 } add_adm_power = 72 }
+	else_if = { limit = { papal_influence = 71 } add_adm_power = 71 }
+	else_if = { limit = { papal_influence = 70 } add_adm_power = 70 }
+	else_if = { limit = { papal_influence = 69 } add_adm_power = 69 }
+	else_if = { limit = { papal_influence = 68 } add_adm_power = 68 }
+	else_if = { limit = { papal_influence = 67 } add_adm_power = 67 }
+	else_if = { limit = { papal_influence = 66 } add_adm_power = 66 }
+	else_if = { limit = { papal_influence = 65 } add_adm_power = 65 }
+	else_if = { limit = { papal_influence = 64 } add_adm_power = 64 }
+	else_if = { limit = { papal_influence = 63 } add_adm_power = 63 }
+	else_if = { limit = { papal_influence = 62 } add_adm_power = 62 }
+	else_if = { limit = { papal_influence = 61 } add_adm_power = 61 }
+	else_if = { limit = { papal_influence = 60 } add_adm_power = 60 }
+	else_if = { limit = { papal_influence = 59 } add_adm_power = 59 }
+	else_if = { limit = { papal_influence = 58 } add_adm_power = 58 }
+	else_if = { limit = { papal_influence = 57 } add_adm_power = 57 }
+	else_if = { limit = { papal_influence = 56 } add_adm_power = 56 }
+	else_if = { limit = { papal_influence = 55 } add_adm_power = 55 }
+	else_if = { limit = { papal_influence = 54 } add_adm_power = 54 }
+	else_if = { limit = { papal_influence = 53 } add_adm_power = 53 }
+	else_if = { limit = { papal_influence = 52 } add_adm_power = 52 }
+	else_if = { limit = { papal_influence = 51 } add_adm_power = 51 }
+	else_if = { limit = { papal_influence = 50 } add_adm_power = 50 }
+	else_if = { limit = { papal_influence = 49 } add_adm_power = 49 }
+	else_if = { limit = { papal_influence = 48 } add_adm_power = 48 }
+	else_if = { limit = { papal_influence = 47 } add_adm_power = 47 }
+	else_if = { limit = { papal_influence = 46 } add_adm_power = 46 }
+	else_if = { limit = { papal_influence = 45 } add_adm_power = 45 }
+	else_if = { limit = { papal_influence = 44 } add_adm_power = 44 }
+	else_if = { limit = { papal_influence = 43 } add_adm_power = 43 }
+	else_if = { limit = { papal_influence = 42 } add_adm_power = 42 }
+	else_if = { limit = { papal_influence = 41 } add_adm_power = 41 }
+	else_if = { limit = { papal_influence = 40 } add_adm_power = 40 }
+	else_if = { limit = { papal_influence = 39 } add_adm_power = 39 }
+	else_if = { limit = { papal_influence = 38 } add_adm_power = 38 }
+	else_if = { limit = { papal_influence = 37 } add_adm_power = 37 }
+	else_if = { limit = { papal_influence = 36 } add_adm_power = 36 }
+	else_if = { limit = { papal_influence = 35 } add_adm_power = 35 }
+	else_if = { limit = { papal_influence = 34 } add_adm_power = 34 }
+	else_if = { limit = { papal_influence = 33 } add_adm_power = 33 }
+	else_if = { limit = { papal_influence = 32 } add_adm_power = 32 }
+	else_if = { limit = { papal_influence = 31 } add_adm_power = 31 }
+	else_if = { limit = { papal_influence = 30 } add_adm_power = 30 }
+	else_if = { limit = { papal_influence = 29 } add_adm_power = 29 }
+	else_if = { limit = { papal_influence = 28 } add_adm_power = 28 }
+	else_if = { limit = { papal_influence = 27 } add_adm_power = 27 }
+	else_if = { limit = { papal_influence = 26 } add_adm_power = 26 }
+	else_if = { limit = { papal_influence = 25 } add_adm_power = 25 }
+	else_if = { limit = { papal_influence = 24 } add_adm_power = 24 }
+	else_if = { limit = { papal_influence = 23 } add_adm_power = 23 }
+	else_if = { limit = { papal_influence = 22 } add_adm_power = 22 }
+	else_if = { limit = { papal_influence = 21 } add_adm_power = 21 }
+	else_if = { limit = { papal_influence = 20 } add_adm_power = 20 }
+	else_if = { limit = { papal_influence = 19 } add_adm_power = 19 }
+	else_if = { limit = { papal_influence = 18 } add_adm_power = 18 }
+	else_if = { limit = { papal_influence = 17 } add_adm_power = 17 }
+	else_if = { limit = { papal_influence = 16 } add_adm_power = 16 }
+	else_if = { limit = { papal_influence = 15 } add_adm_power = 15 }
+	else_if = { limit = { papal_influence = 14 } add_adm_power = 14 }
+	else_if = { limit = { papal_influence = 13 } add_adm_power = 13 }
+	else_if = { limit = { papal_influence = 12 } add_adm_power = 12 }
+	else_if = { limit = { papal_influence = 11 } add_adm_power = 11 }
+	else_if = { limit = { papal_influence = 10 } add_adm_power = 10 }
+	else_if = { limit = { papal_influence = 9 } add_adm_power = 9 }
+	else_if = { limit = { papal_influence = 8 } add_adm_power = 8 }
+	else_if = { limit = { papal_influence = 7 } add_adm_power = 7 }
+	else_if = { limit = { papal_influence = 6 } add_adm_power = 6 }
+	else_if = { limit = { papal_influence = 5 } add_adm_power = 5 }
+	else_if = { limit = { papal_influence = 4 } add_adm_power = 4 }
+	else_if = { limit = { papal_influence = 3 } add_adm_power = 3 }
+	else_if = { limit = { papal_influence = 2 } add_adm_power = 2 }
+	else_if = { limit = { papal_influence = 1 } add_adm_power = 1 }
+}

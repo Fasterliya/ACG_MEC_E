@@ -1,0 +1,57 @@
+# 库洛牌任务树 · L1 on_action 钩子
+# 注意：本文件只放「本工程此前没有定义过」的 on_action 键，避免与 ACG_MEC_E_SKR_clow_on_actions.txt 的同类键打架
+# 5_4 的三类发展计数不在这里，而是追加进既有 clow on_actions 的 on_adm/dip/mil_development 块内（同一块里加一行）
+
+# 开局初始化四个计数器（变量不存在时先给 0，避免触发器/tooltip 读到未定义变量）
+# 说明：release_count 与 dev_count 是本轮在用；protectorate_count（L2）与
+#       clow_transparent_count（L3）虽然写入方还没做，但任务触发器已经在读，必须先落地
+on_startup = {
+	set_variable = {
+		which = acg_mec_e_SKR_clow_release_count
+		value = 0
+	}
+	set_variable = {
+		which = acg_mec_e_SKR_dev_count
+		value = 0
+	}
+	set_variable = {
+		which = acg_mec_e_SKR_protectorate_count
+		value = 0
+	}
+	set_variable = {
+		which = acg_mec_e_SKR_clow_transparent_count
+		value = 0
+	}
+	# 5_4 发展计数 effect 里靠这个旗标做「初始化完成」门禁
+	set_country_flag = acg_mec_e_SKR_dev_count_ready
+}
+
+# 4_5：我方在「恢复帝国边境」战争中占领神罗省份 → 给 SKR 核心 + 省宗教转成 SKR 宗教 + 5 教廷影响力
+# 结构参照原版 common/on_actions/00_on_actions.txt:1038 起的 on_siege_won_province（ROOT = 省份，controller = 占领者）
+# 「判这场战争是哪条 CB」的原版写法见同文件 :1062-1074
+on_siege_won_province = {
+	if = {
+		limit = {
+			is_part_of_hre = yes
+			controller = {
+				tag = SKR
+				OR = {
+					is_in_war = {
+						attacker_leader = this
+						casus_belli = acg_mec_e_SKR_cb_reclaim_hre
+					}
+					is_in_war = {
+						defender_leader = this
+						casus_belli = acg_mec_e_SKR_cb_reclaim_hre
+					}
+				}
+			}
+			NOT = { is_core = SKR }
+		}
+		add_core = SKR
+		change_religion = SKR
+		SKR = {
+			add_papal_influence = 5
+		}
+	}
+}

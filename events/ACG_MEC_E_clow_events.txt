@@ -222,7 +222,7 @@ country_event = {
 	}
 	option = {
 		name = ACG_MEC_E_clow.200.c
-		add_government_reform_progress = -75
+		# add_government_reform_progress = -75   # 非法 effect：1.37.5 无此键，待查正确写法后恢复
 	}
 }
 
@@ -239,6 +239,8 @@ country_event = {
 			if = {
 				limit = { has_estate_privilege = acg_mec_e_clow_xiang }
 				remove_estate_privilege = acg_mec_e_clow_xiang
+				# 翔牌到期结算：解放计数 +1
+				acg_mec_e_SKR_release_count_effect = yes
 			}
 		}
 	}
@@ -258,6 +260,8 @@ country_event = {
 			if = {
 				limit = { has_estate_privilege = acg_mec_e_clow_ge }
 				remove_estate_privilege = acg_mec_e_clow_ge
+				# 歌牌到期结算：解放计数 +1
+				acg_mec_e_SKR_release_count_effect = yes
 			}
 		}
 	}
@@ -280,6 +284,8 @@ country_event = {
 					NOT = { is_at_war = yes }
 				}
 				remove_estate_privilege = acg_mec_e_clow_hua
+				# 花牌到期结算：解放计数 +1
+				acg_mec_e_SKR_release_count_effect = yes
 			}
 		}
 	}
@@ -299,6 +305,8 @@ country_event = {
 			if = {
 				limit = { has_estate_privilege = acg_mec_e_clow_yu }
 				remove_estate_privilege = acg_mec_e_clow_yu
+				# 雨牌到期结算：解放计数 +1
+				acg_mec_e_SKR_release_count_effect = yes
 			}
 		}
 	}
@@ -318,6 +326,8 @@ country_event = {
 			if = {
 				limit = { has_estate_privilege = acg_mec_e_clow_jing }
 				remove_estate_privilege = acg_mec_e_clow_jing
+				# 镜牌到期结算：解放计数 +1
+				acg_mec_e_SKR_release_count_effect = yes
 			}
 		}
 	}

@@ -164,6 +164,8 @@ acg_mec_e_clow_inherit_effect = {
 # 消牌：撤牌瞬间，所有国家对小樱的 AE -50，所有国家在小樱身上的间谍网清零
 # ------------------------------------------------------------
 acg_mec_e_clow_xiao_effect = {
+	# 消牌结算完成：解放计数 +1
+	acg_mec_e_SKR_release_count_effect = yes
 	every_country = {
 		limit = { NOT = { tag = ROOT } }
 		add_aggressive_expansion = {
@@ -184,6 +186,8 @@ acg_mec_e_clow_xiao_effect = {
 # 若 HTS 是小樱的属国，额外 +20
 # ------------------------------------------------------------
 acg_mec_e_clow_ge_effect = {
+	# 歌牌结算完成：解放计数 +1
+	acg_mec_e_SKR_release_count_effect = yes
 	if = {
 		limit = { has_opinion = { who = HTS value = 200 } }
 		add_papal_influence = 100
@@ -232,6 +236,8 @@ acg_mec_e_clow_battle_effect = {
 # 驱牌：授予即额外结算一次周期魔法（直接触发 ACG1 的 Thecheck_Mana.3）
 # ------------------------------------------------------------
 acg_mec_e_clow_qu_effect = {
+	# 驱牌结算完成：解放计数 +1
+	acg_mec_e_SKR_release_count_effect = yes
 	# 直接复用 ACG1 的周期性魔法结算事件，等同「立刻再结算一次」
 	country_event = { id = Thecheck_Mana.3 }
 }
@@ -248,6 +254,8 @@ acg_mec_e_clow_war_declared_effect = {
 			hidden_effect = {
 				remove_estate_privilege = acg_mec_e_clow_lei
 				set_country_flag = acg_mec_e_clow_lei_cd
+				# 雷牌触发结算：解放计数 +1
+				acg_mec_e_SKR_release_count_effect = yes
 			}
 		}
 		every_country = {
@@ -265,6 +273,8 @@ acg_mec_e_clow_war_declared_effect = {
 		FROM = {
 			remove_estate_privilege = acg_mec_e_clow_hua
 			set_country_flag = acg_mec_e_clow_hua_cd
+			# 花牌开战自爆结算：解放计数 +1
+			acg_mec_e_SKR_release_count_effect = yes
 		}
 	}
 }
@@ -1078,6 +1088,8 @@ acg_mec_e_clow_shi_effect = {
 }
 
 acg_mec_e_clow_shi_clear_effect = {
+	# 矢牌 5 场打完结算：解放计数 +1
+	acg_mec_e_SKR_release_count_effect = yes
 	remove_country_modifier = acg_mec_e_clow_shi_m1
 	remove_country_modifier = acg_mec_e_clow_shi_m2
 	remove_country_modifier = acg_mec_e_clow_shi_m3
@@ -1285,6 +1297,8 @@ acg_mec_e_clow_shi_clear_effect = {
 #   每个神罗成员国：三系各 +权威；是小樱臣属的再加一次；小樱每有一个臣属额外 +10
 # ------------------------------------------------------------
 acg_mec_e_clow_yu_effect = {
+	# 雨牌结算完成：解放计数 +1
+	acg_mec_e_SKR_release_count_effect = yes
 	if = {
 		limit = { NOT = { imperial_authority = 0 } }
 		add_imperial_authority = 20
@@ -3609,6 +3623,8 @@ acg_mec_e_clow_dev_adm_effect = {
 			if = {
 				limit = { NOT = { check_variable = { which = acg_mec_e_clow_gan_uses value = 1 } } }
 				remove_estate_privilege = acg_mec_e_clow_gan
+				# 甘牌额度用尽结算：解放计数 +1
+				acg_mec_e_SKR_release_count_effect = yes
 			}
 		}
 	}
@@ -3628,6 +3644,8 @@ acg_mec_e_clow_dev_dip_effect = {
 			if = {
 				limit = { NOT = { check_variable = { which = acg_mec_e_clow_gan_uses value = 1 } } }
 				remove_estate_privilege = acg_mec_e_clow_gan
+				# 甘牌额度用尽结算：解放计数 +1
+				acg_mec_e_SKR_release_count_effect = yes
 			}
 		}
 	}
@@ -3647,6 +3665,8 @@ acg_mec_e_clow_dev_mil_effect = {
 			if = {
 				limit = { NOT = { check_variable = { which = acg_mec_e_clow_gan_uses value = 1 } } }
 				remove_estate_privilege = acg_mec_e_clow_gan
+				# 甘牌额度用尽结算：解放计数 +1
+				acg_mec_e_SKR_release_count_effect = yes
 			}
 		}
 	}

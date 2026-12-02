@@ -1,0 +1,88 @@
+# 库洛牌任务树 · L1 封装触发器
+# 本工程硬规范：scripted_triggers 的 key 一律以 _trigger 结尾
+# 结构参照：calc_true_if 原版 common/scripted_triggers/00_scripted_triggers.txt:2075-2087
+#           $PARAM$ 传参原版 common/scripted_triggers/01_scripted_triggers_muslim_schools.txt:58-64
+#           神罗全境判定原版 missions/EMP_Austrian_Missions.txt:232-251
+
+# ── 库里牌持有计数 ───────────────────────────────────────────────
+# 用法：acg_mec_e_SKR_num_of_held_cards_trigger = { VALUE = 1 }  → 至少 1 张
+#       acg_mec_e_SKR_num_of_held_cards_trigger = { VALUE = 4 }  → 至少 4 张
+# 口径：只认 held 旗标（SKR 到手过），不认特权、不认出世
+acg_mec_e_SKR_num_of_held_cards_trigger = {
+	calc_true_if = {
+		amount = $VALUE$
+		has_country_flag = acg_mec_e_clow_wang_held
+		has_country_flag = acg_mec_e_clow_gan_held
+		has_country_flag = acg_mec_e_clow_xiang_held
+		has_country_flag = acg_mec_e_clow_xiao_held
+		has_country_flag = acg_mec_e_clow_ge_held
+		has_country_flag = acg_mec_e_clow_lei_held
+		has_country_flag = acg_mec_e_clow_shi_held
+		has_country_flag = acg_mec_e_clow_hua_held
+		has_country_flag = acg_mec_e_clow_qu_held
+		has_country_flag = acg_mec_e_clow_yu_held
+		has_country_flag = acg_mec_e_clow_jing_held
+	}
+}
+
+# ── 1_5：除王牌外 10 张全到手 ──────────────────────────────────
+acg_mec_e_SKR_all_cards_held_trigger = {
+	has_country_flag = acg_mec_e_clow_gan_held
+	has_country_flag = acg_mec_e_clow_xiang_held
+	has_country_flag = acg_mec_e_clow_xiao_held
+	has_country_flag = acg_mec_e_clow_ge_held
+	has_country_flag = acg_mec_e_clow_lei_held
+	has_country_flag = acg_mec_e_clow_shi_held
+	has_country_flag = acg_mec_e_clow_hua_held
+	has_country_flag = acg_mec_e_clow_qu_held
+	has_country_flag = acg_mec_e_clow_yu_held
+	has_country_flag = acg_mec_e_clow_jing_held
+}
+
+# ── 3_5 / 3_6：全神罗领土均由神罗成员国（或其神罗宗主）持有 ─────────
+# 语义说明：欧洲范围内每一块地，要么不属于神罗，要么属于神罗且其持有者是神罗成员（或是神罗成员的附庸）
+acg_mec_e_SKR_hre_all_held_trigger = {
+	europe = {
+		type = all
+		OR = {
+			is_part_of_hre = no
+			AND = {
+				is_part_of_hre = yes
+				owner = {
+					is_part_of_hre = yes
+					OR = {
+						is_subject = no
+						AND = {
+							is_subject = yes
+							overlord = { is_part_of_hre = yes }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# ── 3_6：没有任何神罗国家在最近 25 年内打过仗 ────────────────────
+# 语义：NOT(存在神罗国家 had_recent_war = 25)
+# had_recent_war 原版实例：events/ArmyProfessionalism.txt:408（注释 #10 year since last war）
+acg_mec_e_SKR_hre_all_at_peace_trigger = {
+	NOT = {
+		any_country = {
+			is_part_of_hre = yes
+			had_recent_war = 25
+		}
+	}
+}
+
+# ── 3_6：所有神罗诸侯都是我们的附庸（含保护领/臣属，L2 用附属类型细化）──
+# L1 先用「是我们的附属」近似；L2 换成具体附属类型判定
+acg_mec_e_SKR_all_princes_subject_trigger = {
+	NOT = {
+		any_country = {
+			is_part_of_hre = yes
+			NOT = { tag = ROOT }
+			NOT = { is_subject_of = ROOT }
+		}
+	}
+}

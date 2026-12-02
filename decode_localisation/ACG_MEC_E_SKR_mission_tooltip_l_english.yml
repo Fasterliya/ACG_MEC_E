@@ -1,0 +1,65 @@
+l_english:
+### CUSTOM_TOOLTIP
+ acg_mec_e_SKR_release_3_tt: "库洛牌完成结算的次数：§Y[Root.acg_mec_e_SKR_clow_release_count.GetValue]§!/§Y3§!"
+ acg_mec_e_SKR_release_10_tt: "库洛牌完成结算的次数：§Y[Root.acg_mec_e_SKR_clow_release_count.GetValue]§!/§Y10§!"
+ acg_mec_e_SKR_all_cards_tt: "除§Y王牌§!以外的十张库洛牌全部在手"
+ acg_mec_e_SKR_dev_count_tt: "手动提升的发展度：§Y[Root.acg_mec_e_SKR_dev_count.GetValue]§!/§Y30§!"
+ acg_mec_e_SKR_card_unlock_tt: "该库洛牌已在你的阶层界面解锁，可在§M库洛牌阶层§!中授予对应特权。"
+ acg_mec_e_SKR_xiang_out_tt: "§M风牌§!现世：§Y翔§!将直接落入你手中，无需争夺。"
+ acg_mec_e_SKR_hts_subject_tt: "未来教廷将成为你的§M帝国臣属§!（附庸类型本体将在后续版本接入）。"
+ acg_mec_e_SKR_clear_ae_tt: "所有国家对我国的侵略扩张影响减少§G30§!（原版无直接效果，需后续版本补齐）。"
+### CUSTOM_TOOLTIP_END
+
+### MISSION
+ acg_mec_e_SKR_mission_2_4_extra_tt: "根据完成任务时的国力对比，本次结算额外给予以下效果："
+ acg_mec_e_SKR_mission_2_4_extra_1_tt_yes: "£yes£§M回归帝国§!：获得以下奖励："
+ acg_mec_e_SKR_mission_2_4_extra_1_tt_no: "£no£§M回归帝国§!：获得以下奖励："
+
+ acg_mec_e_SKR_mission_3_7_extra_tt: "根据完成任务时的疆域，本次结算额外给予以下效果："
+ acg_mec_e_SKR_mission_3_7_extra_1_tt_yes: "£yes£§M重建的二次元帝国§!：获得以下奖励："
+ acg_mec_e_SKR_mission_3_7_extra_1_tt_no: "£no£§M重建的二次元帝国§!：获得以下奖励："
+
+ acg_mec_e_SKR_mission_4_1_extra_tt: "根据完成布拉格任务的方式，本次结算额外给予以下效果："
+ acg_mec_e_SKR_mission_4_1_extra_1_tt_yes: "£yes£§M发展度路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_1_extra_1_tt_no: "£no£§M发展度路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_1_extra_2_tt_yes: "£yes£§M教堂路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_1_extra_2_tt_no: "£no£§M教堂路线§!：获得以下奖励："
+
+ acg_mec_e_SKR_mission_4_2_extra_tt: "根据完成北德任务的方式，本次结算额外给予以下效果："
+ acg_mec_e_SKR_mission_4_2_extra_1_tt_yes: "£yes£§M外交结盟路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_2_extra_1_tt_no: "£no£§M外交结盟路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_2_extra_2_tt_yes: "£yes£§M征服路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_2_extra_2_tt_no: "£no£§M征服路线§!：获得以下奖励："
+
+ acg_mec_e_SKR_mission_5_3_extra_tt: "根据解决奥地利的路线，本次结算额外给予以下效果："
+ acg_mec_e_SKR_mission_5_3_extra_1_tt_yes: "£yes£§M附庸路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_3_extra_1_tt_no: "£no£§M附庸路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_3_extra_2_tt_yes: "£yes£§M征服路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_3_extra_2_tt_no: "£no£§M征服路线§!：获得以下奖励："
+
+ acg_mec_e_SKR_mission_5_4_extra_tt: "根据完成任务时的时代状态，本次结算额外给予以下效果："
+ acg_mec_e_SKR_mission_5_4_extra_1_tt_yes: "£yes£§M黄金时代§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_4_extra_1_tt_no: "£no£§M黄金时代§!：获得以下修正："
+
+ acg_mec_e_SKR_mission_5_5_extra_tt: "根据完成军制任务的方式，本次结算额外给予以下效果："
+ acg_mec_e_SKR_mission_5_5_extra_1_tt_yes: "£yes£§M操练路线§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_5_extra_1_tt_no: "£no£§M操练路线§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_5_extra_2_tt_yes: "£yes£§M将领路线§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_5_extra_2_tt_no: "£no£§M将领路线§!：获得以下修正："
+
+ acg_mec_e_SKR_mission_5_6_extra_tt: "根据波兰的经营程度，本次结算额外给予以下效果："
+ acg_mec_e_SKR_mission_5_6_extra_1_tt_yes: "£yes£§M工坊路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_6_extra_1_tt_no: "£no£§M工坊路线§!：获得以下奖励："
+
+ acg_mec_e_SKR_mission_5_7_extra_tt: "根据完成任务时的魔法造诣，本次结算额外给予以下效果："
+ acg_mec_e_SKR_mission_5_7_extra_1_tt_yes: "£yes£§M皇帝之冠§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_7_extra_1_tt_no: "£no£§M皇帝之冠§!：获得以下修正："
+### MISSION_END
+
+### OPINION
+ acg_mec_e_SKR_tomoeda_bond: "知世的牵挂"
+### OPINION_END
+
+### POWERPROJECTION
+ acg_mec_e_SKR_50_permanent_pp: "任务奖励力量投射 §Y(永久)§!"
+### POWERPROJECTION_END

@@ -1,0 +1,183 @@
+# 库洛牌任务树 · L1 修正定义（国家修正 + 省份修正）
+# 每条修正的注释里标出所属任务节点与效果来源（missions/acg_mec_e_SKR_missions.txt 的节点注释）
+# 永久修正不加 duration，时限写在施加处 add_country_modifier（原版约定：event_modifiers 块里没有 duration 字段）
+# 修正键全部取自原版 1.37.5 实例，键名见各条注释
+
+### 槽 1 · 库洛牌收集线
+
+# 1_5「最后的审判」：库洛牌阶层忠诚均衡点+10% / 全阶层特权槽+1 / 阶层互动冷却-20% / 全阶层影响力-5% / 年度威望+0.5
+# 说明：原版没有「单阶层忠诚均衡点」键，只有 all_estate_loyalty_equilibrium（全阶层生效），此处按用户已定口径使用
+acg_mec_e_SKR_last_judgment = {
+	all_estate_loyalty_equilibrium = 0.1
+	all_estate_possible_privileges = 1
+	estate_interaction_cooldown_modifier = -0.2
+	all_estate_influence_modifier = -0.05
+	prestige = 0.5
+}
+
+# 1_7「无色透明」：直属州治理成本-15% / 撤销阶层特权槽的忠诚度变化+5% / 免费外交政策+1
+acg_mec_e_SKR_colorless_transparent = {
+	state_maintenance_modifier = -0.15
+	loyalty_change_on_revoked = 0.05
+	free_policy = 1
+}
+
+### 槽 2 · 知世 / 帝国线
+
+# 2_3「神滨之约」：外交官+2 / 年度教廷影响力+0.25
+acg_mec_e_SKR_shenbin_pact = {
+	diplomats = 2
+	papal_influence = 0.25
+}
+
+# 2_4 分支 B「德意志经营重心」：发展成本-15% / 建造时间-20%
+acg_mec_e_SKR_german_economy = {
+	development_cost = -0.15
+	build_time = -0.2
+}
+
+# 2_6「牌之主」：库洛牌阶层忠诚均衡点+10% / 改善关系+25%
+acg_mec_e_SKR_card_master = {
+	all_estate_loyalty_equilibrium = 0.1
+	improve_relation_modifier = 0.25
+}
+
+### 槽 3 · 帝国整合线
+
+# 3_1「库洛魔法使」（10 年）：陆军士气+10% / 陆军维护费-10%
+acg_mec_e_SKR_clow_magician = {
+	land_morale = 0.1
+	land_maintenance_modifier = -0.1
+}
+
+# 3_2「波西米亚王冠」：建造花费-10% / 国内贸易竞争力+33% / 提升贸易中心等级花费-25%
+acg_mec_e_SKR_bohemian_crown = {
+	build_cost = -0.1
+	global_own_trade_power = 0.33
+	center_of_trade_upgrade_cost = -0.25
+}
+
+# 3_5「附庸诸侯」（10 年）：年度威望+0.5
+acg_mec_e_SKR_vassal_princes = {
+	prestige = 0.5
+}
+
+# 3_6「帝国的和平」：全国叛乱度-2 / 行政效率+5% / 外交官+1 / 商品产出修正+10% / 周期性魔法值+15
+# pulse_mana_get_modifier 是 ACG1 的周期魔法值修正键（ACG1 events/ManaEvent.txt:21-25 读取 modifier:pulse_mana_get_modifier）
+acg_mec_e_SKR_empire_peace = {
+	global_unrest = -2
+	administrative_efficiency = 0.05
+	diplomats = 1
+	global_trade_goods_size_modifier = 0.1
+	pulse_mana_get_modifier = 15
+}
+
+# 3_7「萌王」：步兵作战能力+15% / 正统信仰人力修正+25% / 每月自治度变化-0.05 / 附庸提供的陆军上限+100%
+acg_mec_e_SKR_moe_king = {
+	infantry_power = 0.15
+	manpower_in_true_faith_provinces = 0.25
+	global_autonomy = -0.05
+	vassal_forcelimit_bonus = 1
+}
+
+# 3_7 分支「重建的二次元帝国」：陆军士气+15% / 全国人力修正+25% / 顾问花费-15% / 传教强度+1.0%
+acg_mec_e_SKR_rebuilt_empire = {
+	land_morale = 0.15
+	global_manpower_modifier = 0.25
+	advisor_cost = -0.15
+	global_missionary_strength = 0.01
+}
+
+### 槽 4 · 北德线
+
+# 4_3「北德魔法使诸邦」：帝国威望增长+25% / 科技花费-5%
+acg_mec_e_SKR_north_german_states = {
+	imperial_authority = 0.25
+	technology_cost = -0.05
+}
+
+# 4_5「边邑敕令」（15 年）：省份战争分数花费-5% / 教士忠诚均衡点+10% / 传教士+1
+acg_mec_e_SKR_border_edict = {
+	province_warscore_cost = -0.05
+	church_loyalty_modifier = 0.1
+	missionaries = 1
+}
+
+# 4_6「匈牙利国王」（25 年）：年度威望+1 / 稳定度花费-15% / 核心化花费-10%
+acg_mec_e_SKR_hungarian_king = {
+	prestige = 1
+	stability_cost_modifier = -0.15
+	core_creation = -0.1
+}
+
+### 槽 5 · 中欧线
+
+# 5_1「因德日赫产业」：年利息-0.5
+acg_mec_e_SKR_jindrich_industry = {
+	interest = -0.5
+}
+
+# 5_3「零之秘宝」：科技花费-5% / 理念花费-5%
+acg_mec_e_SKR_zero_treasure = {
+	technology_cost = -0.05
+	idea_cost = -0.05
+}
+
+# 5_4 分支「黄金时代」：陆军士气+5% / 海军士气+5% / 所有点数花费-5% / 商品产出修正+5% / 最大专制度+5 / 繁荣度增长+0.5
+acg_mec_e_SKR_golden_age = {
+	land_morale = 0.05
+	naval_morale = 0.05
+	all_power_cost = -0.05
+	global_trade_goods_size_modifier = 0.05
+	max_absolutism = 5
+	global_prosperity_growth = 0.5
+}
+
+# 5_5 分支「中央军制改革」：操练度损失-25% / 操练度获取+20% / 训练度+5%
+acg_mec_e_SKR_central_army_reform = {
+	drill_decay_modifier = -0.25
+	drill_gain_modifier = 0.2
+	discipline = 0.05
+}
+
+# 5_5 分支「中央军权改革」：陆军将领冲击+1 / 陆军将领火力+1
+acg_mec_e_SKR_central_command_reform = {
+	leader_land_shock = 1
+	leader_land_fire = 1
+}
+
+# 5_6「波兰王冠」：年度正统性+0.5 / 商人团+1 / 生产效率+10%
+acg_mec_e_SKR_polish_crown = {
+	legitimacy = 0.5
+	merchants = 1
+	production_efficiency = 0.1
+}
+
+# 5_7「波兰与匈牙利的皇帝」：外交关系+1 / 步兵火力+1 / 理念花费-10% / 科技花费-10%
+# 同一 key 两用：永久分支施加时不带 duration，限时分支施加时 duration = 5475（15 年）
+acg_mec_e_SKR_polish_hungarian_emperor = {
+	diplomatic_upkeep = 1
+	infantry_fire = 1
+	idea_cost = -0.1
+	technology_cost = -0.1
+}
+
+### 省份修正
+
+# 4_1 · 省份 266（布拉格）永久省份修正：贸易竞争力+50 / 本地生产效率+15% / 本地建造时间-25%
+acg_mec_e_SKR_prague_boom = {
+	province_trade_power_value = 50
+	local_production_efficiency = 0.15
+	local_build_time = -0.25
+}
+
+# 4_1 分支 2 · 25 年省份修正：本地税收+33% / 思潮传播+100%
+acg_mec_e_SKR_institution_boom = {
+	local_tax_modifier = 0.33
+	local_institution_spread = 1
+}
+
+# 5_6 分支 · 永久省份修正：本地商品产出修正+33%
+acg_mec_e_SKR_polish_trade_boom = {
+	trade_goods_size_modifier = 0.33
+}
