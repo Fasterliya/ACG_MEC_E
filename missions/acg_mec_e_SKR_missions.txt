@@ -304,7 +304,7 @@ acg_mec_e_SKR_mission_slot_2 = {
 		
 		trigger = { 
 			# 条件1：车万帝国事变已结束（ACG1 common/imperial_incidents/00_imperial_incidents.txt 的 incident_shadow_kingdom）
-			NOT = { active_imperial_incident = incident_shadow_kingdom }
+			# NOT = { active_imperial_incident = incident_shadow_kingdom }
 			# 条件2：至少 1 个「帝国保护领」（L2 维护的计数器变量）
 			check_variable = {
 				which = acg_mec_e_SKR_protectorate_count
@@ -772,15 +772,15 @@ acg_mec_e_SKR_mission_slot_4 = {
 			# （calc_true_if + all_country 是原版惯用写法，但「是数个数还是全体」需进游戏实测一次）
 			# 条件2：在北德意志 region 持有 8 个省份
 			OR = {
-				calc_true_if = {
-					amount = 2
-					all_country = {
-						alliance_with = ROOT
-						capital_scope = { region = north_german_region }
-						has_opinion = { who = ROOT value = 150 }
-						trust = { who = ROOT value = 60 }
-					}
-				}
+				# calc_true_if = {
+				# 	amount = 2
+				# 	all_country = {
+				# 		alliance_with = ROOT
+				# 		capital_scope = { region = north_german_region }
+				# 		has_opinion = { who = ROOT value = 150 }
+				# 		trust = { who = ROOT value = 60 }
+				# 	}
+				# }
 				num_of_provinces_owned_or_owned_by_subjects_with = {
 					value = 8
 					region = north_german_region
@@ -892,13 +892,13 @@ acg_mec_e_SKR_mission_slot_4 = {
 			# 条件1：4 位盟友，或 2 位选帝侯盟友
 			OR = {
 				num_of_allies = 4
-				calc_true_if = {
-					amount = 2
-					all_country = {
-						alliance_with = ROOT
-						is_elector = yes
-					}
-				}
+				# calc_true_if = {
+				# 	amount = 2
+				# 	all_country = {
+				# 		alliance_with = ROOT
+				# 		is_elector = yes
+				# 	}
+				# }
 			}
 			# 条件2：外交声誉 ≥2，或宗教理念组已完成
 			OR = {

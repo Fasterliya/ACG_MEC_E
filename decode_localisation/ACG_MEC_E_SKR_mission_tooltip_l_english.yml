@@ -12,48 +12,52 @@ l_english:
 
 ### MISSION
  acg_mec_e_SKR_mission_2_4_extra_tt: "根据完成任务时的国力对比，本次结算额外给予以下效果："
- acg_mec_e_SKR_mission_2_4_extra_1_tt_yes: "£yes£§M回归帝国§!：获得以下奖励："
- acg_mec_e_SKR_mission_2_4_extra_1_tt_no: "£no£§M回归帝国§!：获得以下奖励："
+ acg_mec_e_SKR_mission_2_4_extra_1_tt_yes: "£yes£§M若罗马 118 的持有者发展度低于我国时§!：获得以下奖励："
+ acg_mec_e_SKR_mission_2_4_extra_1_tt_no: "£no£§M若罗马 118 的持有者发展度低于我国时§!：获得以下奖励："
 
  acg_mec_e_SKR_mission_3_7_extra_tt: "根据完成任务时的疆域，本次结算额外给予以下效果："
- acg_mec_e_SKR_mission_3_7_extra_1_tt_yes: "£yes£§M重建的二次元帝国§!：获得以下奖励："
- acg_mec_e_SKR_mission_3_7_extra_1_tt_no: "£no£§M重建的二次元帝国§!：获得以下奖励："
+ acg_mec_e_SKR_mission_3_7_extra_1_tt_yes: "£yes£§M若北德意志、南德意志、意大利三区域全数属于我国或我国属国时§!：获得以下奖励："
+ acg_mec_e_SKR_mission_3_7_extra_1_tt_no: "£no£§M若北德意志、南德意志、意大利三区域全数属于我国或我国属国时§!：获得以下奖励："
 
  acg_mec_e_SKR_mission_4_1_extra_tt: "根据完成布拉格任务的方式，本次结算额外给予以下效果："
- acg_mec_e_SKR_mission_4_1_extra_1_tt_yes: "£yes£§M发展度路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_4_1_extra_1_tt_no: "£no£§M发展度路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_4_1_extra_2_tt_yes: "£yes£§M教堂路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_4_1_extra_2_tt_no: "£no£§M教堂路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_1_extra_1_tt_yes: "£yes£§M若通过发展度完成布拉格任务时（布拉格发展度达到 30）§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_1_extra_1_tt_no: "£no£§M若通过发展度完成布拉格任务时（布拉格发展度达到 30）§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_1_extra_2_tt_yes: "£yes£§M若通过修建教堂完成布拉格任务时§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_1_extra_2_tt_no: "£no£§M若通过修建教堂完成布拉格任务时§!：获得以下奖励："
 
  acg_mec_e_SKR_mission_4_2_extra_tt: "根据完成北德任务的方式，本次结算额外给予以下效果："
- acg_mec_e_SKR_mission_4_2_extra_1_tt_yes: "£yes£§M外交结盟路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_4_2_extra_1_tt_no: "£no£§M外交结盟路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_4_2_extra_2_tt_yes: "£yes£§M征服路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_4_2_extra_2_tt_no: "£no£§M征服路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_2_extra_1_tt_yes: "£yes£§M若通过外交结盟完成北德任务时（北德 2 个国家与我结盟且好感≥150、信任≥60）§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_2_extra_1_tt_no: "£no£§M若通过外交结盟完成北德任务时（北德 2 个国家与我结盟且好感≥150、信任≥60）§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_2_extra_2_tt_yes: "£yes£§M若通过征服完成北德任务时（北德意志区域持有 8 个省份）§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_2_extra_2_tt_no: "£no£§M若通过征服完成北德任务时（北德意志区域持有 8 个省份）§!：获得以下奖励："
 
  acg_mec_e_SKR_mission_5_3_extra_tt: "根据解决奥地利的路线，本次结算额外给予以下效果："
- acg_mec_e_SKR_mission_5_3_extra_1_tt_yes: "£yes£§M附庸路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_5_3_extra_1_tt_no: "£no£§M附庸路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_5_3_extra_2_tt_yes: "£yes£§M征服路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_5_3_extra_2_tt_no: "£no£§M征服路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_3_extra_1_tt_yes: "£yes£§M若通过附庸里斯本完成任务时§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_3_extra_1_tt_no: "£no£§M若通过附庸里斯本完成任务时§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_3_extra_2_tt_yes: "£yes£§M若通过征服奥地利全境完成任务时§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_3_extra_2_tt_no: "£no£§M若通过征服奥地利全境完成任务时§!：获得以下奖励："
 
  acg_mec_e_SKR_mission_5_4_extra_tt: "根据完成任务时的时代状态，本次结算额外给予以下效果："
- acg_mec_e_SKR_mission_5_4_extra_1_tt_yes: "£yes£§M黄金时代§!：获得以下修正："
- acg_mec_e_SKR_mission_5_4_extra_1_tt_no: "£no£§M黄金时代§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_4_extra_1_tt_yes: "£yes£§M若处于黄金时代时§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_4_extra_1_tt_no: "£no£§M若处于黄金时代时§!：获得以下修正："
 
  acg_mec_e_SKR_mission_5_5_extra_tt: "根据完成军制任务的方式，本次结算额外给予以下效果："
- acg_mec_e_SKR_mission_5_5_extra_1_tt_yes: "£yes£§M操练路线§!：获得以下修正："
- acg_mec_e_SKR_mission_5_5_extra_1_tt_no: "£no£§M操练路线§!：获得以下修正："
- acg_mec_e_SKR_mission_5_5_extra_2_tt_yes: "£yes£§M将领路线§!：获得以下修正："
- acg_mec_e_SKR_mission_5_5_extra_2_tt_no: "£no£§M将领路线§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_5_extra_1_tt_yes: "£yes£§M若通过操练部队完成任务时（满操练军团≥25）§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_5_extra_1_tt_no: "£no£§M若通过操练部队完成任务时（满操练军团≥25）§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_5_extra_2_tt_yes: "£yes£§M若通过三星将领完成任务时§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_5_extra_2_tt_no: "£no£§M若通过三星将领完成任务时§!：获得以下修正："
 
  acg_mec_e_SKR_mission_5_6_extra_tt: "根据波兰的经营程度，本次结算额外给予以下效果："
- acg_mec_e_SKR_mission_5_6_extra_1_tt_yes: "£yes£§M工坊路线§!：获得以下奖励："
- acg_mec_e_SKR_mission_5_6_extra_1_tt_no: "£no£§M工坊路线§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_6_extra_1_tt_yes: "£yes£§M若在波兰区域拥有至少 8 座工坊时§!：获得以下奖励："
+ acg_mec_e_SKR_mission_5_6_extra_1_tt_no: "£no£§M若在波兰区域拥有至少 8 座工坊时§!：获得以下奖励："
 
  acg_mec_e_SKR_mission_5_7_extra_tt: "根据完成任务时的魔法造诣，本次结算额外给予以下效果："
- acg_mec_e_SKR_mission_5_7_extra_1_tt_yes: "£yes£§M皇帝之冠§!：获得以下修正："
- acg_mec_e_SKR_mission_5_7_extra_1_tt_no: "£no£§M皇帝之冠§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_7_extra_1_tt_yes: "£yes£§M若时间不超过 1550 年、施法等级至少 5、法术强度至少 15 时§!：获得以下修正："
+ acg_mec_e_SKR_mission_5_7_extra_1_tt_no: "£no£§M若时间不超过 1550 年、施法等级至少 5、法术强度至少 15 时§!：获得以下修正："
+
+ acg_mec_e_SKR_hre_all_held_tt: "神罗全境领土均由神罗成员国（或其宗主为成员国）持有"
+ acg_mec_e_SKR_hre_all_at_peace_tt: "所有神罗诸侯在最近 25 年内未陷入战争"
+ acg_mec_e_SKR_all_princes_subject_tt: "所有神罗诸侯均为我国附属"
 ### MISSION_END
 
 ### OPINION
