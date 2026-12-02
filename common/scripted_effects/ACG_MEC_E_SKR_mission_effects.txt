@@ -9,6 +9,8 @@ acg_mec_e_SKR_release_count_effect = {
 		which = acg_mec_e_SKR_clow_release_count
 		value = 1
 	}
+	# L3：每次牌结算顺带掷一次逸散骰（没拿透明牌改革时内部自己跳过）
+	acg_mec_e_SKR_transparent_roll_effect = yes
 }
 
 # 变量初始化（on_startup 调一次；变量不存在时先给 0，避免脏读）

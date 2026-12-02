@@ -1,0 +1,404 @@
+# ============================================================
+# 库洛牌任务树 · L3 透明牌特权（逐牌升级版）
+#
+# 【规则】透明牌特权 = 原牌特权的强化版；靠旗标 acg_mec_e_clow_<card>_transparent 解锁，
+#         与原牌特权互斥（升级瞬间由 acg_mec_e_SKR_transparent_upgrade_effect 强制拔掉旧版）。
+#
+# 【甘牌透明版（用户定稿）】
+#   · 额度仍是 20 次（变量 acg_mec_e_clow_gan_transparent_uses）
+#   · 每次手动发展：额外 +2 点对应发展度
+#   · 并在「同一个地方」（发展效果里）当场升级该省份的全部建筑（税/产/人力/兵源/堡垒）
+#
+# 【写法依据】原版 1.37.5 common/estate_privileges/02_noble_privileges.txt:1-45 字段形态
+#   upgrade_*_building 是原版 scripted_effects：
+#   common/scripted_effects/00_scripted_effects.txt:5094 / 5136 / 5151 / 5260 / 5299 / 5313
+# ============================================================
+
+acg_mec_e_clow_gan_transparent = {
+	icon = privilege_acg_mec_e_clow_gan
+	loyalty = -0.10
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_gan_transparent
+		variable_arithmetic_trigger = {
+			check_variable = { which = Mana value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_gan_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_gan_transparent_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = Mana value = 50 }
+			set_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 20 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_gan_transparent_revoke_tt
+		hidden_effect = {
+			set_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 0 }
+		}
+	}
+
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 消牌透明版（用户定稿）
+#   · 触发方式不变：撕牌时结算
+#   · AE 仍是 −50、所有国家对我国的间谍网清零
+#   · 冷却从 5 年缩到 3 年
+# ------------------------------------------------------------
+acg_mec_e_clow_xiao_transparent = {
+	icon = privilege_acg_mec_e_clow_xiao
+	loyalty = -0.10
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_xiao_transparent
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_xiao_transparent_cd days = 1095 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = Mana value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_xiao_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_xiao_transparent_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = Mana value = 50 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_xiao_transparent_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_xiao_transparent_cd
+			acg_mec_e_clow_xiao_effect = yes
+		}
+	}
+
+	cooldown_years = 3
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 翔牌透明版（用户定稿）
+#   · benefits 数值不变（移速 +10%、练度获取 +50%）
+#   · 额外加一条 drill_decay_modifier = -0.20（练度衰减减缓）
+#   · 持续 20 年（7300 天）到期自动离手，无冷却
+# ------------------------------------------------------------
+acg_mec_e_clow_xiang_transparent = {
+	icon = privilege_acg_mec_e_clow_xiang
+	loyalty = -0.10
+
+	benefits = {
+		movement_speed = 0.10
+		drill_gain_modifier = 0.50
+		drill_decay_modifier = -0.20
+	}
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_xiang_transparent
+		variable_arithmetic_trigger = {
+			check_variable = { which = Mana value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_xiang_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_xiang_transparent_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = Mana value = 50 }
+			country_event = { id = ACG_MEC_E_SKR_transparent.2 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_xiang_transparent_revoke_tt
+	}
+
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 歌牌透明版（用户定稿）
+#   · 外交声誉 +3（原 +2）
+#   · 额外 benefits：改善关系 +25%、侵略扩张影响 -5%
+#   · 撕牌结算：五档教廷影响力翻倍（acg_mec_e_SKR_transparent_ge_effect）
+#   · 持续 20 年，冷却 5 年
+# ------------------------------------------------------------
+acg_mec_e_clow_ge_transparent = {
+	icon = privilege_acg_mec_e_clow_ge
+	loyalty = -0.10
+
+	benefits = {
+		diplomatic_reputation = 3
+		improve_relation_modifier = 0.25
+		ae_impact = -0.05
+	}
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_ge_transparent
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_ge_transparent_cd days = 1825 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = Mana value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_ge_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_ge_transparent_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = Mana value = 50 }
+			country_event = { id = ACG_MEC_E_SKR_transparent.3 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_ge_transparent_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_ge_transparent_cd
+			acg_mec_e_SKR_transparent_ge_effect = yes
+		}
+	}
+
+	cooldown_years = 5
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 雷牌透明版（用户定稿）
+#   · 未被触发时提供年度陆军传统 +1（benefits）
+#   · 被宣战时触发（declarewar 钩子），反制翻倍，触发即拔牌
+#   · 冷却 5 年
+# ------------------------------------------------------------
+acg_mec_e_clow_lei_transparent = {
+	icon = privilege_acg_mec_e_clow_lei
+	loyalty = -0.10
+
+	benefits = {
+		army_tradition = 1
+	}
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_lei_transparent
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_lei_transparent_cd days = 1825 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = Mana value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_lei_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_lei_transparent_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = Mana value = 50 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_lei_transparent_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_lei_transparent_cd
+		}
+	}
+
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 矢牌透明版（用户定稿）
+#   · 常驻 benefits：步兵战力 +5%
+#   · 撕牌结算：沿用原 200 档临时战力（强度不变），但持续 10 场战斗（原 5 场）
+#   · 冷却 5 年
+# ------------------------------------------------------------
+acg_mec_e_clow_shi_transparent = {
+	icon = privilege_acg_mec_e_clow_shi
+	loyalty = -0.10
+
+	benefits = {
+		infantry_power = 0.05
+	}
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_shi_transparent
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_shi_transparent_cd days = 1825 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = Mana value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_shi_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_shi_transparent_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = Mana value = 50 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_shi_transparent_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_shi_transparent_cd
+			acg_mec_e_clow_shi_effect = yes
+			# 原版 shi_effect 结尾把场数设成 5，这里覆盖成 10
+			set_variable = { which = acg_mec_e_clow_shi_battles value = 10 }
+		}
+	}
+
+	cooldown_years = 5
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 花牌透明版（用户定稿）
+#   · 数值保留：发展成本 -10%、厌战 -0.10
+#   · 新增 benefits：global_prosperity_growth = 1（年度繁荣 +1）
+#   · 开战不再自动离手（declarewar 钩子只认原版花牌 id，透明版天然不受影响）
+#   · 无冷却，可随时拔/授；持续 20 年到期自动离手
+# ------------------------------------------------------------
+acg_mec_e_clow_hua_transparent = {
+	icon = privilege_acg_mec_e_clow_hua
+	loyalty = -0.10
+
+	benefits = {
+		development_cost = -0.10
+		war_exhaustion = -0.10
+		global_prosperity_growth = 1
+	}
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_hua_transparent
+		variable_arithmetic_trigger = {
+			check_variable = { which = Mana value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_hua_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_hua_transparent_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = Mana value = 50 }
+			country_event = { id = ACG_MEC_E_SKR_transparent.4 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_hua_transparent_revoke_tt
+	}
+
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 驱牌透明版（用户定稿）
+#   · 授予不消耗魔法值
+#   · 结算仍是 1 次（沿用），次日自动离手
+#   · 冷却 8 年（2920 天）
+# ------------------------------------------------------------
+acg_mec_e_clow_qu_transparent = {
+	icon = privilege_acg_mec_e_clow_qu
+	loyalty = -0.10
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_qu_transparent
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_qu_transparent_cd days = 2920 } }
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_qu_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_qu_transparent_grant_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_qu_transparent_cd
+			acg_mec_e_clow_qu_effect = yes
+			country_event = { id = ACG_MEC_E_SKR_transparent.5 days = 1 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_qu_transparent_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_qu_transparent_cd
+		}
+	}
+
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 雨牌透明版（用户定稿）
+#   · 持续收益保留（帝国权威 +0.5）
+#   · 撕牌结算保留（按帝国权威给神罗成员国发三系点数）
+#   · 冷却从 5 年缩到 3 年；持续 20 年到期自动离手
+# ------------------------------------------------------------
+acg_mec_e_clow_yu_transparent = {
+	icon = privilege_acg_mec_e_clow_yu
+	loyalty = -0.10
+
+	benefits = {
+		imperial_authority = 0.5
+	}
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_yu_transparent
+		NOT = { had_country_flag = { flag = acg_mec_e_clow_yu_transparent_cd days = 1095 } }
+		variable_arithmetic_trigger = {
+			check_variable = { which = Mana value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_yu_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_yu_transparent_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = Mana value = 50 }
+			country_event = { id = ACG_MEC_E_SKR_transparent.6 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_yu_transparent_revoke_tt
+		hidden_effect = {
+			set_country_flag = acg_mec_e_clow_yu_transparent_cd
+			acg_mec_e_clow_yu_effect = yes
+		}
+	}
+
+	cooldown_years = 3
+	ai_will_do = { factor = 1 }
+}
+
+# ------------------------------------------------------------
+# 镜牌透明版（用户定稿）
+#   · 数值保留：陆军士气 +15%、冲击伤害 +10%
+#   · 新增 benefits：陆军维护费 -10%
+#   · 持续 20 年到期自动离手，无冷却
+# ------------------------------------------------------------
+acg_mec_e_clow_jing_transparent = {
+	icon = privilege_acg_mec_e_clow_jing
+	loyalty = -0.10
+
+	benefits = {
+		land_morale = 0.15
+		shock_damage = 0.10
+		land_maintenance_modifier = -0.10
+	}
+
+	can_select = {
+		has_country_flag = acg_mec_e_clow_jing_transparent
+		variable_arithmetic_trigger = {
+			check_variable = { which = Mana value = 50 }
+		}
+	}
+	is_valid = { has_country_flag = acg_mec_e_clow_jing_transparent }
+
+	on_granted = {
+		custom_tooltip = acg_mec_e_clow_jing_transparent_grant_tt
+		hidden_effect = {
+			subtract_variable = { which = Mana value = 50 }
+			country_event = { id = ACG_MEC_E_SKR_transparent.7 days = 7300 }
+		}
+	}
+	on_revoked = {
+		custom_tooltip = acg_mec_e_clow_jing_transparent_revoke_tt
+	}
+
+	cooldown_years = 0
+	ai_will_do = { factor = 1 }
+}

@@ -71,9 +71,37 @@
 ### DIPOMATIC
  po_acg_return_to_empire: "ÞVRV^ýV"
  po_acg_return_to_empire_desc: "ùR¹e„vhQè†˜WNê«ŽNT ReQ^y1WWlš^ýVÿv^¥c×S^ýV„v‡^²b0"
+ CB_ALLOWED_po_acg_return_to_empire: "ÞVRV^ýV"
+ PEACE_po_acg_return_to_empire: "ÞVRV^ýV"
 ### DIPOMATIC_END
 
 ### GOVERNEMNT
  acg_mec_e_SKR_transparent_reform: "fLr"
  acg_mec_e_SKR_transparent_reform_desc: "«ˆfS„v“^mLrNQ=f¸u0ƒRìNØSbIQ0ØSbÎ˜0ØSbÐgÍyËNŽNXR(WNNXR(WKNô•„vN‰wc	gƒRìN„vºNÿVËYfRO(uæSNÍy¹eVO(uƒRìN0"
 ### GOVERNEMNT_END
+
+### SUBJECT_TYPE
+ acg_mec_e_SKR_imperial_protectorate: "^ýVÝO²b†˜"
+ acg_mec_e_SKR_imperial_protectorate_long_desc: "^ýV¹ƒXN„vê»l†˜0W0ƒRìNT‡v^³u!0–‡v^VbÿtSÝOYuêñT„v«R÷^Nib.V„vÃwãSêS‰ƒRìNØb²‹^ýV„véy^0"
+ acg_mec_e_SKR_imperial_protectorate_is_our: "$NAME|Y$ =fbìN„v^ýVÝO²b†˜"
+ acg_mec_e_SKR_imperial_protectorate_title: "^ýVÝO²b†˜"
+ acg_mec_e_SKR_imperial_protectorate_title_plural: "^ýVÝO²b†˜"
+ is_acg_mec_e_SKR_imperial_protectorate: "=f^ýVÝO²b†˜"
+ acg_mec_e_SKR_imperial_subject: "^ýVã^S"
+ acg_mec_e_SKR_imperial_subject_long_desc: "«ˆ³ueQ^ýVLˆ?eSOû|„vã^S0ƒRìN²NúQ8fNY²N„vêINCgÿbceg^ýVéy^„v‡^²bÅV‰öeÿ‡v^ïSåNŠbƒRìNôv¥cv^eQHrþV0"
+ acg_mec_e_SKR_imperial_subject_is_our: "$NAME|Y$ =fbìN„v^ýVã^S"
+ acg_mec_e_SKR_imperial_subject_title: "^ýVã^S"
+ acg_mec_e_SKR_imperial_subject_title_plural: "^ýVã^S"
+ is_acg_mec_e_SKR_imperial_subject: "=f^ýVã^S"
+### SUBJECT_TYPE_END
+
+### DIPLOMATIC_ACTION
+ acg_mec_e_SKR_demand_annex: "‰BlRVD–"
+ acg_mec_e_SKR_demand_annex_title: "‰BlRVD–"
+ acg_mec_e_SKR_demand_annex_desc: "T [From.GetName] ÐcúQRVD–‰BlÿƒRSØSbbìN„v §M^ýVÝO²b†˜§!ÿÝOYu…Q?eNib.V„vê1uÿFO‰–bìNVb0"
+ acg_mec_e_SKR_demand_annex_tooltip: "Šb [From.GetName] ØSbbýV„v §M^ýVÝO²b†˜§!0"
+ acg_mec_e_SKR_imperial_supervision: "^ýVÑv¡r"
+ acg_mec_e_SKR_imperial_supervision_title: "^ýVÑv¡r"
+ acg_mec_e_SKR_imperial_supervision_desc: "Šb [From.GetName] ÎNê»l^SýV6e't:N §M^ýVã^S§!ÿƒR²NúQ8fNY²N„vêINCgÿïSåN«ˆbìNTv^teT0"
+ acg_mec_e_SKR_imperial_supervision_tooltip: "Šb [From.GetName] lS:NbýV„v §M^ýVã^S§!0"
+### DIPLOMATIC_ACTION_END

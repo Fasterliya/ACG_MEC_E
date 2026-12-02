@@ -7,8 +7,21 @@ l_english:
  acg_mec_e_SKR_card_unlock_tt: "该库洛牌已在你的阶层界面解锁，可在§M库洛牌阶层§!中授予对应特权。"
  acg_mec_e_SKR_xiang_out_tt: "§M风牌§!现世：§Y翔§!将直接落入你手中，无需争夺。"
  acg_mec_e_SKR_hts_subject_tt: "未来教廷将成为你的§M帝国臣属§!（附庸类型本体将在后续版本接入）。"
- acg_mec_e_SKR_clear_ae_tt: "所有国家对我国的侵略扩张影响减少§G30§!（原版无直接效果，需后续版本补齐）。"
+ acg_mec_e_SKR_clear_ae_tt: "所有国家对我国的侵略扩张影响减少§G30§!。"
 ### CUSTOM_TOOLTIP_END
+
+### UNLOCK
+ acg_mec_e_SKR_unlock_king_tt: "解锁 §M王牌§!：小樱直接持有王牌，可在 §M库洛牌阶层§! 中授予其特权。"
+ acg_mec_e_SKR_unlock_transparent_reform_tt: "解锁政府改革 §M透明牌§!（政体改革界面可选）。"
+ acg_mec_e_SKR_king_acceptance_tt: "王牌外交行动 §M以王之名附庸§! 的基础同意倾向 §G+20§!。"
+ acg_mec_e_SKR_req_annex_unlock_tt: "解锁两条帝国外交行动：§M要求归附§!（神罗成员国 → 帝国保护领）、§M帝国监管§!（帝国保护领 → 帝国臣属）。"
+ acg_mec_e_SKR_cb_return_empire_tt: "解锁宣战理由 §M回归帝国§!：对持有意大利区域省份且不属于神罗的国家可用；议和须勾选 §Y20§! 分的 §M回归帝国§! 条款——对方全部领土与其自身加入神罗，并成为我国的 §M帝国保护领§!。"
+ acg_mec_e_SKR_papal_to_adm_tt: "每 §G1§! 点教廷影响力兑换 §G1§! 点行政点，最多兑换 §Y200§! 点。"
+ acg_mec_e_SKR_king_action_upgrade_tt: "王牌外交行动 §M以王之名附庸§! 升级：可附庸的发展度上限 §Y600 → 1200§!，基础同意倾向再 §G+20§!。"
+ acg_mec_e_SKR_req_annex_bonus_tt: "帝国外交行动 §M要求归附§! 的基础同意倾向 §G+20§!。"
+ acg_mec_e_SKR_cb_reclaim_hre_tt: "解锁宣战理由 §M恢复帝国边境§!：对持有神罗领土、且宗教不是未来教廷的国家可用；可索取省份（限神罗领土）、强迫附庸、强迫改教；和平分数花费 §G-50%§!、侵略扩张 §G-50%§!。"
+ acg_mec_e_SKR_mission_5_6_extra_1_detail_tt: "随机 §Y20§! 点生产发展度分配给我方满足条件的省份，并挂上 §M波兰工坊§! 本地修正（商品产出 §G+33%§!，持续到游戏结束）。"
+### UNLOCK_END
 
 ### MISSION
  acg_mec_e_SKR_mission_2_4_extra_tt: "根据完成任务时的国力对比，本次结算额外给予以下效果："
@@ -62,8 +75,24 @@ l_english:
 
 ### OPINION
  acg_mec_e_SKR_tomoeda_bond: "知世的牵挂"
+ acg_mec_e_SKR_imperial_subject_bond: "帝国臣属的忠诚"
 ### OPINION_END
 
 ### POWERPROJECTION
  acg_mec_e_SKR_50_permanent_pp: "任务奖励力量投射 §Y(永久)§!"
 ### POWERPROJECTION_END
+
+### AI_ACCEPTANCE
+ ACG_MEC_E_SKR_ANNEX_BONUS: "因我方在帝国中的经营"
+ ACG_MEC_E_SKR_KING_BONUS: "因库洛牌的威名"
+### AI_ACCEPTANCE_END
+
+### L2_CUSTOM_TOOLTIP
+ acg_mec_e_SKR_demand_annex_tt: "[From.GetName] 成为我国的 §M帝国保护领§!，并计入帝国保护领数量。"
+ acg_mec_e_SKR_hts_protection_tt: "若 §M未来教廷§!（HTS）保有我国属国身份，持续获得：年度教廷影响力 §G+1§!、传教强度 §G+2.0%§!"
+ acg_mec_e_SKR_clow_power: "帝国机制力量"
+ acg_mec_e_SKR_hts_power: "萌王的庇护"
+ acg_mec_e_SKR_supervision_tt: "[From.GetName] 转化为我国的 §M帝国臣属§!。"
+ acg_mec_e_SKR_supervision_cost_tt: "按对方发展度扣除：每 §G1§! 点发展度 §R-1§! 行政点；若它是帝国保护领，再按每 §G2§! 点发展度 §R-1§! 帝国权威（行政点最低可扣到 -100）。"
+ acg_mec_e_SKR_lis_imperial_subject_tt: "§M里斯本§! 转为我方的 §M帝国臣属§!，并对我国获得 §G+150§! 好感。"
+### L2_CUSTOM_TOOLTIP_END

@@ -1,0 +1,10 @@
+# 库洛牌任务树 · L1 力量投射块
+# 2_4 任务：获得 50 点力量投射，不衰减
+# 结构与原版 common/powerprojection/00_static.txt:238-243 的 25_permanent_power_projection 一致（max = min = 固定值 + decay = no）
+
+acg_mec_e_SKR_50_permanent_pp = {
+	max = 50
+	min = 50
+	power = 1
+	decay = no
+}

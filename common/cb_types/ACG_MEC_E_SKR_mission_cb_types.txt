@@ -1,0 +1,49 @@
+# 库洛牌任务树 · L1 宣战理由（条件型 CB）
+# 区分记牢：
+#   · 条件型（本文件）→ 靠 prerequisites / prerequisites_self 判定，不加 months
+#   · 授予型（is_triggered_only = yes）→ 用 add_casus_belli 配 months 给时限，见 3_1 / 5_1
+# 结构参照原版 common/cb_types/00_cb_types.txt:32-59（prerequisites 里用 FROM 指防守方）
+
+# 2_4 分支 A「回归帝国」
+# 条件：已完成 2_4 且满足分支 A（旗标由任务 effect 打上）
+# 目标：不属于神罗、且持有意大利区域省份的国家
+acg_mec_e_SKR_cb_return_empire = {
+	valid_for_subject = no
+
+	prerequisites_self = {
+		has_country_flag = acg_mec_e_SKR_cb_return_empire_unlocked
+	}
+
+	prerequisites = {
+		FROM = {
+			NOT = { is_part_of_hre = yes }
+			any_owned_province = {
+				region = italy_region
+			}
+		}
+	}
+
+	war_goal = acg_mec_e_SKR_wg_return_empire
+}
+
+# 4_5「恢复帝国边境」
+# 条件：已完成 4_5（旗标由任务 effect 打上）
+# 目标：持有神罗领土、且宗教不是未来教廷（acg）的国家
+acg_mec_e_SKR_cb_reclaim_hre = {
+	valid_for_subject = no
+
+	prerequisites_self = {
+		has_country_flag = acg_mec_e_SKR_cb_reclaim_hre_unlocked
+	}
+
+	prerequisites = {
+		FROM = {
+			any_owned_province = {
+				is_part_of_hre = yes
+			}
+			NOT = { religion = acg }
+		}
+	}
+
+	war_goal = acg_mec_e_SKR_wg_reclaim_hre
+}

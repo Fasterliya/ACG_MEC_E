@@ -27,6 +27,11 @@ SKR_clow_card_reform = {
 		enables_estate_acg_mec_e_clow_card = yes
 	}
 
+	# L3-3：把「帝国机制力量」挂在小樱的 1 级改革上（写法同 NNM_government_reforms.txt:23-24）
+	government_abilities = {
+		acg_mec_e_SKR_clow_power_mechanic
+	}
+
 	conditional = {
 		allow = { always = yes }
 	}

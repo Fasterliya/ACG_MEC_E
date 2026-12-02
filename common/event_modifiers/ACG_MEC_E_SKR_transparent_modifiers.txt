@@ -1,0 +1,13 @@
+# 库洛牌任务树 · L3 透明牌修正
+# 逸散修正：挂在「视野内 AI 国家」身上，强度明显高于别国持有库洛牌的常规修正
+# 修正键全部取自本工程已校验过的集合（land_morale / infantry_power / discipline /
+# production_efficiency / development_cost / build_time）
+
+acg_mec_e_SKR_transparent_drift = {
+	development_cost = -0.25
+	build_time = -0.33
+	infantry_power = 0.2
+	land_morale = 0.15
+	discipline = 0.05
+	production_efficiency = 0.25
+}

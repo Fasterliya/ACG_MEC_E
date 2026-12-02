@@ -1,0 +1,72 @@
+# ============================================================
+# 库洛牌任务树 · L3-3 帝国机制力量（hidden power）
+#
+# 【设计口径】见 missions/acg_mec_e_SKR_missions.txt 3_5 注释
+#   · power 0-1000，一开始就存在，不会自然增长
+#   · 3_5 完成前只计数不生效；拿到 acg_mec_e_SKR_mechanic_power_unlocked 后才挂效果
+#   · 每 1 点 power = 周期性魔法获取 +2（满 1000 = 2000）
+#   · 计数来源：每转化 1 位帝国保护领 → +1（acg_mec_e_SKR_protectorate_count_up_effect 里加）
+#
+# 【写法依据】
+#   机制字段全套：原版 common/government_mechanics/readme.txt:1-71
+#   同族样板：NNM_mikazuki_mechanic.txt（max 100）、YYK_netherworld_mechanic.txt（max 1000 + 隐藏 gui）
+#   隐藏进度条 gui：interface/government_mechanics/THE_mechanic_hidden.gui:3
+#   修正键 pulse_mana_get_modifier：ACG1（2796854877）自定义修正，「周期性魔法获取 +N」，
+#       实例 common/event_modifiers/acgr_mission_modifiers.txt:11、common/ideas/ACGR_magic_ideas.txt:22
+# ============================================================
+
+acg_mec_e_SKR_clow_power_mechanic = {
+	available = {
+		always = yes
+	}
+
+	powers = {
+		acg_mec_e_SKR_clow_power = {
+			gui = THE_mechanic_power_hidden_gui
+			min = 0
+			max = 1000
+			default = 0
+			reset_on_new_ruler = no
+			base_monthly_growth = 0
+			development_scaled_monthly_growth = 0
+
+			# 每 1 点 power = 周期性魔法获取 +2：
+			# scaled_modifier 按 0→1000 线性缩放，末端值 2000 → 1 点就是 +2
+			scaled_modifier = {
+				trigger = {
+					has_country_flag = acg_mec_e_SKR_mechanic_power_unlocked
+				}
+				modifier = {
+					pulse_mana_get_modifier = 2000
+				}
+				start_value = 0
+				end_value = 1000
+			}
+		}
+
+		# 3_3「萌王庇护」：power 只是挂载点，不增长；buff 在 0 点就生效
+		# 条件：3_3 已完成的旗标 + 未来教廷(HTS) 是我国的属国
+		acg_mec_e_SKR_hts_power = {
+			gui = THE_mechanic_power_hidden_gui
+			min = 0
+			max = 100
+			default = 0
+			reset_on_new_ruler = no
+			base_monthly_growth = 0
+			development_scaled_monthly_growth = 0
+
+			range_modifier = {
+				trigger = {
+					has_country_flag = acg_mec_e_SKR_hts_protection_unlocked
+					HTS = { is_subject_of = ROOT }
+				}
+				modifier = {
+					papal_influence = 1
+					global_missionary_strength = 0.02
+				}
+				start_value = 0
+				end_value = 100
+			}
+		}
+	}
+}

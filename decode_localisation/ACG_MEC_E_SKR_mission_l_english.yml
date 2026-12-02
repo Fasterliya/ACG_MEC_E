@@ -71,9 +71,54 @@ l_english:
 ### DIPOMATIC
  po_acg_return_to_empire: "回归帝国"
  po_acg_return_to_empire_desc: "对方的全部领土与自身一同加入神圣罗马帝国，并接受帝国的庇护。"
+ CB_ALLOWED_po_acg_return_to_empire: "回归帝国"
+ PEACE_po_acg_return_to_empire: "回归帝国"
 ### DIPOMATIC_END
 
 ### GOVERNEMNT
  acg_mec_e_SKR_transparent_reform: "透明牌"
  acg_mec_e_SKR_transparent_reform_desc: "被透明化的库洛牌不再是纸。它们变成光、变成风、变成某种介于存在与不存在之间的东西——而持有它们的人，开始学会用另一种方式使用它们。"
 ### GOVERNEMNT_END
+
+### SUBJECT_TYPE
+ acg_mec_e_SKR_imperial_protectorate: "帝国保护领"
+ acg_mec_e_SKR_imperial_protectorate_long_desc: "帝国边境上的自治领地。它们向皇帝纳贡、随皇帝征战，却保留自己的宫廷与扩张的胃口——只要它们还承认帝国的秩序。"
+ acg_mec_e_SKR_imperial_protectorate_is_our: "$NAME|Y$ 是我们的帝国保护领"
+ acg_mec_e_SKR_imperial_protectorate_title: "帝国保护领"
+ acg_mec_e_SKR_imperial_protectorate_title_plural: "帝国保护领"
+ is_acg_mec_e_SKR_imperial_protectorate: "是帝国保护领"
+ acg_mec_e_SKR_imperial_subject: "帝国臣属"
+ acg_mec_e_SKR_imperial_subject_long_desc: "被纳入帝国行政体系的臣属。它们交出贸易与外交的自主权，换来帝国秩序的庇护——必要时，皇帝可以把它们直接并入版图。"
+ acg_mec_e_SKR_imperial_subject_is_our: "$NAME|Y$ 是我们的帝国臣属"
+ acg_mec_e_SKR_imperial_subject_title: "帝国臣属"
+ acg_mec_e_SKR_imperial_subject_title_plural: "帝国臣属"
+ is_acg_mec_e_SKR_imperial_subject: "是帝国臣属"
+### SUBJECT_TYPE_END
+
+### DIPLOMATIC_ACTION
+ acg_mec_e_SKR_demand_annex: "要求归附"
+ acg_mec_e_SKR_demand_annex_title: "要求归附"
+ acg_mec_e_SKR_demand_annex_desc: "向 [From.GetName] 提出归附要求：它将变成我们的 §M帝国保护领§!，保留内政与扩张的自由，但要随我们征战。"
+ acg_mec_e_SKR_demand_annex_tooltip: "把 [From.GetName] 变成我国的 §M帝国保护领§!。"
+ acg_mec_e_SKR_imperial_supervision: "帝国监管"
+ acg_mec_e_SKR_imperial_supervision_title: "帝国监管"
+ acg_mec_e_SKR_imperial_supervision_desc: "把 [From.GetName] 从自治属国收紧为 §M帝国臣属§!：它交出贸易与外交的自主权，可以被我们吞并整合。"
+ acg_mec_e_SKR_imperial_supervision_tooltip: "把 [From.GetName] 转化为我国的 §M帝国臣属§!。"
+### DIPLOMATIC_ACTION_END
+
+### TRANSPARENT
+ ACG_MEC_E_SKR_transparent.1.t: "逸散"
+ ACG_MEC_E_SKR_transparent.1.d: "那张牌在你指间忽然变轻了。纸面还是原来的图案，边缘却对不上光，像被谁从这个世界轻轻抹去了一小块。\n\n库洛牌被透明化的瞬间，它记住的东西一点没变——只是不再是「纸」了。"
+ ACG_MEC_E_SKR_transparent.1.a: "……"
+ acg_mec_e_SKR_transparent_drift: "透明牌逸散"
+ acg_mec_e_SKR_cb_transparent: "透明牌"
+ acg_mec_e_SKR_cb_transparent_desc: "牌被透明化之后，就不再属于纸的世界了。把它拿回来，是收藏者的本能。"
+ ACG_MEC_E_SKR_transparent.2.t: "风停了"
+ ACG_MEC_E_SKR_transparent.2.d: "那阵被折起来的风松开了。军队重新踩回自己的重量里——牌已经回到纸的状态，安静地躺在你手里。"
+ ACG_MEC_E_SKR_transparent.2.a: "……"
+ ACG_MEC_E_SKR_WAR_NAME_TRANSPARENT: "透明牌战争"
+ po_acg_take_transparent: "夺牌"
+ po_acg_take_transparent_desc: "夺取对方持有的全部透明牌，并把其领土纳入神圣罗马帝国。"
+ CB_ALLOWED_po_acg_take_transparent: "夺牌"
+ PEACE_po_acg_take_transparent: "夺牌"
+### TRANSPARENT_END

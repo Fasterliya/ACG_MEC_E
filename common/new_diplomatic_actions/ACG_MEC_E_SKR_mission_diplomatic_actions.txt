@@ -1,0 +1,150 @@
+# ============================================================
+# 库洛牌任务树 · L2 帝国属国外交行动
+#
+# 【作用域】ROOT = 发起方（小樱），FROM = 目标国
+#
+# 【写法依据】原版 1.37.5 common/new_diplomatic_actions/00_diplomatic_actions.txt
+#   :5343-5372  incorporate_vassal —— 自定义行动的最小完整骨架（category / alert_* /
+#               require_acceptance / is_visible / is_allowed / on_accept / ai_will_do）
+#   :5362-5366  create_subject = { subject_type / subject / keep_liberty_desire }
+#   :282-313    ai_acceptance 的 add_entry + export_to_variable（OPINION / TRUST 等）
+#   :591-602    AI_TOTAL_DEVELOPMENT 用 export_to_variable + multiply_variable 算分
+#   :62         原版明说：AI 永远不会主动发起自定义外交行动 → 本文件按「只给玩家用」处理
+#
+# 【解锁来源】任务树打旗标
+#   acg_mec_e_SKR_req_annex_unlocked  ← 2_3（要求归附）
+#   acg_mec_e_SKR_req_annex_bonus     ← 4_2 分支 1（同意倾向 +20）
+# ============================================================
+
+# ------------------------------------------------------------
+# 要求归附：神罗成员国 → 帝国保护领
+# 可被接受/拒绝；AI 不会自己发起
+# ------------------------------------------------------------
+acg_mec_e_SKR_demand_annex = {
+	category = influence
+
+	alert_index = 6
+	alert_tooltip = ICON_VASSAL
+
+	require_acceptance = yes
+
+	is_visible = {
+		has_country_flag = acg_mec_e_SKR_req_annex_unlocked
+		FROM = {
+			is_part_of_hre = yes
+			is_subject = no
+			NOT = { tag = ROOT }
+		}
+	}
+
+	is_allowed = {
+		NOT = { war_with = FROM }
+		NOT = { truce_with = FROM }
+	}
+
+	on_accept = {
+		custom_tooltip = acg_mec_e_SKR_demand_annex_tt
+		hidden_effect = {
+			create_subject = {
+				subject_type = acg_mec_e_SKR_imperial_protectorate
+				subject = FROM
+				keep_liberty_desire = yes
+			}
+			acg_mec_e_SKR_protectorate_count_up_effect = yes
+		}
+	}
+
+	on_decline = {
+	}
+
+	# 同意倾向：好感度 + 发展度惩罚 + 4_2 分支的旗标加成
+	ai_acceptance = {
+		add_entry = {
+			name = OPINION
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = ROOT
+			}
+			multiply_variable = {
+				which = ai_value
+				value = 0.5
+			}
+		}
+		add_entry = {
+			name = AI_TOTAL_DEVELOPMENT
+			export_to_variable = {
+				variable_name = ai_value
+				value = total_development
+				who = FROM
+			}
+			multiply_variable = {
+				which = ai_value
+				value = -0.25
+			}
+		}
+		add_entry = {
+			name = ACG_MEC_E_SKR_ANNEX_BONUS
+			limit = {
+				has_country_flag = acg_mec_e_SKR_req_annex_bonus
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 20
+			}
+		}
+	}
+
+	ai_will_do = {
+		always = no
+	}
+}
+
+# ------------------------------------------------------------
+# 帝国监管：我方属国 → 帝国臣属
+# 不需要对方同意；按发展度扣行政点，保护领额外扣帝国权威
+# ------------------------------------------------------------
+acg_mec_e_SKR_imperial_supervision = {
+	category = influence
+
+	alert_index = 6
+	alert_tooltip = ICON_VASSAL
+
+	require_acceptance = no
+
+	is_visible = {
+		has_country_flag = acg_mec_e_SKR_req_annex_unlocked
+		FROM = {
+			is_subject_of = ROOT
+			NOT = { is_subject_of_type = acg_mec_e_SKR_imperial_subject }
+		}
+	}
+
+	is_allowed = {
+		# 只做说明展示，不拦人（行政点可以到 -100）
+		custom_trigger_tooltip = {
+			tooltip = acg_mec_e_SKR_supervision_cost_tt
+			always = yes
+		}
+	}
+
+	on_accept = {
+		custom_tooltip = acg_mec_e_SKR_supervision_tt
+		hidden_effect = {
+			acg_mec_e_SKR_tutelage_cost_effect = yes
+			FROM = {
+				change_subject_type = {
+					subject_type = acg_mec_e_SKR_imperial_subject
+				}
+			}
+		}
+	}
+
+	on_decline = {
+	}
+
+	ai_will_do = {
+		always = no
+	}
+}

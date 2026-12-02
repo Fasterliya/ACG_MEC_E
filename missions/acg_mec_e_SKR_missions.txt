@@ -134,7 +134,11 @@ acg_mec_e_SKR_mission_slot_1 = {
 				duration = -1
 			}
 			country_event = { id = ACG_MEC_E_clow.301 }
+			# 面板展示：解锁王牌（事件本身在任务面板不产生文字）
+			custom_tooltip = acg_mec_e_SKR_unlock_king_tt
 			set_country_flag = acg_mec_e_SKR_transparent_unlocked
+			# 面板展示：解锁透明牌改革
+			custom_tooltip = acg_mec_e_SKR_unlock_transparent_reform_tt
 			set_country_flag = acg_mec_e_SKR_dissipation_enabled
 			#获得修正「最后的审判」持续到游戏结束：库洛牌阶层忠诚均衡点+10%，全阶层特权槽+1，阶层互动的冷却-20% 全阶层影响力-5% 年度威望+0.5
 			#解锁「王牌」出世的事件，小樱将会持有王牌解锁
@@ -173,6 +177,8 @@ acg_mec_e_SKR_mission_slot_1 = {
 				duration = -1
 			}
 			set_country_flag = acg_mec_e_SKR_king_acceptance_bonus
+			# 面板展示：王牌行动同意倾向 +20
+			custom_tooltip = acg_mec_e_SKR_king_acceptance_tt
 			#王牌的基础同意倾向额外+20，tt来源写任务名称 无色透明
 			#获得修正「无色透明」持续到游戏结束：直属州治理成本-15% 撤销阶层特权槽的忠诚度变化 +5% 免费外交政策+1 
 		} 
@@ -283,6 +289,8 @@ acg_mec_e_SKR_mission_slot_2 = {
 			}
 			# L1 只打解锁旗标；「要求归附」外交行动本体在 L2
 			set_country_flag = acg_mec_e_SKR_req_annex_unlocked
+			# 面板展示：解锁两条帝国外交行动
+			custom_tooltip = acg_mec_e_SKR_req_annex_unlock_tt
 			# custom_tooltip = 
 			# 
 			add_adm_power = 75
@@ -332,6 +340,7 @@ acg_mec_e_SKR_mission_slot_2 = {
 				# 分支 A：解锁「回归帝国」CB
 				set_country_flag = acg_mec_e_SKR_cb_return_empire_unlocked
 				custom_tooltip = acg_mec_e_SKR_mission_2_4_extra_1_tt_yes
+				custom_tooltip = acg_mec_e_SKR_cb_return_empire_tt
 			}
 			else = {
 				# 分支 B：德意志经营重心(永久) + 三系各 100
@@ -475,9 +484,13 @@ acg_mec_e_SKR_mission_slot_3 = {
 		# tt若保有HTS作为我们的附庸国，持续获得修正：年度教廷影响力+1，传教强度 +2.0% 实现方法：SKR的1级government reform的单独写一个解锁的mechanic能力，参考NNM的hidden power写法，注意此hidden power始终存在于这个reform，只是buff的条件是HTS是root附庸且完成这个任务的时候才解锁，就是0时就有，并且不会增长）
 		add_stability = 1
 		add_splendor = 75
+		# L3-3：解锁「萌王庇护」——HTS 是我国属国时，1 级改革的 hidden power 给收益
+		set_country_flag = acg_mec_e_SKR_hts_protection_unlocked
+		custom_tooltip = acg_mec_e_SKR_hts_protection_tt
 		# L1：HTS 触发「来自萌王的保护」（major + major_trigger，SKR 看得到）；帝国臣属类型本体在 L2
 		HTS = { country_event = { id = ACG_MEC_E_clow.304 } }
 		# 教廷影响力 1:1 换行政点，200 封顶
+		custom_tooltip = acg_mec_e_SKR_papal_to_adm_tt
 		acg_mec_e_SKR_papal_to_adm_effect = yes
 		#分支奖励 若当前教廷影响力大于0，每根据1点教廷影响力获得1点行政点（实现方法，单独写一个scripted effect使用if limit200次，若大于等于200给200，然后一直枚举到若大于等于1给1）
 	} 
@@ -603,6 +616,8 @@ acg_mec_e_SKR_mission_3_7 = {
 	effect = { 
 		# L1：王牌行动升级旗标（L2 读它切到 1200 上限的版本）+ 萌王(永久)
 		set_country_flag = acg_mec_e_SKR_king_action_upgraded
+		# 面板展示：王牌行动升级
+		custom_tooltip = acg_mec_e_SKR_king_action_upgrade_tt
 		add_country_modifier = {
 			name = acg_mec_e_SKR_moe_king
 			duration = -1
@@ -806,6 +821,7 @@ acg_mec_e_SKR_mission_slot_4 = {
 				}
 				set_country_flag = acg_mec_e_SKR_req_annex_bonus
 				custom_tooltip = acg_mec_e_SKR_mission_4_2_extra_1_tt_yes
+				custom_tooltip = acg_mec_e_SKR_req_annex_bonus_tt
 			}
 			# 分支 2：靠征服达标 → 北德未持核心省份补核心 + 陆军传统 25
 			else_if = {
@@ -915,6 +931,7 @@ acg_mec_e_SKR_mission_slot_4 = {
 			}
 			# L1：解锁「恢复帝国边境」条件 CB（CB 本体在 common/cb_types/）
 			set_country_flag = acg_mec_e_SKR_cb_reclaim_hre_unlocked
+			custom_tooltip = acg_mec_e_SKR_cb_reclaim_hre_tt
 			# 获得修正「边邑敕令」持续15年
 			# 省份战争分数花费 -5% ，教士忠诚均衡点 +10% 传教士 +1
 			#
@@ -1052,13 +1069,26 @@ acg_mec_e_SKR_mission_slot_5 = {
 				duration = -1
 			}
 			custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_tt
-			# 分支 1：LIS 已是我们的附庸 → 打旗标（帝国臣属转化在 L2）
+			# 分支 1：LIS 已是我们的附庸 → 直接转成帝国臣属 + 好感 +150
 			if = {
 				limit = {
 					LIS = { is_subject_of = ROOT }
 				}
+				hidden_effect = {
+					LIS = {
+						change_subject_type = {
+							subject_type = acg_mec_e_SKR_imperial_subject
+						}
+						add_opinion = {
+							who = ROOT
+							modifier = acg_mec_e_SKR_imperial_subject_bond
+						}
+					}
+				}
+				# 保留标记，便于后续事件识别「LIS 已走归附线」
 				set_country_flag = acg_mec_e_SKR_lis_imperial_subject_pending
 				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_1_tt_yes
+				custom_tooltip = acg_mec_e_SKR_lis_imperial_subject_tt
 			}
 			# 分支 2：靠征服 LIS 领土达标 → 行政 +150
 			else_if = {
@@ -1067,6 +1097,18 @@ acg_mec_e_SKR_mission_slot_5 = {
 					inner_austria_area = { type = all owned_by = ROOT }
 				}
 				add_adm_power = 150
+				# 全国家对我国的 AE 各减 30：真实结算包进 hidden_effect，面板只读不展开
+				# 结构照原版 common/on_actions/00_on_actions.txt:5362-5368（那边是 -3 版）
+				hidden_effect = {
+					every_country = {
+						add_aggressive_expansion = {
+							who = ROOT
+							value = -30
+							apply_calc = no
+						}
+					}
+				}
+				# hidden_effect 外只留展示，玩家看得到「AE -30」
 				custom_tooltip = acg_mec_e_SKR_clear_ae_tt
 				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_2_tt_yes
 				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_1_tt_no
@@ -1271,6 +1313,7 @@ acg_mec_e_SKR_mission_slot_5 = {
 					}
 				}
 				custom_tooltip = acg_mec_e_SKR_mission_5_6_extra_1_tt_yes
+				custom_tooltip = acg_mec_e_SKR_mission_5_6_extra_1_detail_tt
 				# 循环与省份修正包进 hidden_effect：任务面板预演 tooltip 时不展开这一段
 				hidden_effect = {
 					set_variable = {

@@ -1,0 +1,34 @@
+# 库洛牌任务树 · L3 透明牌战争目标
+# 结构照原版 common/wargoal_types/00_wargoal_types.txt:106-135（take_core_defection 的 attacker/defender 嵌套）
+# 侵略扩张 -25%、战争分数花费 -25%；索取省份前必须先勾「夺牌」条款
+
+acg_mec_e_SKR_wg_transparent = {
+	type = take_capital
+
+	attacker = {
+		badboy_factor = 0.75
+		prestige_factor = 1
+		peace_cost_factor = 0.75
+
+		required_treaty_to_take_provinces = {
+			po_acg_take_transparent
+		}
+
+		peace_options = {
+			po_acg_take_transparent
+			po_demand_provinces
+		}
+	}
+
+	defender = {
+		badboy_factor = 1
+		prestige_factor = 1
+		peace_cost_factor = 1
+
+		peace_options = {
+			po_demand_provinces
+		}
+	}
+
+	war_name = ACG_MEC_E_SKR_WAR_NAME_TRANSPARENT
+}

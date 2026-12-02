@@ -1,0 +1,30 @@
+# 库洛牌任务树 · L3 透明牌宣战理由
+# 条件型 CB：只有「已采纳透明牌改革」的一方能对「持有透明牌」的国家宣战
+# 结构照原版 common/cb_types/00_cb_types.txt:16-59（prerequisites 里 FROM 指防守方）
+
+acg_mec_e_SKR_cb_transparent = {
+	valid_for_subject = no
+
+	prerequisites_self = {
+		has_country_flag = acg_mec_e_SKR_transparent_reform_taken
+	}
+
+	prerequisites = {
+		FROM = {
+			OR = {
+				has_country_flag = acg_mec_e_clow_gan_transparent
+				has_country_flag = acg_mec_e_clow_xiao_transparent
+				has_country_flag = acg_mec_e_clow_xiang_transparent
+				has_country_flag = acg_mec_e_clow_ge_transparent
+				has_country_flag = acg_mec_e_clow_lei_transparent
+				has_country_flag = acg_mec_e_clow_shi_transparent
+				has_country_flag = acg_mec_e_clow_hua_transparent
+				has_country_flag = acg_mec_e_clow_qu_transparent
+				has_country_flag = acg_mec_e_clow_yu_transparent
+				has_country_flag = acg_mec_e_clow_jing_transparent
+			}
+		}
+	}
+
+	war_goal = acg_mec_e_SKR_wg_transparent
+}

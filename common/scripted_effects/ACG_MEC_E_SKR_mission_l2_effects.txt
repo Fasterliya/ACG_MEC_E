@@ -1,0 +1,147 @@
+# ============================================================
+# 库洛牌任务树 · L2 脚本效果（帝国监管扣费 / 保护领计数）
+#
+# 【作用域约定】
+#   acg_mec_e_SKR_tutelage_cost_effect        ROOT = 发起方（小樱），FROM = 被监管的目标
+#   acg_mec_e_SKR_protectorate_count_up_effect ROOT = 小樱
+#
+# 【写法依据】原版 1.37.5
+#   export_to_variable + who  ：events/TributaryEvents.txt:750
+#                               events/ConsortEvents.txt:1755（value = treasury who = ROOT）
+#                               new_diplomatic_actions/00_diplomatic_actions.txt:591-602（value = total_development who = FROM）
+#   while + check_variable    ：common/scripted_effects/00_scripted_effects.txt:1695-1707
+#   subtract_variable         ：同上 :1703-1706
+#   add_imperial_influence 负值：common/scripted_effects/00_scripted_effects.txt:198
+#
+# 【口径】
+#   行政点：每 1 点发展度 -1
+#   帝国权威：只有「保护领 → 臣属」这一路要付，每 1 点发展度 -0.5（向下取整）
+#   自己名下的其它属国（附庸/联姻国等）转臣属：只付行政点，不付帝国权威（按任务注释口径）
+# ============================================================
+
+# ------------------------------------------------------------
+# 帝国监管扣费
+#   实现：把对方发展度导到 ROOT 的临时变量，按 10 点一批循环扣，
+#         余下 1-9 点用 if/else_if 阶梯补（避免上千次单点循环）
+# ------------------------------------------------------------
+acg_mec_e_SKR_tutelage_cost_effect = {
+	# ── 帝国权威：只在目标是我方「帝国保护领」时收 ──
+	if = {
+		limit = {
+			FROM = { is_subject_of_type = acg_mec_e_SKR_imperial_protectorate }
+		}
+		export_to_variable = {
+			which = acg_mec_e_SKR_tutelage_dev
+			value = total_development
+			who = FROM
+		}
+		# 10 点一批 → -5 帝国权威，也就是 0.5 点/发展度
+		while = {
+			limit = {
+				check_variable = {
+					which = acg_mec_e_SKR_tutelage_dev
+					value = 10
+				}
+			}
+			add_imperial_influence = -5
+			subtract_variable = {
+				which = acg_mec_e_SKR_tutelage_dev
+				value = 10
+			}
+		}
+		# 余数 9 → 1（floor(余数/2)）
+		if = {
+			limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 8 } }
+			add_imperial_influence = -4
+		}
+		else_if = {
+			limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 6 } }
+			add_imperial_influence = -3
+		}
+		else_if = {
+			limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 4 } }
+			add_imperial_influence = -2
+		}
+		else_if = {
+			limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 2 } }
+			add_imperial_influence = -1
+		}
+	}
+	# ── 行政点：任何目标都收，1 点/发展度 ──
+	export_to_variable = {
+		which = acg_mec_e_SKR_tutelage_dev
+		value = total_development
+		who = FROM
+	}
+	while = {
+		limit = {
+			check_variable = {
+				which = acg_mec_e_SKR_tutelage_dev
+				value = 10
+			}
+		}
+		add_adm_power = -10
+		subtract_variable = {
+			which = acg_mec_e_SKR_tutelage_dev
+			value = 10
+		}
+	}
+	if = {
+		limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 9 } }
+		add_adm_power = -9
+	}
+	else_if = {
+		limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 8 } }
+		add_adm_power = -8
+	}
+	else_if = {
+		limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 7 } }
+		add_adm_power = -7
+	}
+	else_if = {
+		limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 6 } }
+		add_adm_power = -6
+	}
+	else_if = {
+		limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 5 } }
+		add_adm_power = -5
+	}
+	else_if = {
+		limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 4 } }
+		add_adm_power = -4
+	}
+	else_if = {
+		limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 3 } }
+		add_adm_power = -3
+	}
+	else_if = {
+		limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 2 } }
+		add_adm_power = -2
+	}
+	else_if = {
+		limit = { check_variable = { which = acg_mec_e_SKR_tutelage_dev value = 1 } }
+		add_adm_power = -1
+	}
+	# 收尾归零，避免下次误读
+	set_variable = {
+		which = acg_mec_e_SKR_tutelage_dev
+		value = 0
+	}
+}
+
+# ------------------------------------------------------------
+# 保护领计数 +1（3_5 读 ≥5、2_4 读 ≥1）
+# 只增不减：属国后来被吞掉也不会回退，属已知近似
+# ------------------------------------------------------------
+acg_mec_e_SKR_protectorate_count_up_effect = {
+	change_variable = {
+		which = acg_mec_e_SKR_protectorate_count
+		value = 1
+	}
+	# L3-3：每转化 1 位保护领，帝国机制力量 +1（上限由 mechanic 自己卡 1000）
+	add_government_power = {
+		mechanic_type = acg_mec_e_SKR_clow_power_mechanic
+		power_type = acg_mec_e_SKR_clow_power
+		value = 1
+	}
+}

@@ -1,0 +1,213 @@
+# ============================================================
+# 库洛牌任务树 · L3 透明牌基础设施
+#
+# 【设计口径】见 missions/acg_mec_e_SKR_missions.txt 1_5 的注释块
+#   · 持有「透明牌」改革时，每次结算除王牌外的库洛牌 → 10% 概率逸散
+#   · 逸散结果：25% 视野内 AI 国家拿到强修正；75% 小樱的牌升级为透明牌
+#   · 升级 = 打透明牌旗标 + 计数 +1，之后可授予透明牌版特权（特权本体待逐牌定稿）
+#
+# 【写法依据】原版 1.37.5
+#   random_list 权重块   ：common/scripted_effects/00_scripted_effects.txt（随机列表标准写法）
+#   remove_estate_privilege：common/scripted_effects/00_scripted_effects.txt 与本工程既有 clow 结算
+#   change_variable      ：同上（变量自增）
+#   1_7 读 acg_mec_e_SKR_clow_transparent_count ≥2
+# ============================================================
+
+# ------------------------------------------------------------
+# 升级一张牌为透明牌
+#   参数：PRIV = 该牌的旧特权 id，FLAG = 该牌的透明牌旗标
+# ------------------------------------------------------------
+acg_mec_e_SKR_transparent_upgrade_effect = {
+	if = {
+		limit = {
+			has_estate_privilege = $PRIV$
+		}
+		remove_estate_privilege = $PRIV$
+	}
+	set_country_flag = $FLAG$
+	change_variable = {
+		which = acg_mec_e_SKR_clow_transparent_count
+		value = 1
+	}
+}
+
+# ------------------------------------------------------------
+# 抽一张「已持有但还没透明」的牌，序号写进变量（1-10，抽不到就是 0）
+# 序号：1 甘 / 2 消 / 3 翔 / 4 歌 / 5 雷 / 6 矢 / 7 花 / 8 驱 / 9 雨 / 10 镜
+# ------------------------------------------------------------
+acg_mec_e_SKR_transparent_pick_effect = {
+	set_variable = {
+		which = acg_mec_e_SKR_transparent_pick
+		value = 0
+	}
+	random_list = {
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_gan_held
+					NOT = { has_country_flag = acg_mec_e_clow_gan_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 1 }
+			}
+		}
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_xiao_held
+					NOT = { has_country_flag = acg_mec_e_clow_xiao_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 2 }
+			}
+		}
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_xiang_held
+					NOT = { has_country_flag = acg_mec_e_clow_xiang_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 3 }
+			}
+		}
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_ge_held
+					NOT = { has_country_flag = acg_mec_e_clow_ge_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 4 }
+			}
+		}
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_lei_held
+					NOT = { has_country_flag = acg_mec_e_clow_lei_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 5 }
+			}
+		}
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_shi_held
+					NOT = { has_country_flag = acg_mec_e_clow_shi_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 6 }
+			}
+		}
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_hua_held
+					NOT = { has_country_flag = acg_mec_e_clow_hua_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 7 }
+			}
+		}
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_qu_held
+					NOT = { has_country_flag = acg_mec_e_clow_qu_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 8 }
+			}
+		}
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_yu_held
+					NOT = { has_country_flag = acg_mec_e_clow_yu_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 9 }
+			}
+		}
+		1 = {
+			if = {
+				limit = {
+					has_country_flag = acg_mec_e_clow_jing_held
+					NOT = { has_country_flag = acg_mec_e_clow_jing_transparent }
+				}
+				set_variable = { which = acg_mec_e_SKR_transparent_pick value = 10 }
+			}
+		}
+	}
+}
+
+# ------------------------------------------------------------
+# 10% 逸散判定
+# 挂在「牌结算计数」钩子上：每次牌结算都会走一次，等于每结算一次掷一次骰
+# ------------------------------------------------------------
+acg_mec_e_SKR_transparent_roll_effect = {
+	if = {
+		limit = {
+			has_country_flag = acg_mec_e_SKR_transparent_reform_taken
+		}
+		random_list = {
+			10 = {
+				acg_mec_e_SKR_transparent_pick_effect = yes
+				if = {
+					limit = {
+						check_variable = {
+							which = acg_mec_e_SKR_transparent_pick
+							value = 1
+						}
+					}
+					country_event = { id = ACG_MEC_E_SKR_transparent.1 }
+				}
+			}
+			90 = {
+			}
+		}
+	}
+}
+
+# ------------------------------------------------------------
+# 透明歌：撕牌结算的教廷影响力五档翻倍
+# 原版档位 100/75/50/25/10，透明版 200/150/100/50/20，HTS 是我国属国时 20 → 40
+# ------------------------------------------------------------
+acg_mec_e_SKR_transparent_ge_effect = {
+	acg_mec_e_SKR_release_count_effect = yes
+	if = {
+		limit = { has_opinion = { who = HTS value = 200 } }
+		add_papal_influence = 200
+	}
+	else_if = {
+		limit = { has_opinion = { who = HTS value = 150 } }
+		add_papal_influence = 150
+	}
+	else_if = {
+		limit = { has_opinion = { who = HTS value = 100 } }
+		add_papal_influence = 100
+	}
+	else_if = {
+		limit = { has_opinion = { who = HTS value = 50 } }
+		add_papal_influence = 50
+	}
+	else_if = {
+		limit = { has_opinion = { who = HTS value = 20 } }
+		add_papal_influence = 20
+	}
+	if = {
+		limit = { HTS = { is_subject_of = ROOT } }
+		add_papal_influence = 40
+	}
+}
+
+# ------------------------------------------------------------
+# 夺牌：把 FROM 手里的某张透明牌转给 ROOT
+#   参数：FLAG = 该牌的透明牌旗标（acg_mec_e_clow_<card>_transparent）
+# ------------------------------------------------------------
+acg_mec_e_SKR_transparent_seize_effect = {
+	if = {
+		limit = {
+			FROM = { has_country_flag = $FLAG$ }
+		}
+		FROM = { clr_country_flag = $FLAG$ }
+		set_country_flag = $FLAG$
+		change_variable = {
+			which = acg_mec_e_SKR_clow_transparent_count
+			value = 1
+		}
+	}
+}

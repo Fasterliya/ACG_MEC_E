@@ -75,6 +75,16 @@ estate_acg_mec_e_clow_card = {
 		acg_mec_e_clow_qu
 		acg_mec_e_clow_yu
 		acg_mec_e_clow_jing
+		acg_mec_e_clow_gan_transparent
+		acg_mec_e_clow_xiao_transparent
+		acg_mec_e_clow_xiang_transparent
+		acg_mec_e_clow_ge_transparent
+		acg_mec_e_clow_lei_transparent
+		acg_mec_e_clow_shi_transparent
+		acg_mec_e_clow_hua_transparent
+		acg_mec_e_clow_qu_transparent
+		acg_mec_e_clow_yu_transparent
+		acg_mec_e_clow_jing_transparent
 	}
 
 	# 议程：暂不发议程。要发就照 THE_KEI_estate.txt:161-196 抄 estate_nobles_* 那套 id。

@@ -1,0 +1,70 @@
+# 库洛牌任务树 · L1 战争目标
+# 结构参照原版 common/wargoal_types/00_wargoal_types.txt:2466-2487（take_capital_reintegrate_into_hre）
+# po_* 是引擎内置和平选项键：po_demand_provinces / po_subjugate_vassal（强迫附庸）/ po_change_religion（强迫改教）
+
+# 2_4 分支 A「回归帝国」
+# 侵略扩张-25% / 战争分数花费-25%；索取省份前必须先勾「回归帝国」条款（required_treaty_to_take_provinces）
+acg_mec_e_SKR_wg_return_empire = {
+	type = take_capital
+
+	attacker = {
+		badboy_factor = 0.75
+		prestige_factor = 1
+		peace_cost_factor = 0.75
+
+		required_treaty_to_take_provinces = {
+			po_acg_return_to_empire
+		}
+
+		peace_options = {
+			po_acg_return_to_empire
+			po_demand_provinces
+		}
+	}
+
+	defender = {
+		badboy_factor = 1.0
+		prestige_factor = 1
+		peace_cost_factor = 1
+
+		peace_options = {
+			po_demand_provinces
+		}
+	}
+
+	war_name = ACG_MEC_E_SKR_WAR_NAME_RETURN_EMPIRE
+}
+
+# 4_5「恢复帝国边境」
+# 侵略扩张-50% / 战争分数花费-50%；可索取省份、强迫附庸、强迫改教；可索取省份限定为神罗领土
+acg_mec_e_SKR_wg_reclaim_hre = {
+	type = take_capital
+
+	attacker = {
+		badboy_factor = 0.5
+		prestige_factor = 1
+		peace_cost_factor = 0.5
+
+		allowed_provinces = {
+			is_part_of_hre = yes
+		}
+
+		peace_options = {
+			po_demand_provinces
+			po_subjugate_vassal
+			po_change_religion
+		}
+	}
+
+	defender = {
+		badboy_factor = 1.0
+		prestige_factor = 1
+		peace_cost_factor = 1
+
+		peace_options = {
+			po_demand_provinces
+		}
+	}
+
+	war_name = ACG_MEC_E_SKR_WAR_NAME_RECLAIM_HRE
+}

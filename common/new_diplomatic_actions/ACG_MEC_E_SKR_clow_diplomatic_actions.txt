@@ -27,6 +27,14 @@ acg_mec_e_clow_wang_vassalize = {
 		}
 		is_subject = no
 		FROM = { is_subject = no }
+		# L2：王牌附庸的发展度上限。3_7 完成后按升级旗标切到 1200，之前是 600
+		if = {
+			limit = { has_country_flag = acg_mec_e_SKR_king_action_upgraded }
+			FROM = { NOT = { total_development = 1200 } }
+		}
+		else = {
+			FROM = { NOT = { total_development = 600 } }
+		}
 	}
 
 	is_allowed = {
@@ -41,6 +49,20 @@ acg_mec_e_clow_wang_vassalize = {
 				subject_type = vassal
 				subject = FROM
 			}
+			# G1：2_6 读这个旗标（王牌附庸成功过）
+			set_country_flag = acg_mec_e_SKR_king_annex_used
+			# L3-4：王牌附庸时，把对方手里的库洛牌一并收过来（灭国那条走 on_annexed 的 inherit_effect，已覆盖）
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_wang  HELD = acg_mec_e_clow_wang_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_gan   HELD = acg_mec_e_clow_gan_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_xiang HELD = acg_mec_e_clow_xiang_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_xiao  HELD = acg_mec_e_clow_xiao_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_ge    HELD = acg_mec_e_clow_ge_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_lei   HELD = acg_mec_e_clow_lei_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_shi   HELD = acg_mec_e_clow_shi_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_hua   HELD = acg_mec_e_clow_hua_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_qu    HELD = acg_mec_e_clow_qu_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_yu    HELD = acg_mec_e_clow_yu_held }
+			acg_mec_e_clow_take_card_effect = { MOD = acg_mec_e_clow_hold_jing  HELD = acg_mec_e_clow_jing_held }
 			subtract_variable = { which = acg_mec_e_clow_wang_uses value = 1 }
 			if = {
 				limit = { NOT = { check_variable = { which = acg_mec_e_clow_wang_uses value = 1 } } }
@@ -53,6 +75,17 @@ acg_mec_e_clow_wang_vassalize = {
 		add_entry = {
 			name = OPINION
 			export_to_variable = { variable_name = ai_value value = 50 }
+		}
+		# G2：1_7「无色透明」给的 +20（此前只有旗标、没人读）
+		add_entry = {
+			name = ACG_MEC_E_SKR_KING_BONUS
+			limit = {
+				has_country_flag = acg_mec_e_SKR_king_acceptance_bonus
+			}
+			export_to_variable = {
+				variable_name = ai_value
+				value = 20
+			}
 		}
 	}
 }

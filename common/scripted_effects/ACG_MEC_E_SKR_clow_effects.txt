@@ -248,6 +248,27 @@ acg_mec_e_clow_qu_effect = {
 #   若 FROM 有花牌，则拔花牌并进 10 年冷却
 # ------------------------------------------------------------
 acg_mec_e_clow_war_declared_effect = {
+	# L3 透明雷：触发即拔牌，反制翻倍（事件 200 发两次）
+	if = {
+		limit = { FROM = { has_estate_privilege = acg_mec_e_clow_lei_transparent } }
+		FROM = {
+			hidden_effect = {
+				remove_estate_privilege = acg_mec_e_clow_lei_transparent
+				set_country_flag = acg_mec_e_clow_lei_transparent_cd
+				acg_mec_e_SKR_release_count_effect = yes
+			}
+		}
+		every_country = {
+			limit = {
+				is_in_war = {
+					attacker_leader = ROOT
+					defender_leader = FROM
+				}
+			}
+			country_event = { id = ACG_MEC_E_clow.200 }
+			country_event = { id = ACG_MEC_E_clow.200 }
+		}
+	}
 	if = {
 		limit = { FROM = { has_estate_privilege = acg_mec_e_clow_lei } }
 		FROM = {
@@ -3610,6 +3631,29 @@ acg_mec_e_clow_yu_effect = {
 # 全局 20 次额度，用尽自动拔牌
 # ------------------------------------------------------------
 acg_mec_e_clow_dev_adm_effect = {
+	# 透明甘：每次 +2 税基，并当场升级本省全部建筑
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = acg_mec_e_clow_gan_transparent
+				check_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 1 }
+			}
+		}
+		add_base_tax = 2
+		upgrade_tax_building = yes
+		upgrade_production_building = yes
+		upgrade_manpower_building = yes
+		upgrade_forcelimit_building = yes
+		upgrade_fort_building = yes
+		owner = {
+			subtract_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 1 }
+			if = {
+				limit = { NOT = { check_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 1 } } }
+				remove_estate_privilege = acg_mec_e_clow_gan_transparent
+				acg_mec_e_SKR_release_count_effect = yes
+			}
+		}
+	}
 	if = {
 		limit = {
 			owner = {
@@ -3631,6 +3675,29 @@ acg_mec_e_clow_dev_adm_effect = {
 }
 
 acg_mec_e_clow_dev_dip_effect = {
+	# 透明甘：每次 +2 生产，并当场升级本省全部建筑
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = acg_mec_e_clow_gan_transparent
+				check_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 1 }
+			}
+		}
+		add_base_production = 2
+		upgrade_tax_building = yes
+		upgrade_production_building = yes
+		upgrade_manpower_building = yes
+		upgrade_forcelimit_building = yes
+		upgrade_fort_building = yes
+		owner = {
+			subtract_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 1 }
+			if = {
+				limit = { NOT = { check_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 1 } } }
+				remove_estate_privilege = acg_mec_e_clow_gan_transparent
+				acg_mec_e_SKR_release_count_effect = yes
+			}
+		}
+	}
 	if = {
 		limit = {
 			owner = {
@@ -3652,6 +3719,29 @@ acg_mec_e_clow_dev_dip_effect = {
 }
 
 acg_mec_e_clow_dev_mil_effect = {
+	# 透明甘：每次 +2 人力，并当场升级本省全部建筑
+	if = {
+		limit = {
+			owner = {
+				has_estate_privilege = acg_mec_e_clow_gan_transparent
+				check_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 1 }
+			}
+		}
+		add_base_manpower = 2
+		upgrade_tax_building = yes
+		upgrade_production_building = yes
+		upgrade_manpower_building = yes
+		upgrade_forcelimit_building = yes
+		upgrade_fort_building = yes
+		owner = {
+			subtract_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 1 }
+			if = {
+				limit = { NOT = { check_variable = { which = acg_mec_e_clow_gan_transparent_uses value = 1 } } }
+				remove_estate_privilege = acg_mec_e_clow_gan_transparent
+				acg_mec_e_SKR_release_count_effect = yes
+			}
+		}
+	}
 	if = {
 		limit = {
 			owner = {

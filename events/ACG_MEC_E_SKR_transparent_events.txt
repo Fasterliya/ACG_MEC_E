@@ -1,0 +1,264 @@
+# ============================================================
+# 库洛牌任务树 · L3 透明牌事件
+#
+# 【事件表】
+#   ACG_MEC_E_SKR_transparent.1  逸散（除王牌外 10 张牌通用）
+#
+# 【触发】acg_mec_e_SKR_transparent_roll_effect（每次牌结算 10% 掷骰命中后）
+# 【分支】25% 视野内 AI 国家拿强修正 / 75% 小樱的牌升级为透明牌
+# 【写法依据】原版 1.37.5
+#   random_list 权重块：common/scripted_effects/00_scripted_effects.txt 随机列表标准写法
+#   random_country + add_country_modifier：events/Incident_UniversalEmpire.txt:61-65 同形
+# ============================================================
+
+namespace = ACG_MEC_E_SKR_transparent
+
+country_event = {
+	id = ACG_MEC_E_SKR_transparent.1
+	title = ACG_MEC_E_SKR_transparent.1.t
+	desc = ACG_MEC_E_SKR_transparent.1.d
+
+	is_triggered_only = yes
+	major = yes
+
+	immediate = {
+		random_list = {
+			# ── 25%：牌跑到视野内的 AI 国家手里，给一份远强于常规持有的修正 ──
+			25 = {
+				random_country = {
+					limit = {
+						ai = yes
+						NOT = { tag = ROOT }
+						NOT = { is_subject_of = ROOT }
+						capital_scope = { continent = europe }
+					}
+					add_country_modifier = {
+						name = acg_mec_e_SKR_transparent_drift
+						duration = -1
+					}
+				}
+			}
+			# ── 75%：牌留在小樱手里，直接升级成透明牌 ──
+			75 = {
+				# 序号降序判：先命中高档再落到低档，等效精确匹配
+				if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 10 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_jing
+						FLAG = acg_mec_e_clow_jing_transparent
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 9 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_yu
+						FLAG = acg_mec_e_clow_yu_transparent
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 8 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_qu
+						FLAG = acg_mec_e_clow_qu_transparent
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 7 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_hua
+						FLAG = acg_mec_e_clow_hua_transparent
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 6 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_shi
+						FLAG = acg_mec_e_clow_shi_transparent
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 5 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_lei
+						FLAG = acg_mec_e_clow_lei_transparent
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 4 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_ge
+						FLAG = acg_mec_e_clow_ge_transparent
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 3 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_xiang
+						FLAG = acg_mec_e_clow_xiang_transparent
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 2 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_xiao
+						FLAG = acg_mec_e_clow_xiao_transparent
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 1 } }
+					acg_mec_e_SKR_transparent_upgrade_effect = {
+						PRIV = acg_mec_e_clow_gan
+						FLAG = acg_mec_e_clow_gan_transparent
+					}
+				}
+			}
+		}
+		# 用完即清，避免下次误读
+		set_variable = {
+			which = acg_mec_e_SKR_transparent_pick
+			value = 0
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_SKR_transparent.1.a
+	}
+}
+
+# ============================================================
+# 透明翔牌到期：7300 天后自动离手
+# ============================================================
+country_event = {
+	id = ACG_MEC_E_SKR_transparent.2
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_estate_privilege = acg_mec_e_clow_xiang_transparent }
+			remove_estate_privilege = acg_mec_e_clow_xiang_transparent
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_SKR_transparent.2.a
+	}
+}
+
+# ============================================================
+# 透明歌牌到期：7300 天后自动离手
+# ============================================================
+country_event = {
+	id = ACG_MEC_E_SKR_transparent.3
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_estate_privilege = acg_mec_e_clow_ge_transparent }
+			remove_estate_privilege = acg_mec_e_clow_ge_transparent
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_SKR_transparent.2.a
+	}
+}
+
+# ============================================================
+# 透明花牌到期：7300 天后自动离手
+# ============================================================
+country_event = {
+	id = ACG_MEC_E_SKR_transparent.4
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_estate_privilege = acg_mec_e_clow_hua_transparent }
+			remove_estate_privilege = acg_mec_e_clow_hua_transparent
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_SKR_transparent.2.a
+	}
+}
+
+# ============================================================
+# 透明驱牌：授予次日自动离手
+# ============================================================
+country_event = {
+	id = ACG_MEC_E_SKR_transparent.5
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_estate_privilege = acg_mec_e_clow_qu_transparent }
+			remove_estate_privilege = acg_mec_e_clow_qu_transparent
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_SKR_transparent.2.a
+	}
+}
+
+# ============================================================
+# 透明雨牌到期：7300 天后自动离手
+# ============================================================
+country_event = {
+	id = ACG_MEC_E_SKR_transparent.6
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_estate_privilege = acg_mec_e_clow_yu_transparent }
+			remove_estate_privilege = acg_mec_e_clow_yu_transparent
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_SKR_transparent.2.a
+	}
+}
+
+# ============================================================
+# 透明镜牌到期：7300 天后自动离手
+# ============================================================
+country_event = {
+	id = ACG_MEC_E_SKR_transparent.7
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_estate_privilege = acg_mec_e_clow_jing_transparent }
+			remove_estate_privilege = acg_mec_e_clow_jing_transparent
+		}
+	}
+
+	option = {
+		name = ACG_MEC_E_SKR_transparent.2.a
+	}
+}

@@ -1,0 +1,94 @@
+# ============================================================
+# 库洛牌任务树 · L2 属国类型（帝国保护领 / 帝国臣属）
+#
+# 【依据】原版 common/subject_types/00_subject_types.txt
+#   :1787-1791  「Completely scripted subject type (no code used)」→ copy_from = default
+#   :59-211     default 块的完整字段清单（本文件只用里面出现过的字段名）
+#   :294-354    march 的「copy_from + 覆盖字段」写法
+#   :61-63      default 自带的三张 sprite（本文件直接复用，不新增素材）
+#   :4          copy_from 必须放最上面，否则会被下面的字段覆盖掉
+#
+# 【作用域】属国定义内的触发器：作用域 = 属国，FROM = 宗主（见文件头 :6）
+# ============================================================
+
+# ------------------------------------------------------------
+# 帝国保护领：高度自治，跟着宗主打仗，可以自己扩张，不能被吞并
+# 对应任务树 2_3 解锁的「要求归附」外交行动产物
+# ------------------------------------------------------------
+acg_mec_e_SKR_imperial_protectorate = {
+	copy_from = default
+
+	# 图形：复用原版 default 的三张 sprite（后续要换图标就改这三行）
+	sprite = GFX_icon_vassal
+	diplomacy_overlord_sprite = GFX_diplomacy_leadvassal
+	diplomacy_subject_sprite = GFX_diplomacy_amvassal
+
+	# 经济与军事：给一点贡金，但不抽兵源上限
+	pays_overlord = 0.1
+	forcelimit_to_overlord = 0.0
+	military_focus = 1.0
+
+	# 自治度：比附庸高，不能被吞、不能整合
+	base_liberty_desire = 25.0
+	can_be_annexed = no
+	can_be_integrated = no
+	is_voluntary = no
+
+	# 外交行为：跟宗主进战争、宗主不能反手吞它、它自己可以带小弟
+	joins_overlords_wars = yes
+	transfer_trade_power = no
+	overlord_can_attack = no
+	can_have_subjects_of_other_types = yes
+	takes_diplo_slot = yes
+	can_release_in_peace = yes
+
+	# 分组
+	relative_power_class = 1
+	diplomacy_view_class = 1
+
+	# 修正：清掉 default 继承的，只留原版通用的 subject_nation
+	modifier_subject = clear
+	modifier_subject = {
+		modifier = subject_nation
+	}
+	modifier_overlord = clear
+}
+
+# ------------------------------------------------------------
+# 帝国臣属：自治度更低，能被吞并整合
+# 由「帝国监管」把保护领（或其它自己的属国）转化而来
+# ------------------------------------------------------------
+acg_mec_e_SKR_imperial_subject = {
+	copy_from = default
+
+	sprite = GFX_icon_vassal
+	diplomacy_overlord_sprite = GFX_diplomacy_leadvassal
+	diplomacy_subject_sprite = GFX_diplomacy_amvassal
+
+	# 经济与军事：贡金更重，仍然跟宗主进战争
+	pays_overlord = 0.5
+	forcelimit_to_overlord = 0.1
+	military_focus = 1.0
+
+	# 自治度：低，可以被吞并整合
+	base_liberty_desire = 0.0
+	can_be_annexed = yes
+	can_be_integrated = yes
+	is_voluntary = no
+	annex_cost_per_development = 6.0
+
+	joins_overlords_wars = yes
+	transfer_trade_power = yes
+	overlord_can_attack = yes
+	takes_diplo_slot = yes
+	can_release_in_peace = yes
+
+	relative_power_class = 1
+	diplomacy_view_class = 1
+
+	modifier_subject = clear
+	modifier_subject = {
+		modifier = subject_nation
+	}
+	modifier_overlord = clear
+}

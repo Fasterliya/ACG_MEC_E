@@ -1,0 +1,73 @@
+# 库洛牌任务树 · L3 夺牌和平条款
+# 25 分；夺取对方手里全部透明牌，并把对方领土拉进神罗
+# 结构照原版 common/peace_treaties/00_reintegrate_into_hre.txt:3-60（power_projection / warscore_cost / effect / ai_weight）
+
+po_acg_take_transparent = {
+	category = 6
+	power_projection = humiliated_rival
+	power_cost_base = 1.0
+	prestige_base = 1.0
+	ae_base = 0.0
+
+	warscore_cost = {
+		all_provinces = 0.0
+		no_provinces = 25.0
+		owner_keeps = 0.0
+		conquered = 1.0
+		returned_core = 0.0
+		released_nation = 0.0
+		cancelled_subject = 0.0
+		concede_colonial_region = 0.0
+	}
+
+	warscore_cap = -1
+	requires_is_allowed = yes
+
+	is_visible = {
+		always = yes
+	}
+
+	is_allowed = {
+		FROM = {
+			OR = {
+				has_country_flag = acg_mec_e_clow_gan_transparent
+				has_country_flag = acg_mec_e_clow_xiao_transparent
+				has_country_flag = acg_mec_e_clow_xiang_transparent
+				has_country_flag = acg_mec_e_clow_ge_transparent
+				has_country_flag = acg_mec_e_clow_lei_transparent
+				has_country_flag = acg_mec_e_clow_shi_transparent
+				has_country_flag = acg_mec_e_clow_hua_transparent
+				has_country_flag = acg_mec_e_clow_qu_transparent
+				has_country_flag = acg_mec_e_clow_yu_transparent
+				has_country_flag = acg_mec_e_clow_jing_transparent
+			}
+		}
+	}
+
+	effect = {
+		# 一键把对方手里的透明牌全部收过来（seize_effect 内部自己判有无该旗标）
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_gan_transparent }
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_xiao_transparent }
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_xiang_transparent }
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_ge_transparent }
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_lei_transparent }
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_shi_transparent }
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_hua_transparent }
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_qu_transparent }
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_yu_transparent }
+		acg_mec_e_SKR_transparent_seize_effect = { FLAG = acg_mec_e_clow_jing_transparent }
+		# 夺牌后把对方整国拉进神罗（set_in_empire 在国家作用域可用）
+		FROM = {
+			every_owned_province = {
+				set_in_empire = yes
+			}
+		}
+	}
+
+	ai_weight = {
+		export_to_variable = {
+			variable_name = ai_value
+			value = 50
+		}
+	}
+}

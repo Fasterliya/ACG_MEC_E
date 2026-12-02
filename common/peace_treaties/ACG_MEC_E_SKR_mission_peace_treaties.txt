@@ -1,0 +1,76 @@
+# 库洛牌任务树 · L1 特殊和平条款
+# 「回归帝国」：20 分，对方全部领土与其自身加入神罗，并记为待转化保护领（帝国保护领本体逻辑在 L2）
+# 结构参照原版 common/peace_treaties/00_reintegrate_into_hre.txt:3-60（那正是原版「扩张帝国」条款）
+# 注意：warscore_cost 里 no_provinces 是固定底价常量，不按省累加；warscore_cap = -1 表示不封顶
+
+po_acg_return_to_empire = {
+	category = 6
+	power_projection = humiliated_rival
+	power_cost_base = 1.0
+	prestige_base = 1.0
+	ae_base = 0.0
+
+	warscore_cost = {
+		all_provinces = 0.0
+		no_provinces = 20.0
+		owner_keeps = 0.0
+		conquered = 1.0
+		returned_core = 0.0
+		released_nation = 0.0
+		cancelled_subject = 0.0
+		concede_colonial_region = 0.0
+	}
+
+	warscore_cap = -1
+	requires_is_allowed = yes
+	# 与附庸类条款互斥（原版 00_raid_churches.txt:21 同字段）
+	is_make_subject = yes
+
+	is_visible = {
+		always = yes
+	}
+
+	is_allowed = {
+		FROM = {
+			NOT = { is_part_of_hre = yes }
+		}
+	}
+
+	effect = {
+		FROM = {
+			every_owned_province = {
+				set_in_empire = yes
+			}
+			every_subject_country = {
+				every_owned_province = {
+					set_in_empire = yes
+				}
+			}
+			# 保留标记：后续事件/脚本可识别「经回归帝国条款入帝」
+			set_country_flag = acg_mec_e_SKR_returned_to_empire
+		}
+		# L2：对方直接变成发起方的「帝国保护领」
+		# create_subject 原版先例：common/new_diplomatic_actions/00_diplomatic_actions.txt:5362-5366
+		# 已经在别国名下的保护国不动，避免抢附庸
+		if = {
+			limit = {
+				FROM = { is_subject = no }
+			}
+			create_subject = {
+				subject_type = acg_mec_e_SKR_imperial_protectorate
+				subject = FROM
+				keep_liberty_desire = yes
+			}
+			acg_mec_e_SKR_protectorate_count_up_effect = yes
+		}
+		# 帝国权威 +15（原版键是 add_imperial_influence，见 00_reintegrate_into_hre.txt:52）
+		add_imperial_influence = 15
+	}
+
+	ai_weight = {
+		export_to_variable = {
+			variable_name = ai_value
+			value = 50
+		}
+	}
+}
