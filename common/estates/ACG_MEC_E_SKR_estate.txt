@@ -46,12 +46,23 @@ estate_acg_mec_e_clow_card = {
 
 	# 三段修正：按需求留空，数值自己填。
 	# 写法参考 VANILLA4\common\estates\08_janissaries.txt:28-39（happy/neutral/angry）
-	country_modifier_happy = { }
-	country_modifier_neutral = { }
-	country_modifier_angry = { }
+	country_modifier_happy = {
+		prestige = 2
+		pulse_magic_exp_get_modifier = 10
+	 }
+	country_modifier_neutral = {
+		prestige = 0.5
+		pulse_magic_exp_get_modifier = 5
+	 }
+	country_modifier_angry = {
+		global_unrest = 2
+		prestige = -0.5
+	 }
 
 	# 阶层领地自带的修正（乘在该阶层占有的省份上），留空
-	land_ownership_modifier = { }
+	land_ownership_modifier = { 
+		acg_mec_e_clow_card_loyalty_modifier = 0.20
+	}
 
 	# 省份归哪个阶层：原版 16 个阶层文件 100% 都写这个字段，不写会有副作用。
 	# factor = 1 表示和其它阶层平分省份；想让库洛牌先不抢地（王冠领地 0% 份额）就改 factor = 0。
