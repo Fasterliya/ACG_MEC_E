@@ -65,7 +65,9 @@ country_event = {
 
 	option = {
 		name = ACG_MEC_E_clow.303.a
-		vassalize = FROM
+		FROM = {
+			vassalize = ROOT
+		}
 		ai_chance = {
 			factor = 99
 			modifier = {
@@ -116,6 +118,12 @@ country_event = {
 		name = ACG_MEC_E_clow.304.a
 		set_country_flag = acg_mec_e_SKR_hts_imperial_subject_pending
 		custom_tooltip = acg_mec_e_SKR_hts_subject_tt
+		FROM = {
+			create_subject = {
+				subject_type = acg_mec_e_SKR_imperial_subject
+				subject = ROOT
+			}
+		}
 		ai_chance = {
 			factor = 99
 			modifier = {

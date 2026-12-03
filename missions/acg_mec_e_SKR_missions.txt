@@ -252,7 +252,6 @@ acg_mec_e_SKR_mission_slot_2 = {
 		} 
 		
 		trigger = { 
-			alliance_with = TMY
 			marriage_with = TMY
 			TMY = {
 				has_opinion = {
@@ -289,7 +288,10 @@ acg_mec_e_SKR_mission_slot_2 = {
 		trigger = { 
 			silesia_area = {
 				type = all
-				owned_by = ROOT
+				OR = {
+					owned_by = ROOT
+					owned_by_subject_of = ROOT
+				}
 			}
 		} 
 		
@@ -458,10 +460,10 @@ acg_mec_e_SKR_mission_slot_3 = {
 		} 
 		
 		trigger = { 
-			silesia_area = { type = all owned_by = ROOT }
-			moravia_area = { type = all owned_by = ROOT }
-			bohemia_area = { type = all owned_by = ROOT }
-			erzgebirge_area = { type = all owned_by = ROOT }
+			silesia_area = { type = all OR = { owned_by = ROOT owned_by_subject_of = ROOT } }
+			moravia_area = { type = all OR = { owned_by = ROOT owned_by_subject_of = ROOT } }
+			bohemia_area = { type = all OR = { owned_by = ROOT owned_by_subject_of = ROOT } }
+			erzgebirge_area = { type = all OR = { owned_by = ROOT owned_by_subject_of = ROOT } }
 		} 
 		
 		effect = { 
@@ -903,14 +905,20 @@ acg_mec_e_SKR_mission_slot_4 = {
 		provinces_to_highlight = { 
 			region = north_german_region
 			NOT = {
-				owns_or_subject_of = ROOT
+				OR = {
+					owned_by = ROOT
+					owned_by_subject_of = ROOT
+				}
 			}
 		} 
 		
 		trigger = { 
 			north_german_region = {
 				type = all
-				owns_or_subject_of = ROOT
+				OR = {
+					owned_by = ROOT
+					owned_by_subject_of = ROOT
+				}
 			}
 		} 
 		
@@ -940,12 +948,16 @@ acg_mec_e_SKR_mission_slot_4 = {
 		trigger = { 
 			# 条件1：4 位盟友，或 2 位选帝侯盟友
 			OR = {
-				num_of_allies = 4
+				num_of_allies = 5
 				calc_true_if = {
 					amount = 2
 					all_country = {
 						alliance_with = ROOT
 						is_elector = yes
+						has_opinion = {
+							who = ROOT
+							value = 100
+						}
 					}
 				}
 			}
@@ -1027,7 +1039,10 @@ acg_mec_e_SKR_mission_slot_5 = {
 			4725 = {
 				development = 10
 				has_trade_building_trigger = yes
-				has_production_building_trigger = yes
+				OR = {
+					has_production_building_trigger = yes
+					base_production = 5
+				}
 			}
 		} 
 		
@@ -1109,8 +1124,11 @@ acg_mec_e_SKR_mission_slot_5 = {
 				}
 				hidden_effect = {
 					LIS = {
-						change_subject_type = {
-							subject_type = acg_mec_e_SKR_imperial_subject
+						ROOT = {
+							create_subject = {
+								subject_type = acg_mec_e_SKR_imperial_subject
+								subject = PREV
+							}
 						}
 						add_opinion = {
 							who = ROOT
@@ -1419,7 +1437,10 @@ acg_mec_e_SKR_mission_slot_5 = {
 				region = carpathia_region
 			}
 			NOT = {
-				owns_or_subject_of = ROOT
+				OR = {
+					owned_by = ROOT
+					owned_by_subject_of = ROOT
+				}
 			}
 		} 
 		
