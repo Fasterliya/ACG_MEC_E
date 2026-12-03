@@ -1,72 +1,79 @@
 ﻿l_english:
+
+### GOVERNMENT
+ ability_acg_mec_e_SKR_clow_power_mechanic: "“^mLrýw›R"
+### GOVERNMENT_END
+
 ### CUSTOM_TOOLTIP
  acg_mec_e_SKR_release_3_tt: "“^mLrŒRbÓu—r„v!kpeÿ§Y[Root.acg_mec_e_SKR_clow_release_count.GetValue]§!/§Y3§!"
  acg_mec_e_SKR_release_10_tt: "“^mLrŒRbÓu—r„v!kpeÿ§Y[Root.acg_mec_e_SKR_clow_release_count.GetValue]§!/§Y10§!"
- acg_mec_e_SKR_all_cards_tt: "d–§Y‹sLr§!åNY„vAS.V“^mLrhQè(WKb"
- acg_mec_e_SKR_dev_count_tt: "Kb¨RÐcGS„vÑSUS¦^ÿ§Y[Root.acg_mec_e_SKR_dev_count.GetValue]§!/§Y30§!"
+ acg_mec_e_SKR_all_cards_tt: "·ƒ—VNb	g“^mLrÿd–§Y‹sLr§!åNY	ÿ"
+ acg_mec_e_SKR_dev_count_tt: "(WTIN[Root.monarch.GetName]Kb¨RÐcGS„vÑSUS¦^ÿ§Y[Root.acg_mec_e_SKR_dev_count.GetValue]§!/§Y30§!"
  acg_mec_e_SKR_card_unlock_tt: "å‹“^mLròT(W`O„v6–BSLub—ã‰•ÿïS(W§M“^mLr6–BS§!-NˆcˆNùR”^yrCg0"
- acg_mec_e_SKR_xiang_out_tt: "§MÎ˜Lr§!°sNÿ§YÔ§!Sôv¥cK„eQ`OKb-Nÿàe—‰N:Y0"
- acg_mec_e_SKR_hts_subject_tt: "*gegYe÷^Sb:N`O„v§M^ýVã^S§!ÿD–¸^‰|‹W,gSOS(WTíuHr,g¥ceQ	ÿ0"
+ acg_mec_e_SKR_xiang_out_tt: "Sã‰•§YÔLr§!,ïS(W§M“^mLr6–BS§!-NˆcˆNùR”^yrCg0"
+ acg_mec_e_SKR_hts_subject_tt: "@HTS[HTS.GetName]Sb:N`O„v§M^ýVã^S§!ÿD–¸^‰|‹W,gSOS(WTíuHr,g¥ceQ	ÿ0"
  acg_mec_e_SKR_clear_ae_tt: "Nb	gýV¶RùRbýV„vµOeuib.VqVÍTÏQS§G30§!0"
 ### CUSTOM_TOOLTIP_END
 
 ### UNLOCK
- acg_mec_e_SKR_unlock_king_tt: "ã‰• §M‹sLr§!ÿS1jôv¥cc	g‹sLrÿïS(W §M“^mLr6–BS§! -NˆcˆNvQyrCg0"
+ acg_mec_e_SKR_unlock_king_tt: "ã‰• §M‹sLr§!ÿïS(W §M“^mLr6–BS§! -NˆcˆNyrCg0"
  acg_mec_e_SKR_unlock_transparent_reform_tt: "ã‰•?eœ^9ei— §MfLr§!ÿ?eSO9ei—Lub—ïS		ÿ0"
  acg_mec_e_SKR_king_acceptance_tt: "‹sLrY²NLˆ¨R §MåN‹sKNTD–¸^§! „vúWNxTa>PT §G+20§!0"
- acg_mec_e_SKR_req_annex_unlock_tt: "ã‰•2Nag^ýVY²NLˆ¨Rÿ§M‰BlRVD–§!ÿ^yWbXTýV ’! ^ýVÝO²b†˜	ÿ0§M^ýVÑv¡r§!ÿ^ýVÝO²b†˜ ’! ^ýVã^S	ÿ0"
- acg_mec_e_SKR_cb_return_empire_tt: "ã‰•±Rbt1u §MÞVRV^ýV§!ÿùRc	ga'Y)R:SßWwýNNN^SŽN^yW„výV¶RïS(uÿ®‹ŒT‰˜þR	 §Y20§! R„v §MÞVRV^ýV§! ag>kùR¹ehQè†˜WNvQê«Ž ReQ^yWÿv^b:NbýV„v §M^ýVÝO²b†˜§!0"
- acg_mec_e_SKR_papal_to_adm_tt: "Ïk §G1§! ¹pYe÷^qVÍT›RQQbc §G1§! ¹pLˆ?e¹pÿgYQQbc §Y200§! ¹p0"
- acg_mec_e_SKR_king_action_upgrade_tt: "‹sLrY²NLˆ¨R §MåN‹sKNTD–¸^§! GSµuÿïSD–¸^„vÑSUS¦^NP– §Y600 ’! 1200§!ÿúWNxTa>PTQ §G+20§!0"
+ acg_mec_e_SKR_req_annex_unlock_tt: "ã‰•^ýVY²NLˆ¨Rÿ§M‰BlRVD–§!ÿïSåNS0§M^y1WWlš^ýVbXTýV§!0lØS0§M^ýVÝO²b†˜§!0	ÿ0"
+ acg_mec_e_SKR_req_annex_unlock_tt1: "ã‰•^ýVY²NLˆ¨Rÿ§M^ýVÑv¡r§!ÿïSåN±‚9§Y^ýVCgZ§!b£adm£§YLˆ?e¹p§!S0§M^ýVÝO²b†˜§!0lØS:N0§M^ýVã^S§!0	ÿ0"
+ acg_mec_e_SKR_cb_return_empire_tt: "ã‰•±Rbt1u §MÞVRV^ýV§!ÿùRc	ga'Y)R:SßWwýNNN^SŽN^yW„výV¶RïS(u"
+ acg_mec_e_SKR_papal_to_adm_tt: "9hncbìN„vÏk§G1§!¹pYe÷^qVÍT›R·ƒ—V§G1§!¹pLˆ?e¹pÿgY§Y200§!¹p0"
+ acg_mec_e_SKR_king_action_upgrade_tt: "‹sLrY²NLˆ¨R §MåN‹sKNTD–¸^§! GSµuÿïSD–¸^„vÑSUS¦^NP– §Y600 ÐcGS¾ 1200§!ÿúWNxTa>PT §G+20§!0"
  acg_mec_e_SKR_req_annex_bonus_tt: "^ýVY²NLˆ¨R §M‰BlRVD–§! „vúWNxTa>PT §G+20§!0"
  acg_mec_e_SKR_cb_reclaim_hre_tt: "ã‰•±Rbt1u §Mb`Y^ýV¹ƒX§!ÿùRc	g^yW†˜W0N—RYeN=f*gegYe÷^„výV¶RïS(uÿïS0tÖSwýNÿP–^yW†˜W	ÿ0:VëD–¸^0:Vë9eYeÿŒTs^Rpe±‚9 §G-50%§!0µOeuib.V §G-50%§!0"
- acg_mec_e_SKR_mission_5_6_extra_1_detail_tt: "–:g §Y20§! ¹puµNÑSUS¦^RM‘Ùub¹eán³agöN„vwýNÿv^cN §MâlpQåTJW§! ,g0WîOckÿFUÁTµNúQ §G+33%§!ÿcíu0R8nbÓumg	ÿ0"
+ acg_mec_e_SKR_mission_5_6_extra_1_detail_tt: "–:g §Y20§! ¹puµNÑSUS¦^RM‘Ùub¹eán³agöN„vwýNÿv^cNîOck§MâlpQåTJW§!0"
 ### UNLOCK_END
 
 ### MISSION
- acg_mec_e_SKR_mission_2_4_extra_tt: "9hncŒRbûN¡Röe„výV›RùRÔkÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
- acg_mec_e_SKR_mission_2_4_extra_1_tt_yes: "£yes£§Må‚Wlš 118 „vc	gwÑSUS¦^NOŽNbýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_2_4_extra_1_tt_no: "£no£§Må‚Wlš 118 „vc	gwÑSUS¦^NOŽNbýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_2_4_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
+ acg_mec_e_SKR_mission_2_4_extra_1_tt_yes: "£yes£§Må‚Wlš„vc	gw[118.owner.GetName]ÑSUS¦^NOŽNbýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_2_4_extra_1_tt_no: "£no£§Må‚Wlš„vc	gw[118.owner.GetName]ÑSUS¦^NOŽNbýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
 
- acg_mec_e_SKR_mission_3_7_extra_tt: "9hncŒRbûN¡Röe„v†ußWÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
- acg_mec_e_SKR_mission_3_7_extra_1_tt_yes: "£yes£§Må‚S·Va×V0WS·Va×V0a'Y)R	N:SßWhQpe^SŽNbýVbbýV^SýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_3_7_extra_1_tt_no: "£no£§Må‚S·Va×V0WS·Va×V0a'Y)R	N:SßWhQpe^SŽNbýVbbýV^SýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_3_7_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
+ acg_mec_e_SKR_mission_3_7_extra_1_tt_yes: "£yes£§Må‚S·Va×V0WS·Va×V0a'Y)R0W:S„vwýNGW^SŽNbýVbbýV^SýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_3_7_extra_1_tt_no: "£no£§Må‚S·Va×V0WS·Va×V0a'Y)R0W:S„vwýNGW^SŽNbýVbbýV^SýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
 
- acg_mec_e_SKR_mission_4_1_extra_tt: "9hncŒRb^Éb<hûN¡R„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
- acg_mec_e_SKR_mission_4_1_extra_1_tt_yes: "£yes£§Må‚ÇÑSUS¦^ŒRb^Éb<hûN¡Röeÿ^Éb<hÑSUS¦^¾0R 30	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_4_1_extra_1_tt_no: "£no£§Må‚ÇÑSUS¦^ŒRb^Éb<hûN¡Röeÿ^Éb<hÑSUS¦^¾0R 30	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_4_1_extra_2_tt_yes: "£yes£§Må‚ÇîOú^YeXŒRb^Éb<hûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_4_1_extra_2_tt_no: "£no£§Må‚ÇîOú^YeXŒRb^Éb<hûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_4_1_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
+ acg_mec_e_SKR_mission_4_1_extra_1_tt_yes: "£yes£§Må‚ÇÑSUS¦^ŒRbûN¡Röeÿ^Éb<hÑSUS¦^¾0R 30	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_4_1_extra_1_tt_no: "£no£§Må‚ÇÑSUS¦^ŒRbûN¡Röeÿ^Éb<hÑSUS¦^¾0R 30	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_4_1_extra_2_tt_yes: "£yes£§Må‚ÇîOú^YeXŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_4_1_extra_2_tt_no: "£no£§Må‚ÇîOú^YeXŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
 
- acg_mec_e_SKR_mission_4_2_extra_tt: "9hncŒRbS·VûN¡R„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
- acg_mec_e_SKR_mission_4_2_extra_1_tt_yes: "£yes£§Må‚ÇY²NÓußvŒRbS·VûN¡RöeÿS·V 2 *NýV¶RNbÓußvN‹Yae1500áOûNe60	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_4_2_extra_1_tt_no: "£no£§Må‚ÇY²NÓußvŒRbS·VûN¡RöeÿS·V 2 *NýV¶RNbÓußvN‹Yae1500áOûNe60	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_4_2_extra_2_tt_yes: "£yes£§Må‚ÇVgŒRbS·VûN¡RöeÿS·Va×V:SßWc	g 8 *NwýN	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_4_2_extra_2_tt_no: "£no£§Må‚ÇVgŒRbS·VûN¡RöeÿS·Va×V:SßWc	g 8 *NwýN	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_4_2_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
+ acg_mec_e_SKR_mission_4_2_extra_1_tt_yes: "£yes£§Må‚ÇY²NÓußvŒRbûN¡RöeÿS·V 2 *NýV¶RNbÓußvN‹Ya¾0R1500áOûN¾0R60	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_4_2_extra_1_tt_no: "£no£§Må‚ÇY²NÓußvŒRbûN¡RöeÿS·V 2 *NýV¶RNbÓußvN‹Ya¾0R1500áOûN¾0R60	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_4_2_extra_2_tt_yes: "£yes£§Må‚ÇVgŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_4_2_extra_2_tt_no: "£no£§Må‚ÇVgŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
 
- acg_mec_e_SKR_mission_5_3_extra_tt: "9hncã‰³QeY0W)R„vï¿uÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
- acg_mec_e_SKR_mission_5_3_extra_1_tt_yes: "£yes£§Må‚ÇD–¸^Ì‘¯e,gŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_5_3_extra_1_tt_no: "£no£§Må‚ÇD–¸^Ì‘¯e,gŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_5_3_extra_2_tt_yes: "£yes£§Må‚ÇVgeY0W)RhQƒXŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_5_3_extra_2_tt_no: "£no£§Må‚ÇVgeY0W)RhQƒXŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_5_3_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
+ acg_mec_e_SKR_mission_5_3_extra_1_tt_yes: "£yes£§Må‚ÇD–¸^@LIS§Y[LIS.GetName]§!ŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_5_3_extra_1_tt_no: "£no£§Må‚ÇD–¸^@LIS§Y[LIS.GetName]§!ŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_5_3_extra_2_tt_yes: "£yes£§Må‚ÇVgŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_5_3_extra_2_tt_no: "£no£§Må‚ÇVgŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
 
- acg_mec_e_SKR_mission_5_4_extra_tt: "9hncŒRbûN¡Röe„vöeãN¶r`ÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
+ acg_mec_e_SKR_mission_5_4_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
  acg_mec_e_SKR_mission_5_4_extra_1_tt_yes: "£yes£§Må‚YŽNÄžÑ‘öeãNöe§!ÿ·ƒ—VåNNîOckÿ"
  acg_mec_e_SKR_mission_5_4_extra_1_tt_no: "£no£§Må‚YŽNÄžÑ‘öeãNöe§!ÿ·ƒ—VåNNîOckÿ"
 
- acg_mec_e_SKR_mission_5_5_extra_tt: "9hncŒRb›Q6RûN¡R„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
- acg_mec_e_SKR_mission_5_5_extra_1_tt_yes: "£yes£§Må‚ÇÍdÃuè–ŒRbûN¡RöeÿánÍdÃu›QâVe25	ÿ§!ÿ·ƒ—VåNNîOckÿ"
- acg_mec_e_SKR_mission_5_5_extra_1_tt_no: "£no£§Må‚ÇÍdÃuè–ŒRbûN¡RöeÿánÍdÃu›QâVe25	ÿ§!ÿ·ƒ—VåNNîOckÿ"
+ acg_mec_e_SKR_mission_5_5_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
+ acg_mec_e_SKR_mission_5_5_extra_1_tt_yes: "£yes£§Må‚ÇÍdÃuè–ŒRbûN¡Röe§!ÿ·ƒ—VåNNîOckÿ"
+ acg_mec_e_SKR_mission_5_5_extra_1_tt_no: "£no£§Må‚ÇÍdÃuè–ŒRbûN¡Röe§!ÿ·ƒ—VåNNîOckÿ"
  acg_mec_e_SKR_mission_5_5_extra_2_tt_yes: "£yes£§Må‚Ç	NfS†˜ŒRbûN¡Röe§!ÿ·ƒ—VåNNîOckÿ"
  acg_mec_e_SKR_mission_5_5_extra_2_tt_no: "£no£§Må‚Ç	NfS†˜ŒRbûN¡Röe§!ÿ·ƒ—VåNNîOckÿ"
 
- acg_mec_e_SKR_mission_5_6_extra_tt: "9hncâlpQ„vÏu%„z¦^ÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
- acg_mec_e_SKR_mission_5_6_extra_1_tt_yes: "£yes£§Må‚(WâlpQ:SßWåb	góS 8 µ^åTJWöe§!ÿ·ƒ—VåNNVY±Rÿ"
- acg_mec_e_SKR_mission_5_6_extra_1_tt_no: "£no£§Må‚(WâlpQ:SßWåb	góS 8 µ^åTJWöe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_5_6_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
+ acg_mec_e_SKR_mission_5_6_extra_1_tt_yes: "£yes£§Må‚(WâlpQ:SßWåb	góS§Y8§!µ^åTJWöe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_5_6_extra_1_tt_no: "£no£§Må‚(WâlpQ:SßWåb	góS§Y8§!µ^åTJWöe§!ÿ·ƒ—VåNNVY±Rÿ"
 
- acg_mec_e_SKR_mission_5_7_extra_tt: "9hncŒRbûN¡Röe„vT›Õl.ã‹ÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
+ acg_mec_e_SKR_mission_5_7_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
  acg_mec_e_SKR_mission_5_7_extra_1_tt_yes: "£yes£§Må‚öeô•N…Ç 1550 t^0ËeÕlIrµuóS 50Õl=g:V¦^óS 15 öe§!ÿ·ƒ—VåNNîOckÿ"
  acg_mec_e_SKR_mission_5_7_extra_1_tt_no: "£no£§Må‚öeô•N…Ç 1550 t^0ËeÕlIrµuóS 50Õl=g:V¦^óS 15 öe§!ÿ·ƒ—VåNNîOckÿ"
+ acg_mec_e_SKR_mission_5_7_extra_2: "&TRÿ"
 
  acg_mec_e_SKR_hre_all_held_tt: "^yWhQƒX†˜WGW1u^yWbXTýVÿbvQ—RIN:NbXTýV	ÿc	g"
  acg_mec_e_SKR_hre_all_at_peace_tt: "Nb	g^yWø‹¯O(WgÑ 25 t^…Q*gw–eQb‰N"
@@ -94,5 +101,5 @@
  acg_mec_e_SKR_hts_power: "„‹s„v‡^²b"
  acg_mec_e_SKR_supervision_tt: "[From.GetName] lS:NbýV„v §M^ýVã^S§!0"
  acg_mec_e_SKR_supervision_cost_tt: "	cùR¹eÑSUS¦^cbd–ÿÏk §G1§! ¹pÑSUS¦^ §R-1§! Lˆ?e¹pÿå‚ƒR=f^ýVÝO²b†˜ÿQ	cÏk §G2§! ¹pÑSUS¦^ §R-1§! ^ýVCgZÿLˆ?e¹pgNOïScb0R -100	ÿ0"
- acg_mec_e_SKR_lis_imperial_subject_tt: "§MÌ‘¯e,g§! l:Nb¹e„v §M^ýVã^S§!ÿv^ùRbýV·ƒ—V §G+150§! ‹Ya0"
+ acg_mec_e_SKR_lis_imperial_subject_tt: "@LIS§Y[LIS.GetName]§! l:Nb¹e„v §M^ýVã^S§!ÿv^ùRbýV·ƒ—V §G+150§! ‹Ya0"
 ### L2_CUSTOM_TOOLTIP_END

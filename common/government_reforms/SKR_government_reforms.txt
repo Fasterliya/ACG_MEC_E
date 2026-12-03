@@ -12,7 +12,7 @@ SKR_clow_card_reform = {
 	allow_normal_conversion = yes
 	modifiers = {
 		diplomatic_reputation = 1
-		legitimacy = 1
+		diplomatic_upkeep = 1
 		governing_capacity = 200
 	}
 

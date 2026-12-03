@@ -291,6 +291,7 @@ acg_mec_e_SKR_mission_slot_2 = {
 			set_country_flag = acg_mec_e_SKR_req_annex_unlocked
 			# 面板展示：解锁两条帝国外交行动
 			custom_tooltip = acg_mec_e_SKR_req_annex_unlock_tt
+			custom_tooltip = acg_mec_e_SKR_req_annex_unlock_tt1
 			# custom_tooltip = 
 			# 
 			add_adm_power = 75
@@ -1090,12 +1091,19 @@ acg_mec_e_SKR_mission_slot_5 = {
 				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_1_tt_yes
 				custom_tooltip = acg_mec_e_SKR_lis_imperial_subject_tt
 			}
+			else = {
+				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_1_tt_no
+				custom_tooltip = acg_mec_e_SKR_lis_imperial_subject_tt
+			}
 			# 分支 2：靠征服 LIS 领土达标 → 行政 +150
-			else_if = {
+			if = {
 				limit = {
 					austria_proper_area = { type = all owned_by = ROOT }
 					inner_austria_area = { type = all owned_by = ROOT }
 				}
+				# hidden_effect 外只留展示，玩家看得到「AE -30」
+				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_2_tt_yes
+				custom_tooltip = acg_mec_e_SKR_clear_ae_tt
 				add_adm_power = 150
 				# 全国家对我国的 AE 各减 30：真实结算包进 hidden_effect，面板只读不展开
 				# 结构照原版 common/on_actions/00_on_actions.txt:5362-5368（那边是 -3 版）
@@ -1108,18 +1116,13 @@ acg_mec_e_SKR_mission_slot_5 = {
 						}
 					}
 				}
-				# hidden_effect 外只留展示，玩家看得到「AE -30」
-				custom_tooltip = acg_mec_e_SKR_clear_ae_tt
-				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_2_tt_yes
-				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_1_tt_no
 			}
 			else = {
-				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_1_tt_no
 				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_2_tt_no
 				tooltip = {
 					add_adm_power = 150
-					custom_tooltip = acg_mec_e_SKR_clear_ae_tt
 				}
+				custom_tooltip = acg_mec_e_SKR_clear_ae_tt
 			}
 			# 获得修正「零之秘宝」持续到游戏结束 科技花费-5% 理念花费-5%
 			# 分支任务奖励tt
@@ -1314,6 +1317,12 @@ acg_mec_e_SKR_mission_slot_5 = {
 				}
 				custom_tooltip = acg_mec_e_SKR_mission_5_6_extra_1_tt_yes
 				custom_tooltip = acg_mec_e_SKR_mission_5_6_extra_1_detail_tt
+				tooltip = {
+					add_province_modifier = {
+						name = acg_mec_e_SKR_polish_trade_boom
+						duration = -1
+					}
+				}
 				# 循环与省份修正包进 hidden_effect：任务面板预演 tooltip 时不展开这一段
 				hidden_effect = {
 					set_variable = {
@@ -1347,6 +1356,13 @@ acg_mec_e_SKR_mission_slot_5 = {
 			}
 			else = {
 				custom_tooltip = acg_mec_e_SKR_mission_5_6_extra_1_tt_no
+				custom_tooltip = acg_mec_e_SKR_mission_5_6_extra_1_detail_tt
+				tooltip = {
+					add_province_modifier = {
+						name = acg_mec_e_SKR_polish_trade_boom
+						duration = -1
+					}
+				}
 			}
 			# custom_tooltip = x
 			# 分支奖励tt，若我们在波兰region至少有8个工坊
@@ -1401,11 +1417,18 @@ acg_mec_e_SKR_mission_slot_5 = {
 						value = 15
 					}
 				}
+				custom_tooltip = acg_mec_e_SKR_mission_5_7_extra_1_tt_yes
 				add_country_modifier = {
 					name = acg_mec_e_SKR_polish_hungarian_emperor
 					duration = -1
 				}
-				custom_tooltip = acg_mec_e_SKR_mission_5_7_extra_1_tt_yes
+				custom_tooltip = acg_mec_e_SKR_mission_5_7_extra_2
+				tooltip = {
+					add_country_modifier = {
+						name = acg_mec_e_SKR_polish_hungarian_emperor
+						duration = 5475
+					}
+				}
 			}
 			else = {
 				custom_tooltip = acg_mec_e_SKR_mission_5_7_extra_1_tt_no
@@ -1415,6 +1438,7 @@ acg_mec_e_SKR_mission_slot_5 = {
 						duration = -1
 					}
 				}
+				custom_tooltip = acg_mec_e_SKR_mission_5_7_extra_2
 				add_country_modifier = {
 					name = acg_mec_e_SKR_polish_hungarian_emperor
 					duration = 5475
@@ -1425,6 +1449,6 @@ acg_mec_e_SKR_mission_slot_5 = {
 			# 获得修正「波兰与匈牙利的皇帝」 外交关系+1，步兵火力+1，理念花费-10%，科技花费-10%，持续到游戏结束
 			# 否则
 			# 获得修正「波兰与匈牙利的皇帝」 外交关系+1，步兵火力+1，理念花费-10%，科技花费-10%，持续15年
-		 } 
+		} 
 	}
 }

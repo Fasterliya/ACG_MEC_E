@@ -9,16 +9,21 @@ acg_mec_e_SKR_transparent_reform = {
 	icon = "crown"
 
 	potential = {
-		has_country_flag = acg_mec_e_SKR_transparent_unlocked
+		OR = {
+			has_country_flag = acg_mec_e_SKR_transparent_unlocked
+			had_government_reform = acg_mec_e_SKR_transparent_reform
+		}
+		
 	}
 
 	trigger = {
-		has_country_flag = acg_mec_e_SKR_transparent_unlocked
+		# has_country_flag = acg_mec_e_SKR_transparent_unlocked
 	}
 
 	# L1 占位修正：让玩家立刻能感知到「拿到了东西」，具体数值等 L3 定稿
 	modifiers = {
-		all_estate_influence_modifier = -0.02
+		all_estate_influence_modifier = -0.5
+		ae_impact = -0.05
 	}
 
 	effect = {
