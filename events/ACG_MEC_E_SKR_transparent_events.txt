@@ -22,6 +22,7 @@ country_event = {
 	major = yes
 
 	immediate = {
+		hidden_effect = {
 		random_list = {
 			# ── 25%：牌跑到视野内的 AI 国家手里，给一份远强于常规持有的修正 ──
 			25 = {
@@ -184,6 +185,7 @@ country_event = {
 		}
 	}
 
+		}
 	option = {
 		name = ACG_MEC_E_SKR_transparent.1.a
 	}

@@ -43,21 +43,13 @@ acg_mec_e_SKR_all_cards_held_trigger = {
 # 语义说明：欧洲范围内每一块地，要么不属于神罗，要么属于神罗且其持有者是神罗成员（或是神罗成员的附庸）
 acg_mec_e_SKR_hre_all_held_trigger = {
 	# europe = {
-	# 	type = all
 	# 	OR = {
-	# 		is_part_of_hre = no
 	# 		AND = {
 	# 			is_part_of_hre = yes
-	# 			owner = {
-	# 				is_part_of_hre = yes
-	# 				OR = {
-	# 					is_subject = no
-	# 					AND = {
-	# 						is_subject = yes
-	# 						overlord = { is_part_of_hre = yes }
-	# 					}
-	# 				}
-	# 			}
+
+	# 		}
+	# 		NOT = {
+	# 			is_part_of_hre = yes
 	# 		}
 	# 	}
 	# }
@@ -68,19 +60,23 @@ acg_mec_e_SKR_hre_all_held_trigger = {
 # 语义：NOT(存在神罗国家 had_recent_war = 25)
 # had_recent_war 原版实例：events/ArmyProfessionalism.txt:408（注释 #10 year since last war）
 acg_mec_e_SKR_hre_all_at_peace_trigger = {
-	all_country = {
-		NOT = { tag = ROOT }
-		is_part_of_hre = yes
-		had_recent_war = 25
+	NOT = {
+		any_country = {
+			NOT = { tag = ROOT }
+			is_part_of_hre = yes
+			had_recent_war = 25
+		}
 	}
 }
 
 # ── 3_6：所有神罗诸侯都是我们的附庸（含保护领/臣属，L2 用附属类型细化）──
 # L1 先用「是我们的附属」近似；L2 换成具体附属类型判定
 acg_mec_e_SKR_all_princes_subject_trigger = {
-	all_country = {
+	NOT = {
+		any_country = {
 			is_part_of_hre = yes
 			NOT = { tag = ROOT }
 			NOT = { is_subject_of = ROOT }
 		}
+	}
 }

@@ -11,7 +11,8 @@ acg_mec_e_SKR_transparent_reform = {
 	potential = {
 		OR = {
 			has_country_flag = acg_mec_e_SKR_transparent_unlocked
-			had_government_reform = acg_mec_e_SKR_transparent_reform
+			have_had_reform = acg_mec_e_SKR_transparent_reform
+			has_reform = acg_mec_e_SKR_transparent_reform
 		}
 		
 	}
@@ -33,5 +34,8 @@ acg_mec_e_SKR_transparent_reform = {
 
 	removed_effect = {
 		clr_country_flag = acg_mec_e_SKR_transparent_reform_taken
+	}
+	custom_attributes = {
+		acg_mec_e_SKR_government_mechanic = yes
 	}
 }

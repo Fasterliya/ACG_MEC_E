@@ -141,7 +141,11 @@ acg_mec_e_SKR_transparent_pick_effect = {
 acg_mec_e_SKR_transparent_roll_effect = {
 	if = {
 		limit = {
-			has_reform = acg_mec_e_SKR_transparent_reform
+			OR = {
+				has_government_attribute = acg_mec_e_SKR_government_mechanic
+				has_country_flag = acg_mec_e_SKR_transparent_reform_taken
+			}
+			
 		}
 		random_list = {
 			10 = {

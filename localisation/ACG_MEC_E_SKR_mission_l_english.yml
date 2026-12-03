@@ -1,7 +1,7 @@
 ﻿l_english:
 ### EVENT
  ACG_MEC_E_clow.300.t: "SpSKNfN"
- ACG_MEC_E_clow.300.d: "‹sý„vçefN“^Ì‘ÿ±,gK„†NŒNASt^„v‰r‚®vŒQ«ˆºNûV†N0fNNëpNwNLˆéeòT*‰r‚„vTWRÿIbu˜9YNw„v&r¸u(W`OcSŽxbpp0\n\nfNu˜KNô•ÿASN.VaSLrTêceK„ƒRìNN=f‰kirÿÎ˜ÎNWRÌ‘zÇöeÿ¸ub—O‰‰²˜NN0Ù›N=f§Y“^mLr§!ÿÏkN.VýÄRESNwN*N0§Y“^m§!00\n\nƒRìNOêñT	éb°sN„v0W¹eÿK„(WN*NN`OëkNøvr^„výV¶RKbÌ‘ÿmNO«ˆºN¢bp0«ˆºN.sN0«ˆºNSVjO²Nf„vyrx0å‚`O„v“^mLr6–BS1Y^àVÚ‹*YNOw¿R›R*Y'YƒRìNO(WNYKNô•ceÙute*N'YF–„v:VCg0\n\nŠbASN.VhQè6eÞVÿ=fÙ,gfNYuÙu`O„v=UNNS˜˜0"
+ ACG_MEC_E_clow.300.d: "0§Y“^mLr:g6R§! I`È‰0\nN0I`Ï‘ÿhQ“^mLrqQ §Y11§! .V00‹s0:NÈuNSLrÿvQYO 10 .VTêìrËz0\nŒN0úQNÿ*gúQN„vLrO–:g	éb'k2mƒôV…Q„vN*N AI ýV¶RÄRXRÿLrNæeúQNsS«ˆ°‹UV0NOÍ‘YúQNÿÏk!kúQNT	g §Y25§! t^hQNS·QtS0\n	N0c	gbV`ÿLråN §M“^mLr6–BS§! „v§YyrCg§!XR(W0c	gT±‚9 §Y50§! ¹pT›Õl<PˆcˆNùR”^yrCgÿÏk.V`S 1 *NyrCgýiÿcíugô•“^mLr6–BSàVÚ‹GWaˆ¹p §R-10%§!0\nÛV0Óu—rN·QtSÿæ‰ÑS‹W	cagöNÓu—r0cíu‹W 20 t^0R¹p»yKb0IN¨R‹W•dLrsSÓu—rÿÏk!kÓu—rýO«ˆ¡‹eQûN¡RÛ¦^ÿ–TÛeQTLrêñT„v·QtS0\n”N0:YÖSNçubÿb‰N-NûQ%c	gwÿïS(W®‹ŒTöe(u0§Y:YÖS“^mLr§!0ag>klûyNb	gCgÿmpýVöeLr1ump¡Nwçub0\nmQ0Œp¾–ÿ“^mLr6–BSàVÚ‹NOŽN §R30§! NqVÍT›RØšŽN §Y100§! Oæ‰ÑS6–BSŒp¾–ÿhQèLrceÙu'k2mR:V0\nN0fSÿÇ‘³u0fLr09ei—TÿLr(WÓu—röe	g‚i‡s«ˆfSÿfLrÐc›Oôf:V„vyrCgHr,gÿv^ã‰•ùR”^„v±Rbt1uN0:YLr0ag>k0\nŠbASN.VLrhQè6eÞVÿ=fÙ,gfNYuN„v=UNNS˜˜0"
  ACG_MEC_E_clow.300.a: "bf‹v†N0"
 
  ACG_MEC_E_clow.301.t: "gTN.V"
@@ -55,7 +55,7 @@
  acg_mec_e_SKR_polish_crown: "âlpQ‹s Q"
  acg_mec_e_SKR_polish_hungarian_emperor: "âlpQNSYr)R„v‡v^"
  acg_mec_e_SKR_prague_boom: "^Éb<h„vAucƒ"
- acg_mec_e_SKR_institution_boom: "fRíVý^"
+ acg_mec_e_SKR_institution_boom: "^Éb<h„vAucƒ"
  acg_mec_e_SKR_polish_trade_boom: "âlpQåTJW"
 ### MODIFER_END
 
@@ -116,6 +116,25 @@
  ACG_MEC_E_SKR_transparent.2.t: "Î˜jP†N"
  ACG_MEC_E_SKR_transparent.2.d: "±5–«ˆ˜bweg„vÎ˜ŒgV†N0›Q–Í‘°e)ŽÞVêñT„vÍ‘Ï‘Ì‘LròTÏuÞV0R¸u„v¶r`ÿ‰RY—0WºŽ(W`OKbÌ‘0"
  ACG_MEC_E_SKR_transparent.2.a: "&&"
+ ACG_MEC_E_SKR_transparent.10.t: "÷–ûQ"
+ ACG_MEC_E_SKR_transparent.10.d: ")Y¡l	gØSr‚ÿ÷–1SòTÏuK„0R`O4YN†N0ƒRNî•`O:NÀNHNVbƒRêSî•`O‰ÿbÀNHNT0"
+ ACG_MEC_E_SKR_transparent.10.a: "b×SP%„vãN÷N0"
+ ACG_MEC_E_SKR_transparent.10.b: "b×S¨Raƒ„vãN÷N0"
+ ACG_MEC_E_SKR_transparent.10.c: "b×S÷–´f„vãN÷N0"
+ ACG_MEC_E_SKR_transparent.11.t: "2ULr"
+ ACG_MEC_E_SKR_transparent.11.d: "`OŠbKb	c(WSpSKNfN„vzz‹vu˜NÿõV†NN*NØ¡lúQN„vTWR0¸uÌwŸwNagÆuÿ±.VLrêñT,r†NúQegƒR¡l—V	0"
+ ACG_MEC_E_SKR_transparent.11.a: "6eNƒR0"
+ acg_mec_e_SKR_thunderstorm: "÷–´f"
+ acg_mec_e_SKR_drift_gan: "fu„vƒlW"
+ acg_mec_e_SKR_drift_xiao: "fˆm„vWØV"
+ acg_mec_e_SKR_drift_xiang: "fÔ„v¾uÎ˜"
+ acg_mec_e_SKR_drift_ge: "fLk„vnó—"
+ acg_mec_e_SKR_drift_lei: "f÷–„v—`"
+ acg_mec_e_SKR_drift_shi: "fâw„vz‘N"
+ acg_mec_e_SKR_drift_hua: "f±‚„vAuƒ"
+ acg_mec_e_SKR_drift_qu: "fqš„vTYAm"
+ acg_mec_e_SKR_drift_yu: "fè–„vu—"
+ acg_mec_e_SKR_drift_jing: "fj•„v.fgq"
  ACG_MEC_E_SKR_WAR_NAME_TRANSPARENT: "fLrb‰N"
  po_acg_take_transparent: ":YLr"
  po_acg_take_transparent_desc: ":YÖSùR¹ec	g„vhQèfLrÿv^ŠbvQ†˜W³ueQ^y1WWlš^ýV0"

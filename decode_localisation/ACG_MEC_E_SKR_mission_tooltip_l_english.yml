@@ -6,13 +6,14 @@ l_english:
  acg_mec_e_SKR_transparent_reform: "透明牌"
  acg_mec_e_SKR_transparent_reform_desc: "解锁透明牌"
  ability_acg_mec_e_SKR_clow_power_mechanic: "库洛牌能力"
+ mechanic_acg_mec_e_SKR_government_mechanic_yes: "解锁「§Y透明牌§!」的能力：接下来我们所拥有的牌随使用时会概率得到升级"
 ### GOVERNMENT_END
 
 ### CUSTOM_TOOLTIP
  acg_mec_e_SKR_release_3_tt: "库洛牌完成结算的次数：§Y[Root.acg_mec_e_SKR_clow_release_count.GetValue]§!/§Y3§!"
  acg_mec_e_SKR_release_10_tt: "库洛牌完成结算的次数：§Y[Root.acg_mec_e_SKR_clow_release_count.GetValue]§!/§Y10§!"
- acg_mec_e_SKR_all_cards_tt: "获得所有库洛牌（除§Y王牌§!以外）"
- acg_mec_e_SKR_dev_count_tt: "在君主[Root.monarch.GetName]手动提升的发展度：§Y[Root.acg_mec_e_SKR_dev_count.GetValue]§!/§Y30§!"
+ acg_mec_e_SKR_all_cards_tt: "获得所有库洛牌（除「§Y王牌§!」以外）"
+ acg_mec_e_SKR_dev_count_tt: "在君主「§Y[Root.monarch.GetName]§!」治下发展省份发展度：§Y[Root.acg_mec_e_SKR_dev_count.GetValue]§!/§Y30§!"
  acg_mec_e_SKR_card_unlock_tt: "该库洛牌已在你的阶层界面解锁，可在§M库洛牌阶层§!中授予对应特权。"
  acg_mec_e_SKR_xiang_out_tt: "将解锁§Y翔牌§!,可在§M库洛牌阶层§!中授予对应特权。"
  acg_mec_e_SKR_hts_subject_tt: "@HTS[HTS.GetName]将成为你的§M帝国臣属§!（附庸类型本体将在后续版本接入）。"
@@ -30,7 +31,7 @@ l_english:
  acg_mec_e_SKR_king_action_upgrade_tt: "王牌外交行动 §M以王之名附庸§! 升级：可附庸的发展度上限 §Y600 提升达 1200§!，基础同意倾向 §G+20§!。"
  acg_mec_e_SKR_req_annex_bonus_tt: "帝国外交行动 §M要求归附§! 的基础同意倾向 §G+20§!。"
  acg_mec_e_SKR_cb_reclaim_hre_tt: "解锁宣战理由 §M恢复帝国边境§!：对持有神罗领土、且宗教不是未来教廷的国家可用；可索取省份（限神罗领土）、强迫附庸、强迫改教；和平分数花费 §G-50%§!、侵略扩张 §G-50%§!。"
- acg_mec_e_SKR_mission_5_6_extra_1_detail_tt: "随机 §Y20§! 点生产发展度分配给我方满足条件的省份，并挂上修正§M波兰工坊§!。"
+ acg_mec_e_SKR_mission_5_6_extra_1_detail_tt: "随机§Y20§!点£dip£§Y基础生产§!分配给我方满足条件的省份，并挂上修正§M波兰工坊§!。"
 ### UNLOCK_END
 
 ### MISSION
@@ -103,11 +104,26 @@ l_english:
 
 ### L2_CUSTOM_TOOLTIP
  acg_mec_e_SKR_demand_annex_tt: "[From.GetName] 成为我国的 §M帝国保护领§!，并计入帝国保护领数量。"
- acg_mec_e_SKR_hts_protection_tt: "若 §M未来教廷§!（HTS）保有我国属国身份，持续获得：年度教廷影响力 §G+1§!、传教强度 §G+2.0%§!"
- acg_mec_e_SKR_force_spawn_tt: "以库洛牌之力强唤一张尚未现世的牌：它会直接落入小樱手中（§M翔§!/§M歌§!/§M王§! 除外，这三张走任务线）"
+ acg_mec_e_SKR_hts_protection_tt: "若@HTS§Y[HTS.GetName]§!保有我国属国身份，持续获得：年度教廷影响力 §G+1§!、传教强度 §G+2.0%§!"
+ acg_mec_e_SKR_force_spawn_tt: "随机解锁一张§M库洛牌§!"
  acg_mec_e_SKR_clow_power: "帝国机制力量"
  acg_mec_e_SKR_hts_power: "萌王的庇护"
  acg_mec_e_SKR_supervision_tt: "[From.GetName] 转化为我国的 §M帝国臣属§!。"
  acg_mec_e_SKR_supervision_cost_tt: "按对方发展度扣除：每 §G1§! 点发展度 §R-1§! 行政点；若它是帝国保护领，再按每 §G2§! 点发展度 §R-1§! 帝国权威（行政点最低可扣到 -100）。"
  acg_mec_e_SKR_lis_imperial_subject_tt: "@LIS§Y[LIS.GetName]§! 转为我方的 §M帝国臣属§!，并对我国获得 §G+150§! 好感。"
 ### L2_CUSTOM_TOOLTIP_END
+
+### FLAG
+ acg_mec_e_clow_wang_held: "持有「王牌」"
+ acg_mec_e_clow_gan_held: "持有「甘牌」"
+ acg_mec_e_clow_xiang_held: "持有「翔牌」"
+ acg_mec_e_clow_xiao_held: "持有「消牌」"
+ acg_mec_e_clow_ge_held: "持有「歌牌」"
+ acg_mec_e_clow_lei_held: "持有「雷牌」"
+ acg_mec_e_clow_shi_held: "持有「矢牌」"
+ acg_mec_e_clow_hua_held: "持有「花牌」"
+ acg_mec_e_clow_qu_held: "持有「驱牌」"
+ acg_mec_e_clow_yu_held: "持有「雨牌」"
+ acg_mec_e_clow_jing_held: "持有「镜牌」"
+ acg_mec_e_SKR_king_annex_used: "使用§Y1§!次「王牌」能力附庸一个国家"
+### FLAG_END

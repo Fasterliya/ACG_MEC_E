@@ -222,6 +222,8 @@ acg_monarchy = {
 				shana_starlight_reform_2_11
 				Louise_government_reform_5
 				umamusume_government_5_reform
+				#ACG MEC E
+				acg_mec_e_SKR_transparent_reform
 			}
 		}
 		Cultural_policy = {

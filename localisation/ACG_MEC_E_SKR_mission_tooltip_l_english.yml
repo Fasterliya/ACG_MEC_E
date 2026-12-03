@@ -6,13 +6,14 @@
  acg_mec_e_SKR_transparent_reform: "fLr"
  acg_mec_e_SKR_transparent_reform_desc: "ã‰•fLr"
  ability_acg_mec_e_SKR_clow_power_mechanic: "“^mLrýw›R"
+ mechanic_acg_mec_e_SKR_government_mechanic_yes: "ã‰•0§YfLr§!0„výw›Rÿ¥cNegbìNNbåb	g„vLr–O(uöeO‚i‡s—V0RGSµu"
 ### GOVERNMENT_END
 
 ### CUSTOM_TOOLTIP
  acg_mec_e_SKR_release_3_tt: "“^mLrŒRbÓu—r„v!kpeÿ§Y[Root.acg_mec_e_SKR_clow_release_count.GetValue]§!/§Y3§!"
  acg_mec_e_SKR_release_10_tt: "“^mLrŒRbÓu—r„v!kpeÿ§Y[Root.acg_mec_e_SKR_clow_release_count.GetValue]§!/§Y10§!"
- acg_mec_e_SKR_all_cards_tt: "·ƒ—VNb	g“^mLrÿd–§Y‹sLr§!åNY	ÿ"
- acg_mec_e_SKR_dev_count_tt: "(WTIN[Root.monarch.GetName]Kb¨RÐcGS„vÑSUS¦^ÿ§Y[Root.acg_mec_e_SKR_dev_count.GetValue]§!/§Y30§!"
+ acg_mec_e_SKR_all_cards_tt: "·ƒ—VNb	g“^mLrÿd–0§Y‹sLr§!0åNY	ÿ"
+ acg_mec_e_SKR_dev_count_tt: "(WTIN0§Y[Root.monarch.GetName]§!0»lNÑSUSwýNÑSUS¦^ÿ§Y[Root.acg_mec_e_SKR_dev_count.GetValue]§!/§Y30§!"
  acg_mec_e_SKR_card_unlock_tt: "å‹“^mLròT(W`O„v6–BSLub—ã‰•ÿïS(W§M“^mLr6–BS§!-NˆcˆNùR”^yrCg0"
  acg_mec_e_SKR_xiang_out_tt: "Sã‰•§YÔLr§!,ïS(W§M“^mLr6–BS§!-NˆcˆNùR”^yrCg0"
  acg_mec_e_SKR_hts_subject_tt: "@HTS[HTS.GetName]Sb:N`O„v§M^ýVã^S§!ÿD–¸^‰|‹W,gSOS(WTíuHr,g¥ceQ	ÿ0"
@@ -30,7 +31,7 @@
  acg_mec_e_SKR_king_action_upgrade_tt: "‹sLrY²NLˆ¨R §MåN‹sKNTD–¸^§! GSµuÿïSD–¸^„vÑSUS¦^NP– §Y600 ÐcGS¾ 1200§!ÿúWNxTa>PT §G+20§!0"
  acg_mec_e_SKR_req_annex_bonus_tt: "^ýVY²NLˆ¨R §M‰BlRVD–§! „vúWNxTa>PT §G+20§!0"
  acg_mec_e_SKR_cb_reclaim_hre_tt: "ã‰•±Rbt1u §Mb`Y^ýV¹ƒX§!ÿùRc	g^yW†˜W0N—RYeN=f*gegYe÷^„výV¶RïS(uÿïS0tÖSwýNÿP–^yW†˜W	ÿ0:VëD–¸^0:Vë9eYeÿŒTs^Rpe±‚9 §G-50%§!0µOeuib.V §G-50%§!0"
- acg_mec_e_SKR_mission_5_6_extra_1_detail_tt: "–:g §Y20§! ¹puµNÑSUS¦^RM‘Ùub¹eán³agöN„vwýNÿv^cNîOck§MâlpQåTJW§!0"
+ acg_mec_e_SKR_mission_5_6_extra_1_detail_tt: "–:g§Y20§!¹p£dip£§YúWNxuµN§!RM‘Ùub¹eán³agöN„vwýNÿv^cNîOck§MâlpQåTJW§!0"
 ### UNLOCK_END
 
 ### MISSION
@@ -103,11 +104,26 @@
 
 ### L2_CUSTOM_TOOLTIP
  acg_mec_e_SKR_demand_annex_tt: "[From.GetName] b:NbýV„v §M^ýVÝO²b†˜§!ÿv^¡‹eQ^ýVÝO²b†˜peÏ‘0"
- acg_mec_e_SKR_hts_protection_tt: "å‚ §M*gegYe÷^§!ÿHTS	ÿÝO	gbýV^SýV«ŽýNÿcíu·ƒ—Vÿt^¦^Ye÷^qVÍT›R §G+1§!0.OYe:V¦^ §G+2.0%§!"
- acg_mec_e_SKR_force_spawn_tt: "åN“^mLrKN›R:V2UN.VS*g°sN„vLrÿƒROôv¥cK„eQS1jKb-Nÿ§MÔ§!/§MLk§!/§M‹s§! d–YÿÙ	N.VpûN¡R¿u	ÿ"
+ acg_mec_e_SKR_hts_protection_tt: "å‚@HTS§Y[HTS.GetName]§!ÝO	gbýV^SýV«ŽýNÿcíu·ƒ—Vÿt^¦^Ye÷^qVÍT›R §G+1§!0.OYe:V¦^ §G+2.0%§!"
+ acg_mec_e_SKR_force_spawn_tt: "–:gã‰•N.V§M“^mLr§!"
  acg_mec_e_SKR_clow_power: "^ýV:g6R›RÏ‘"
  acg_mec_e_SKR_hts_power: "„‹s„v‡^²b"
  acg_mec_e_SKR_supervision_tt: "[From.GetName] lS:NbýV„v §M^ýVã^S§!0"
  acg_mec_e_SKR_supervision_cost_tt: "	cùR¹eÑSUS¦^cbd–ÿÏk §G1§! ¹pÑSUS¦^ §R-1§! Lˆ?e¹pÿå‚ƒR=f^ýVÝO²b†˜ÿQ	cÏk §G2§! ¹pÑSUS¦^ §R-1§! ^ýVCgZÿLˆ?e¹pgNOïScb0R -100	ÿ0"
  acg_mec_e_SKR_lis_imperial_subject_tt: "@LIS§Y[LIS.GetName]§! l:Nb¹e„v §M^ýVã^S§!ÿv^ùRbýV·ƒ—V §G+150§! ‹Ya0"
 ### L2_CUSTOM_TOOLTIP_END
+
+### FLAG
+ acg_mec_e_clow_wang_held: "c	g0‹sLr0"
+ acg_mec_e_clow_gan_held: "c	g0uLr0"
+ acg_mec_e_clow_xiang_held: "c	g0ÔLr0"
+ acg_mec_e_clow_xiao_held: "c	g0ˆmLr0"
+ acg_mec_e_clow_ge_held: "c	g0LkLr0"
+ acg_mec_e_clow_lei_held: "c	g0÷–Lr0"
+ acg_mec_e_clow_shi_held: "c	g0âwLr0"
+ acg_mec_e_clow_hua_held: "c	g0±‚Lr0"
+ acg_mec_e_clow_qu_held: "c	g0qšLr0"
+ acg_mec_e_clow_yu_held: "c	g0è–Lr0"
+ acg_mec_e_clow_jing_held: "c	g0j•Lr0"
+ acg_mec_e_SKR_king_annex_used: "O(u§Y1§!!k0‹sLr0ýw›RD–¸^N*NýV¶R"
+### FLAG_END

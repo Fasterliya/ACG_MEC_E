@@ -109,6 +109,11 @@ acg_mec_e_SKR_mission_slot_1 = {
 				which = Mana
 				value = 75
 			}
+			# 任务奖励：用库洛牌之力强唤一张尚未现世的牌（翔/歌/王 不在随机池）
+			hidden_effect = {
+				acg_mec_e_SKR_force_spawn_effect = yes
+			}
+			custom_tooltip = acg_mec_e_SKR_force_spawn_tt
 		} 
 	}
 	
@@ -140,6 +145,7 @@ acg_mec_e_SKR_mission_slot_1 = {
 			# 面板展示：解锁透明牌改革
 			custom_tooltip = acg_mec_e_SKR_unlock_transparent_reform_tt
 			set_country_flag = acg_mec_e_SKR_dissipation_enabled
+			add_government_reform = acg_mec_e_SKR_transparent_reform
 			#获得修正「最后的审判」持续到游戏结束：库洛牌阶层忠诚均衡点+10%，全阶层特权槽+1，阶层互动的冷却-20% 全阶层影响力-5% 年度威望+0.5
 			#解锁「王牌」出世的事件，小樱将会持有王牌解锁
 			#解锁征服改革3级「透明牌」
@@ -929,13 +935,13 @@ acg_mec_e_SKR_mission_slot_4 = {
 			# 条件1：4 位盟友，或 2 位选帝侯盟友
 			OR = {
 				num_of_allies = 4
-				# calc_true_if = {
-				# 	amount = 2
-				# 	all_country = {
-				# 		alliance_with = ROOT
-				# 		is_elector = yes
-				# 	}
-				# }
+				calc_true_if = {
+					amount = 2
+					all_country = {
+						alliance_with = ROOT
+						is_elector = yes
+					}
+				}
 			}
 			# 条件2：外交声誉 ≥2，或宗教理念组已完成
 			OR = {
