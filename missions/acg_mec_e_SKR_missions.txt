@@ -6,7 +6,7 @@ acg_mec_e_SKR_mission_slot_1 = {
 	potential = { tag = SKR } 
 	
 	acg_mec_e_SKR_mission_1_1 = {
-		icon = mission_unknown_mission
+		icon = mission_book_of_royal_degrees
 		position = 1
 		provinces_to_highlight = {  } 
 		
@@ -35,7 +35,7 @@ acg_mec_e_SKR_mission_slot_1 = {
 	}
 	
 	acg_mec_e_SKR_mission_1_2 = {
-		icon = mission_unknown_mission
+		icon = mission_luther_theses
 		position = 2
 		required_missions = { acg_mec_e_SKR_mission_1_1 } 
 		provinces_to_highlight = {  } 
@@ -61,7 +61,7 @@ acg_mec_e_SKR_mission_slot_1 = {
 	}
 	
 	acg_mec_e_SKR_mission_1_3 = {
-		icon = mission_unknown_mission
+		icon = mission_ground_shaker
 		position = 3
 		required_missions = { acg_mec_e_SKR_mission_1_2 } 
 		provinces_to_highlight = {  } 
@@ -93,7 +93,7 @@ acg_mec_e_SKR_mission_slot_1 = {
 	}
 	
 	acg_mec_e_SKR_mission_1_4 = {
-		icon = mission_unknown_mission
+		icon = mission_hands_praying
 		position = 4
 		required_missions = { acg_mec_e_SKR_mission_1_3 } 
 		provinces_to_highlight = {  } 
@@ -124,7 +124,7 @@ acg_mec_e_SKR_mission_slot_1 = {
 	}
 	
 	acg_mec_e_SKR_mission_1_5 = {
-		icon = mission_unknown_mission
+		icon = kingdom_of_heaven
 		position = 5
 		required_missions = { acg_mec_e_SKR_mission_1_4 } 
 		provinces_to_highlight = {  } 
@@ -166,7 +166,7 @@ acg_mec_e_SKR_mission_slot_1 = {
 	}
 	
 	acg_mec_e_SKR_mission_1_7 = {
-		icon = mission_unknown_mission
+		icon = bohemian_crystal
 		position = 7
 		required_missions = { acg_mec_e_SKR_mission_1_5 } 
 		provinces_to_highlight = {  } 
@@ -204,7 +204,7 @@ acg_mec_e_SKR_mission_slot_2 = {
 	potential = { tag = SKR } 
 	
 	acg_mec_e_SKR_mission_2_1 = {
-		icon = mission_unknown_mission
+		icon = mission_se_birdmen
 		position = 1
 		provinces_to_highlight = {  } 
 		
@@ -241,7 +241,7 @@ acg_mec_e_SKR_mission_slot_2 = {
 	}
 	
 	acg_mec_e_SKR_mission_2_2 = {
-		icon = mission_unknown_mission
+		icon = medici_bank_ledgers
 		position = 2
 		required_missions = {
 			acg_mec_e_SKR_mission_2_1
@@ -274,7 +274,7 @@ acg_mec_e_SKR_mission_slot_2 = {
 	}
 	
 	acg_mec_e_SKR_mission_2_3 = {
-		icon = mission_unknown_mission
+		icon = the_holy_league
 		position = 3
 		provinces_to_highlight = {
 			area = silesia_area
@@ -318,7 +318,7 @@ acg_mec_e_SKR_mission_slot_2 = {
 	}
 	
 	acg_mec_e_SKR_mission_2_4 = {
-		icon = mission_unknown_mission
+		icon = the_imperial_border
 		position = 4
 		required_missions = { acg_mec_e_SKR_mission_2_3 } 
 		provinces_to_highlight = {  } 
@@ -380,7 +380,7 @@ acg_mec_e_SKR_mission_slot_2 = {
 	}
 	
 	acg_mec_e_SKR_mission_2_6 = {
-		icon = mission_unknown_mission
+		icon = mission_monarch_in_throne_room
 		position = 6
 		required_missions = { acg_mec_e_SKR_mission_1_5 } 
 		provinces_to_highlight = {  } 
@@ -409,7 +409,7 @@ acg_mec_e_SKR_mission_slot_3 = {
 	potential = { tag = SKR } 
 	
 	acg_mec_e_SKR_mission_3_1 = {
-		icon = mission_unknown_mission
+		icon = mission_gain_mana
 		position = 1
 		provinces_to_highlight = {  } 
 		
@@ -445,7 +445,7 @@ acg_mec_e_SKR_mission_slot_3 = {
 	}
 	
 	acg_mec_e_SKR_mission_3_2 = {
-		icon = mission_unknown_mission
+		icon = mission_crown_of_wenceslas
 		position = 2
 		required_missions = { acg_mec_e_SKR_mission_3_1 } 
 		provinces_to_highlight = { 
@@ -478,7 +478,7 @@ acg_mec_e_SKR_mission_slot_3 = {
 	}
 	
 	acg_mec_e_SKR_mission_3_3 = { #初音
-	icon = mission_unknown_mission
+	icon = control_the_vatican
 	position = 3
 	provinces_to_highlight = {  } 
 	
@@ -510,7 +510,7 @@ acg_mec_e_SKR_mission_slot_3 = {
 }
 
 acg_mec_e_SKR_mission_3_4 = {
-	icon = mission_unknown_mission
+	icon = mission_reign_of_women
 	position = 4
 	required_missions = { acg_mec_e_SKR_mission_3_3 } 
 	provinces_to_highlight = {  } 
@@ -531,7 +531,7 @@ acg_mec_e_SKR_mission_3_4 = {
 }
 
 acg_mec_e_SKR_mission_3_5 = {
-	icon = mission_unknown_mission
+	icon = influence_the_princes
 	position = 5
 	required_missions = { acg_mec_e_SKR_mission_2_4 } 
 	provinces_to_highlight = {  } 
@@ -569,7 +569,7 @@ acg_mec_e_SKR_mission_3_5 = {
 }
 
 acg_mec_e_SKR_mission_3_6 = {
-	icon = mission_unknown_mission
+	icon = peace_in_europe
 	position = 6
 	required_missions = { acg_mec_e_SKR_mission_3_5 } 
 	provinces_to_highlight = {  } 
@@ -606,7 +606,7 @@ acg_mec_e_SKR_mission_3_6 = {
 }
 
 acg_mec_e_SKR_mission_3_7 = {
-	icon = mission_unknown_mission
+	icon = king_of_kings
 	position = 7
 	required_missions = {
 		acg_mec_e_SKR_mission_2_6
@@ -706,7 +706,7 @@ acg_mec_e_SKR_mission_slot_4 = {
 	potential = { tag = SKR } 
 	
 	acg_mec_e_SKR_mission_4_1 = {
-		icon = mission_unknown_mission
+		icon = mission_the_grand_bazaar
 		position = 1
 		provinces_to_highlight = { 
 			
@@ -793,7 +793,7 @@ acg_mec_e_SKR_mission_slot_4 = {
 	}
 	
 	acg_mec_e_SKR_mission_4_2 = {
-		icon = mission_unknown_mission
+		icon = construct_the_kiel_canal
 		position = 2
 		required_missions = {
 			acg_mec_e_SKR_mission_4_1
@@ -897,7 +897,7 @@ acg_mec_e_SKR_mission_slot_4 = {
 	}
 	
 	acg_mec_e_SKR_mission_4_3 = {
-		icon = mission_unknown_mission
+		icon = mission_hanseatic_city
 		position = 3
 		required_missions = { acg_mec_e_SKR_mission_4_2 } 
 		provinces_to_highlight = { 
@@ -928,7 +928,7 @@ acg_mec_e_SKR_mission_slot_4 = {
 	}
 	
 	acg_mec_e_SKR_mission_4_5 = {
-		icon = mission_unknown_mission
+		icon = mission_the_firman
 		position = 5
 		provinces_to_highlight = { 
 			is_part_of_hre = yes
@@ -976,7 +976,7 @@ acg_mec_e_SKR_mission_slot_4 = {
 	}
 	
 	acg_mec_e_SKR_mission_4_6 = {
-		icon = mission_unknown_mission
+		icon = danubian_power
 		position = 6
 		required_missions = { acg_mec_e_SKR_mission_5_5 } 
 		provinces_to_highlight = { 
@@ -1017,7 +1017,7 @@ acg_mec_e_SKR_mission_slot_5 = {
 	potential = { tag = SKR } 
 	
 	acg_mec_e_SKR_mission_5_1 = {
-		icon = mission_unknown_mission
+		icon = mission_jawal_silver_mine
 		position = 1
 		provinces_to_highlight = { 
 			province_id = 4725
@@ -1061,7 +1061,7 @@ acg_mec_e_SKR_mission_slot_5 = {
 	}
 	
 	acg_mec_e_SKR_mission_5_3 = {
-		icon = mission_unknown_mission
+		icon = mission_spoils_of_war
 		position = 3
 		required_missions = { acg_mec_e_SKR_mission_5_1 } 
 		provinces_to_highlight = { 
@@ -1167,7 +1167,7 @@ acg_mec_e_SKR_mission_slot_5 = {
 	}
 	
 	acg_mec_e_SKR_mission_5_4 = {
-		icon = mission_unknown_mission
+		icon = mission_golden_century
 		position = 4
 		required_missions = { acg_mec_e_SKR_mission_4_3 } 
 		provinces_to_highlight = {  } 
@@ -1226,7 +1226,7 @@ acg_mec_e_SKR_mission_slot_5 = {
 	}
 	
 	acg_mec_e_SKR_mission_5_5 = {
-		icon = mission_unknown_mission
+		icon = an_army_with_a_state
 		position = 5
 		provinces_to_highlight = { 
 			owned_by = ROOT
@@ -1311,7 +1311,7 @@ acg_mec_e_SKR_mission_slot_5 = {
 	}
 	
 	acg_mec_e_SKR_mission_5_6 = {
-		icon = mission_unknown_mission
+		icon = mission_pow_just_around_the_riverbend
 		position = 6
 		required_missions = { acg_mec_e_SKR_mission_5_5 } 
 		provinces_to_highlight = { 
@@ -1407,7 +1407,7 @@ acg_mec_e_SKR_mission_slot_5 = {
 	}
 	
 	acg_mec_e_SKR_mission_5_7 = {
-		icon = mission_unknown_mission
+		icon = jageillonian_union
 		position = 7
 		required_missions = {
 			acg_mec_e_SKR_mission_5_6
