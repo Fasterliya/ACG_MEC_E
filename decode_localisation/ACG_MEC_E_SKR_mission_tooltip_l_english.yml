@@ -38,6 +38,8 @@ l_english:
  acg_mec_e_SKR_mission_2_4_extra_1_tt_yes: "£yes£§M若罗马的持有者[118.owner.GetName]发展度低于我国时§!：获得以下奖励："
  acg_mec_e_SKR_mission_2_4_extra_1_tt_no: "£no£§M若罗马的持有者[118.owner.GetName]发展度低于我国时§!：获得以下奖励："
 
+ acg_mec_e_SKR_mission_3_6_extra_2_tt_benefit: "治下所有省份分离主义§G-100§!"
+
  acg_mec_e_SKR_mission_3_7_extra_tt: "根据完成任务时的方式，本次结算额外给予以下效果："
  acg_mec_e_SKR_mission_3_7_extra_1_tt_yes: "£yes£§M若北德意志、南德意志、意大利地区的省份均属于我国或我国属国时§!：获得以下奖励："
  acg_mec_e_SKR_mission_3_7_extra_1_tt_no: "£no£§M若北德意志、南德意志、意大利地区的省份均属于我国或我国属国时§!：获得以下奖励："
@@ -53,6 +55,7 @@ l_english:
  acg_mec_e_SKR_mission_4_2_extra_1_tt_no: "£no£§M若通过外交结盟完成任务时（北德 2 个国家与我结盟且好感达到150、信任达到60）§!：获得以下奖励："
  acg_mec_e_SKR_mission_4_2_extra_2_tt_yes: "£yes£§M若通过征服完成任务时§!：获得以下奖励："
  acg_mec_e_SKR_mission_4_2_extra_2_tt_no: "£no£§M若通过征服完成任务时§!：获得以下奖励："
+ acg_mec_e_SKR_mission_4_2_extra_2_tt_benefit: "随机我们§Y8§!个位于§Y北德意志§!地区且§Y未拥有核心§!的省份获得核心"
 
  acg_mec_e_SKR_mission_5_3_extra_tt: "根据完成任务时的方式，本次结算额外给予以下效果："
  acg_mec_e_SKR_mission_5_3_extra_1_tt_yes: "£yes£§M若通过附庸@LIS§Y[LIS.GetName]§!完成任务时§!：获得以下奖励："

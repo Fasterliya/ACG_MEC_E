@@ -419,4 +419,46 @@ l_english:
  acg_mec_e_clow_jing_transparent_desc:0 "镜子里映出的不是军队，是这支军队最好的样子。\n§Y陆军士气 §G+15%§!、冲击伤害 §G+10%§!、陆军维护费 §G-10%§!，持续 20 年，无冷却。§!"
  acg_mec_e_clow_jing_transparent_grant_tt:0 "授予「§M透明镜§!」后：\n消耗魔法值：§R50§! 点\n持续获取：陆军士气 §G+15%§!、冲击伤害 §G+10%§!、陆军维护费 §G-10%§!\n持续 §Y20§! 年后自动离手，无冷却"
  acg_mec_e_clow_jing_transparent_revoke_tt:0 "撤销「§M透明镜§!」后：\n士气、冲击伤害与维护费加成立即失效\n本牌无冷却，可随时重新授予"
+### ESTATE_MODIFIERS
+ acg_mec_e_clow_card_loyalty_modifier:0 "库洛牌忠诚度"
+ acg_mec_e_clow_card_influence_modifier:0 "库洛牌影响力"
+ acg_mec_e_clow_card_privilege_slots:0 "库洛牌特权槽位"
+### ESTATE_MODIFIERS_END
+
+### FLAGS
+ acg_mec_e_clow_wang_held:0 "持有库洛牌·王"
+ acg_mec_e_clow_gan_held:0 "持有库洛牌·甘"
+ acg_mec_e_clow_xiang_held:0 "持有库洛牌·翔"
+ acg_mec_e_clow_xiao_held:0 "持有库洛牌·消"
+ acg_mec_e_clow_ge_held:0 "持有库洛牌·歌"
+ acg_mec_e_clow_lei_held:0 "持有库洛牌·雷"
+ acg_mec_e_clow_shi_held:0 "持有库洛牌·矢"
+ acg_mec_e_clow_hua_held:0 "持有库洛牌·花"
+ acg_mec_e_clow_qu_held:0 "持有库洛牌·驱"
+ acg_mec_e_clow_yu_held:0 "持有库洛牌·雨"
+ acg_mec_e_clow_jing_held:0 "持有库洛牌·镜"
+ acg_mec_e_clow_wang_transparent:0 "持有透明牌·王"
+ acg_mec_e_clow_gan_transparent:0 "持有透明牌·甘"
+ acg_mec_e_clow_xiang_transparent:0 "持有透明牌·翔"
+ acg_mec_e_clow_xiao_transparent:0 "持有透明牌·消"
+ acg_mec_e_clow_ge_transparent:0 "持有透明牌·歌"
+ acg_mec_e_clow_lei_transparent:0 "持有透明牌·雷"
+ acg_mec_e_clow_shi_transparent:0 "持有透明牌·矢"
+ acg_mec_e_clow_hua_transparent:0 "持有透明牌·花"
+ acg_mec_e_clow_qu_transparent:0 "持有透明牌·驱"
+ acg_mec_e_clow_yu_transparent:0 "持有透明牌·雨"
+ acg_mec_e_clow_jing_transparent:0 "持有透明牌·镜"
+ acg_mec_e_SKR_transparent_reform_taken:0 "已采纳透明牌改革"
+ acg_mec_e_SKR_transparent_unlocked:0 "已解锁透明牌改革"
+ acg_mec_e_SKR_mechanic_power_unlocked:0 "已解锁帝国机制力量"
+ acg_mec_e_SKR_hts_protection_unlocked:0 "萌王庇护已生效"
+### FLAGS_END
+
+### VARIABLES
+ acg_mec_e_SKR_protectorate_count:0 "帝国保护领数量"
+ acg_mec_e_SKR_clow_release_count:0 "库洛牌结算次数"
+ acg_mec_e_SKR_dev_count:0 "手动发展度"
+ acg_mec_e_SKR_clow_transparent_count:0 "透明牌数量"
+### VARIABLES_END
+
 ### TRANSPARENT_PRIVILEGE_END

@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # 库洛牌任务树 · L3 透明牌事件
 #
 # 【事件表】
@@ -25,55 +25,79 @@ country_event = {
 		random_list = {
 			# ── 25%：牌跑到视野内的 AI 国家手里，给一份远强于常规持有的修正 ──
 			25 = {
-				random_country = {
-					limit = {
-						ai = yes
-						NOT = { tag = ROOT }
-						NOT = { is_subject_of = ROOT }
-						capital_scope = { continent = europe }
-					}
-					# 按抽到的牌挂对应的专属强修正；抽不到就挂通用版
-					if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 10 } } }
+				if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 10 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_jing duration = -1 }
 					}
-					else_if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 9 } } }
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 9 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_yu duration = -1 }
 					}
-					else_if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 8 } } }
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 8 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_qu duration = -1 }
 					}
-					else_if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 7 } } }
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 7 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_hua duration = -1 }
 					}
-					else_if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 6 } } }
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 6 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_shi duration = -1 }
 					}
-					else_if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 5 } } }
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 5 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_lei duration = -1 }
 					}
-					else_if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 4 } } }
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 4 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_ge duration = -1 }
 					}
-					else_if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 3 } } }
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 3 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_xiang duration = -1 }
 					}
-					else_if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 2 } } }
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 2 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_xiao duration = -1 }
 					}
-					else_if = {
-						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 1 } } }
+				}
+				else_if = {
+					limit = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 1 } }
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_drift_gan duration = -1 }
 					}
-					else = {
+				}
+				else = {
+					random_country = {
+						limit = { ai = yes  NOT = { tag = ROOT }  NOT = { is_subject_of = ROOT }  capital_scope = { continent = europe } }
 						add_country_modifier = { name = acg_mec_e_SKR_transparent_drift duration = -1 }
 					}
 				}

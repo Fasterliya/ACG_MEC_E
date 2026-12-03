@@ -1,0 +1,34 @@
+# ============================================================
+# 库洛牌阶层 · 修正类型预载（loyalty / influence / privileges）
+#
+# 【作用】新建阶层必须声明自己的三类修正定义，否则：
+#   · 特权确认框里的「忠诚代价」显示成 MODIFIER_NONE：-10%
+#   · 阶层面板的影响力/忠诚数值没有本地化名称
+#
+# 【写法蓝本】Touhou-Universalis-Expanded-CN-\common\estates_preload\THE_SEJ_estate_modifiers.txt:1-23
+#   （modifier_definition = { type / key / trigger = { has_estate = <id> } }）
+# ============================================================
+
+estate_acg_mec_e_clow_card = {
+	modifier_definition = {
+		type = loyalty
+		key = acg_mec_e_clow_card_loyalty_modifier
+		trigger = {
+			has_estate = estate_acg_mec_e_clow_card
+		}
+	}
+	modifier_definition = {
+		type = influence
+		key = acg_mec_e_clow_card_influence_modifier
+		trigger = {
+			has_estate = estate_acg_mec_e_clow_card
+		}
+	}
+	modifier_definition = {
+		type = privileges
+		key = acg_mec_e_clow_card_privilege_slots
+		trigger = {
+			has_estate = estate_acg_mec_e_clow_card
+		}
+	}
+}

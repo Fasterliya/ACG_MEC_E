@@ -504,7 +504,10 @@ acg_mec_e_SKR_mission_3_4 = {
 	provinces_to_highlight = {  } 
 	
 	trigger = { 
-		always = no
+		num_of_owned_provinces_with = {
+			value = 2
+			has_cardinal = yes
+		}
 		
 	} 
 	
@@ -578,9 +581,12 @@ acg_mec_e_SKR_mission_3_6 = {
 			name = acg_mec_e_SKR_empire_peace
 			duration = -1
 		}
+		custom_tooltip = acg_mec_e_SKR_mission_3_6_extra_2_tt_benefit
 		# 治下所有省份分离主义 -100（原版 add_nationalism 先例 missions/KoK_Georgian_Missions.txt:825）
-		every_owned_province = {
-			add_nationalism = -100
+		hidden_effect = {
+			every_owned_province = {
+				add_nationalism = -100
+			}
 		}
 		# 获得修正「帝国的和平」持续到游戏结束：全国叛乱度-2，行政效率+5%，外交官+1，商品产出修正+10%，周期性魔法值+15
 		# custom tooltip，治下所有省份-100分离主义
@@ -788,17 +794,17 @@ acg_mec_e_SKR_mission_slot_4 = {
 			# （calc_true_if + all_country 是原版惯用写法，但「是数个数还是全体」需进游戏实测一次）
 			# 条件2：在北德意志 region 持有 8 个省份
 			OR = {
-				# calc_true_if = {
-				# 	amount = 2
-				# 	all_country = {
-				# 		alliance_with = ROOT
-				# 		capital_scope = { region = north_german_region }
-				# 		has_opinion = { who = ROOT value = 150 }
-				# 		trust = { who = ROOT value = 60 }
-				# 	}
-				# }
+				calc_true_if = {
+					amount = 2
+					all_country = {
+						alliance_with = ROOT
+						capital_scope = { region = north_german_region }
+						has_opinion = { who = ROOT value = 150 }
+						trust = { who = ROOT value = 60 }
+					}
+				}
 				num_of_provinces_owned_or_owned_by_subjects_with = {
-					value = 8
+					value = 15
 					region = north_german_region
 				}
 			}
@@ -824,28 +830,42 @@ acg_mec_e_SKR_mission_slot_4 = {
 				custom_tooltip = acg_mec_e_SKR_mission_4_2_extra_1_tt_yes
 				custom_tooltip = acg_mec_e_SKR_req_annex_bonus_tt
 			}
-			# 分支 2：靠征服达标 → 北德未持核心省份补核心 + 陆军传统 25
-			else_if = {
-				limit = {
-					num_of_provinces_owned_or_owned_by_subjects_with = {
-						value = 8
-						region = north_german_region
-					}
-				}
-				every_owned_province = {
-					limit = {
-						region = north_german_region
-						NOT = { is_core = ROOT }
-					}
-					add_core = ROOT
-				}
-				add_army_tradition = 25
-				custom_tooltip = acg_mec_e_SKR_mission_4_2_extra_2_tt_yes
-				custom_tooltip = acg_mec_e_SKR_mission_4_2_extra_1_tt_no
-			}
 			else = {
 				custom_tooltip = acg_mec_e_SKR_mission_4_2_extra_1_tt_no
+				custom_tooltip = acg_mec_e_SKR_req_annex_bonus_tt
+			}
+			# 分支 2：靠征服达标 → 北德未持核心省份补核心 + 陆军传统 25
+			if = {
+				limit = {
+					num_of_provinces_owned_or_owned_by_subjects_with = {
+						value = 15
+						region = north_german_region
+					}
+				}				
+				custom_tooltip = acg_mec_e_SKR_mission_4_2_extra_2_tt_yes
+				custom_tooltip = acg_mec_e_SKR_mission_4_2_extra_2_tt_benefit
+				add_army_tradition = 25
+				hidden_effect = {
+					for = {
+						amount = 8
+						effect = "
+							random_owned_province = {
+								limit = {
+									region = north_german_region
+									NOT = { is_core = ROOT }
+								}
+								add_core = ROOT
+							}
+						"
+					}
+				}
+			}
+			else = {
 				custom_tooltip = acg_mec_e_SKR_mission_4_2_extra_2_tt_no
+				custom_tooltip = acg_mec_e_SKR_mission_4_2_extra_2_tt_benefit
+				tooltip = {
+					add_army_tradition = 25
+				}
 				# tooltip = {
 				# 	every_owned_province = {
 				# 		limit = {

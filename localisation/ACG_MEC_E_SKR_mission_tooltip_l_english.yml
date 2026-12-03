@@ -1,6 +1,10 @@
 ﻿l_english:
 
 ### GOVERNMENT
+ SKR_clow_card_reform: "“^mT›ÕlO"
+ SKR_clow_card_reform_desc: "S1jçub†N“^mÌ‘·V„vSpSKNfNÿVËY†N6eÆ–“^mLr„vÅez0"
+ acg_mec_e_SKR_transparent_reform: "fLr"
+ acg_mec_e_SKR_transparent_reform_desc: "ã‰•fLr"
  ability_acg_mec_e_SKR_clow_power_mechanic: "“^mLrýw›R"
 ### GOVERNMENT_END
 
@@ -34,6 +38,8 @@
  acg_mec_e_SKR_mission_2_4_extra_1_tt_yes: "£yes£§Må‚Wlš„vc	gw[118.owner.GetName]ÑSUS¦^NOŽNbýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
  acg_mec_e_SKR_mission_2_4_extra_1_tt_no: "£no£§Må‚Wlš„vc	gw[118.owner.GetName]ÑSUS¦^NOŽNbýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
 
+ acg_mec_e_SKR_mission_3_6_extra_2_tt_benefit: "»lNNb	gwýNR»yININ§G-100§!"
+
  acg_mec_e_SKR_mission_3_7_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
  acg_mec_e_SKR_mission_3_7_extra_1_tt_yes: "£yes£§Må‚S·Va×V0WS·Va×V0a'Y)R0W:S„vwýNGW^SŽNbýVbbýV^SýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
  acg_mec_e_SKR_mission_3_7_extra_1_tt_no: "£no£§Må‚S·Va×V0WS·Va×V0a'Y)R0W:S„vwýNGW^SŽNbýVbbýV^SýVöe§!ÿ·ƒ—VåNNVY±Rÿ"
@@ -49,6 +55,7 @@
  acg_mec_e_SKR_mission_4_2_extra_1_tt_no: "£no£§Må‚ÇY²NÓußvŒRbûN¡RöeÿS·V 2 *NýV¶RNbÓußvN‹Ya¾0R1500áOûN¾0R60	ÿ§!ÿ·ƒ—VåNNVY±Rÿ"
  acg_mec_e_SKR_mission_4_2_extra_2_tt_yes: "£yes£§Må‚ÇVgŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
  acg_mec_e_SKR_mission_4_2_extra_2_tt_no: "£no£§Må‚ÇVgŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
+ acg_mec_e_SKR_mission_4_2_extra_2_tt_benefit: "–:gbìN§Y8§!*NMOŽN§YS·Va×V§!0W:SN§Y*gåb	g8hÃV§!„vwýN·ƒ—V8hÃV"
 
  acg_mec_e_SKR_mission_5_3_extra_tt: "9hncŒRbûN¡Röe„v¹eVÿ,g!kÓu—r˜YÙuˆNåNNHeœgÿ"
  acg_mec_e_SKR_mission_5_3_extra_1_tt_yes: "£yes£§Må‚ÇD–¸^@LIS§Y[LIS.GetName]§!ŒRbûN¡Röe§!ÿ·ƒ—VåNNVY±Rÿ"
@@ -97,6 +104,7 @@
 ### L2_CUSTOM_TOOLTIP
  acg_mec_e_SKR_demand_annex_tt: "[From.GetName] b:NbýV„v §M^ýVÝO²b†˜§!ÿv^¡‹eQ^ýVÝO²b†˜peÏ‘0"
  acg_mec_e_SKR_hts_protection_tt: "å‚ §M*gegYe÷^§!ÿHTS	ÿÝO	gbýV^SýV«ŽýNÿcíu·ƒ—Vÿt^¦^Ye÷^qVÍT›R §G+1§!0.OYe:V¦^ §G+2.0%§!"
+ acg_mec_e_SKR_force_spawn_tt: "åN“^mLrKN›R:V2UN.VS*g°sN„vLrÿƒROôv¥cK„eQS1jKb-Nÿ§MÔ§!/§MLk§!/§M‹s§! d–YÿÙ	N.VpûN¡R¿u	ÿ"
  acg_mec_e_SKR_clow_power: "^ýV:g6R›RÏ‘"
  acg_mec_e_SKR_hts_power: "„‹s„v‡^²b"
  acg_mec_e_SKR_supervision_tt: "[From.GetName] lS:NbýV„v §M^ýVã^S§!0"
