@@ -4,6 +4,10 @@
 # 修正键全部取自原版 1.37.5 实例，键名见各条注释
 
 ### 槽 1 · 库洛牌收集线
+# 1_2 「第一张牌」
+acg_mec_e_SKR_first_clod_card = {
+	pulse_mana_get_modifier = 10
+}
 
 # 1_5「最后的审判」：库洛牌阶层忠诚均衡点+10% / 全阶层特权槽+1 / 阶层互动冷却-20% / 全阶层影响力-5% / 年度威望+0.5
 # 说明：原版没有「单阶层忠诚均衡点」键，只有 all_estate_loyalty_equilibrium（全阶层生效），此处按用户已定口径使用
@@ -38,8 +42,8 @@ acg_mec_e_SKR_german_economy = {
 
 # 2_6「牌之主」：库洛牌阶层忠诚均衡点+10% / 改善关系+25%
 acg_mec_e_SKR_card_master = {
-	all_estate_loyalty_equilibrium = 0.1
-	improve_relation_modifier = 0.25
+	all_estate_loyalty_equilibrium = 0.15
+	improve_relation_modifier = 0.20
 }
 
 ### 槽 3 · 帝国整合线
@@ -53,19 +57,19 @@ acg_mec_e_SKR_clow_magician = {
 # 3_2「波西米亚王冠」：建造花费-10% / 国内贸易竞争力+33% / 提升贸易中心等级花费-25%
 acg_mec_e_SKR_bohemian_crown = {
 	build_cost = -0.1
-	global_own_trade_power = 0.33
+	global_own_trade_power = 0.25
 	center_of_trade_upgrade_cost = -0.25
 }
 
 # 3_5「附庸诸侯」（10 年）：年度威望+0.5
 acg_mec_e_SKR_vassal_princes = {
-	prestige = 0.5
+	prestige = 0.25
 }
 
 # 3_6「帝国的和平」：全国叛乱度-2 / 行政效率+5% / 外交官+1 / 商品产出修正+10% / 周期性魔法值+15
 # pulse_mana_get_modifier 是 ACG1 的周期魔法值修正键（ACG1 events/ManaEvent.txt:21-25 读取 modifier:pulse_mana_get_modifier）
 acg_mec_e_SKR_empire_peace = {
-	global_unrest = -2
+	global_unrest = -1
 	administrative_efficiency = 0.05
 	diplomats = 1
 	global_trade_goods_size_modifier = 0.1
@@ -74,7 +78,7 @@ acg_mec_e_SKR_empire_peace = {
 
 # 3_7「萌王」：步兵作战能力+15% / 正统信仰人力修正+25% / 每月自治度变化-0.05 / 附庸提供的陆军上限+100%
 acg_mec_e_SKR_moe_king = {
-	infantry_power = 0.15
+	infantry_power = 0.10
 	manpower_in_true_faith_provinces = 0.25
 	global_autonomy = -0.05
 	vassal_forcelimit_bonus = 1
@@ -84,7 +88,7 @@ acg_mec_e_SKR_moe_king = {
 acg_mec_e_SKR_rebuilt_empire = {
 	land_morale = 0.15
 	global_manpower_modifier = 0.25
-	advisor_cost = -0.15
+	advisor_cost = -0.05
 	global_missionary_strength = 0.01
 }
 

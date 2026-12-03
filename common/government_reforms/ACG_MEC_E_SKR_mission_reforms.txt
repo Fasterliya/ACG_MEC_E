@@ -23,7 +23,7 @@ acg_mec_e_SKR_transparent_reform = {
 
 	# L1 占位修正：让玩家立刻能感知到「拿到了东西」，具体数值等 L3 定稿
 	modifiers = {
-		all_estate_influence_modifier = -0.5
+		all_estate_influence_modifier = -0.05
 		ae_impact = -0.05
 	}
 

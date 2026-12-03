@@ -53,8 +53,10 @@ acg_mec_e_SKR_mission_slot_1 = {
 			# L1 小额奖励：魔法值 +25（ACG1 的 Mana 变量，change_variable 加值）
 			change_variable = {
 				which = Mana
-				value = 25
+				value = 50
 			}
+			add_stability = 1
+			add_splendor = 100
 		} 
 	}
 	
@@ -82,6 +84,10 @@ acg_mec_e_SKR_mission_slot_1 = {
 			change_variable = {
 				which = Mana
 				value = 50
+			}
+			add_country_modifier = {
+				name = acg_mec_e_SKR_first_clod_card
+				duration = -1
 			}
 		} 
 	}
