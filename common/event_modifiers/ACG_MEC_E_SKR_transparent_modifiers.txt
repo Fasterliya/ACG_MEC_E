@@ -11,3 +11,81 @@ acg_mec_e_SKR_transparent_drift = {
 	discipline = 0.05
 	production_efficiency = 0.25
 }
+
+# ------------------------------------------------------------
+# 透明雷结算：三选项之一「雷暴」（发给进攻方，10 年）
+# ------------------------------------------------------------
+acg_mec_e_SKR_thunderstorm = {
+	global_unrest = 5
+}
+
+# ------------------------------------------------------------
+# 十张牌的专属逸散修正（强度约通用版的 1.2–1.5 倍，按牌的主题配）
+# 键全部取自原版：development_cost / build_time / production_efficiency / global_tax_modifier
+#   diplomatic_reputation / improve_relation_modifier / global_spy_defence / ae_impact
+#   movement_speed / drill_gain_modifier / land_maintenance_modifier / papal_influence
+#   infantry_power / discipline / land_morale / siege_ability / global_prosperity_growth
+#   war_exhaustion / technology_cost / idea_cost / imperial_authority / state_maintenance_modifier
+#   diplomats / shock_damage
+# ------------------------------------------------------------
+acg_mec_e_SKR_drift_gan = {
+	development_cost = -0.35
+	build_time = -0.45
+	production_efficiency = 0.3
+	global_tax_modifier = 0.2
+}
+
+acg_mec_e_SKR_drift_xiao = {
+	diplomatic_reputation = 2
+	improve_relation_modifier = 0.3
+	global_spy_defence = 0.5
+	ae_impact = -0.1
+}
+
+acg_mec_e_SKR_drift_xiang = {
+	movement_speed = 0.15
+	drill_gain_modifier = 0.6
+	land_maintenance_modifier = -0.15
+}
+
+acg_mec_e_SKR_drift_ge = {
+	diplomatic_reputation = 3
+	improve_relation_modifier = 0.3
+	papal_influence = 1
+}
+
+acg_mec_e_SKR_drift_lei = {
+	infantry_power = 0.25
+	discipline = 0.075
+	land_morale = 0.2
+}
+
+acg_mec_e_SKR_drift_shi = {
+	infantry_power = 0.15
+	siege_ability = 0.2
+	discipline = 0.05
+}
+
+acg_mec_e_SKR_drift_hua = {
+	global_prosperity_growth = 1.2
+	war_exhaustion = -0.15
+	development_cost = -0.2
+}
+
+acg_mec_e_SKR_drift_qu = {
+	technology_cost = -0.12
+	idea_cost = -0.12
+	build_time = -0.25
+}
+
+acg_mec_e_SKR_drift_yu = {
+	imperial_authority = 0.75
+	state_maintenance_modifier = -0.2
+	diplomats = 1
+}
+
+acg_mec_e_SKR_drift_jing = {
+	land_morale = 0.2
+	shock_damage = 0.13
+	land_maintenance_modifier = -0.12
+}

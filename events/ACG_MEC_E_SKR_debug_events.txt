@@ -1,0 +1,112 @@
+# ============================================================
+# 临时调试事件（联调用；验收后删除，不进正式仓库）
+# ============================================================
+namespace = ACG_MEC_E_SKR_debug
+
+# 把甘牌升级成透明甘
+country_event = {
+	id = ACG_MEC_E_SKR_debug.1
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		acg_mec_e_SKR_transparent_upgrade_effect = {
+			PRIV = acg_mec_e_clow_gan
+			FLAG = acg_mec_e_clow_gan_transparent
+		}
+	}
+	option = { name = ACG_MEC_E_SKR_transparent.2.a }
+}
+
+# 连掷 10 次逸散骰
+country_event = {
+	id = ACG_MEC_E_SKR_debug.2
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		acg_mec_e_SKR_transparent_roll_effect = yes
+		acg_mec_e_SKR_transparent_roll_effect = yes
+		acg_mec_e_SKR_transparent_roll_effect = yes
+		acg_mec_e_SKR_transparent_roll_effect = yes
+		acg_mec_e_SKR_transparent_roll_effect = yes
+		acg_mec_e_SKR_transparent_roll_effect = yes
+		acg_mec_e_SKR_transparent_roll_effect = yes
+		acg_mec_e_SKR_transparent_roll_effect = yes
+		acg_mec_e_SKR_transparent_roll_effect = yes
+		acg_mec_e_SKR_transparent_roll_effect = yes
+	}
+	option = { name = ACG_MEC_E_SKR_transparent.2.a }
+}
+
+# 保护领计数 +1（顺带测 power +1）
+country_event = {
+	id = ACG_MEC_E_SKR_debug.3
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		acg_mec_e_SKR_protectorate_count_up_effect = yes
+	}
+	option = { name = ACG_MEC_E_SKR_transparent.2.a }
+}
+
+# 机制力量 +50（测上限/修正）
+country_event = {
+	id = ACG_MEC_E_SKR_debug.4
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		add_government_power = {
+			mechanic_type = acg_mec_e_SKR_clow_power_mechanic
+			power_type = acg_mec_e_SKR_clow_power
+			value = 50
+		}
+	}
+	option = { name = ACG_MEC_E_SKR_transparent.2.a }
+}
+
+# 解锁并采纳透明牌改革（测 has_reform 门槛 + 挂档是否可选）
+country_event = {
+	id = ACG_MEC_E_SKR_debug.5
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		set_country_flag = acg_mec_e_SKR_transparent_unlocked
+		add_government_reform = acg_mec_e_SKR_transparent_reform
+	}
+	option = { name = ACG_MEC_E_SKR_transparent.2.a }
+}
+
+# 强制现世一次
+country_event = {
+	id = ACG_MEC_E_SKR_debug.6
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		acg_mec_e_SKR_force_spawn_effect = yes
+	}
+	option = { name = ACG_MEC_E_SKR_transparent.2.a }
+}
+
+# 直接弹透明雷结算事件
+country_event = {
+	id = ACG_MEC_E_SKR_debug.7
+	title = ACG_MEC_E_SKR_transparent.2.t
+	desc = ACG_MEC_E_SKR_transparent.2.d
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		country_event = { id = ACG_MEC_E_SKR_transparent.10 }
+	}
+	option = { name = ACG_MEC_E_SKR_transparent.2.a }
+}

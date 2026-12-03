@@ -101,6 +101,7 @@ l_english:
 ### L2_CUSTOM_TOOLTIP
  acg_mec_e_SKR_demand_annex_tt: "[From.GetName] 成为我国的 §M帝国保护领§!，并计入帝国保护领数量。"
  acg_mec_e_SKR_hts_protection_tt: "若 §M未来教廷§!（HTS）保有我国属国身份，持续获得：年度教廷影响力 §G+1§!、传教强度 §G+2.0%§!"
+ acg_mec_e_SKR_force_spawn_tt: "以库洛牌之力强唤一张尚未现世的牌：它会直接落入小樱手中（§M翔§!/§M歌§!/§M王§! 除外，这三张走任务线）"
  acg_mec_e_SKR_clow_power: "帝国机制力量"
  acg_mec_e_SKR_hts_power: "萌王的庇护"
  acg_mec_e_SKR_supervision_tt: "[From.GetName] 转化为我国的 §M帝国臣属§!。"

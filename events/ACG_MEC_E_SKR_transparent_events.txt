@@ -32,9 +32,49 @@ country_event = {
 						NOT = { is_subject_of = ROOT }
 						capital_scope = { continent = europe }
 					}
-					add_country_modifier = {
-						name = acg_mec_e_SKR_transparent_drift
-						duration = -1
+					# 按抽到的牌挂对应的专属强修正；抽不到就挂通用版
+					if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 10 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_jing duration = -1 }
+					}
+					else_if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 9 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_yu duration = -1 }
+					}
+					else_if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 8 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_qu duration = -1 }
+					}
+					else_if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 7 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_hua duration = -1 }
+					}
+					else_if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 6 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_shi duration = -1 }
+					}
+					else_if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 5 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_lei duration = -1 }
+					}
+					else_if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 4 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_ge duration = -1 }
+					}
+					else_if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 3 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_xiang duration = -1 }
+					}
+					else_if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 2 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_xiao duration = -1 }
+					}
+					else_if = {
+						limit = { ROOT = { check_variable = { which = acg_mec_e_SKR_transparent_pick value = 1 } } }
+						add_country_modifier = { name = acg_mec_e_SKR_drift_gan duration = -1 }
+					}
+					else = {
+						add_country_modifier = { name = acg_mec_e_SKR_transparent_drift duration = -1 }
 					}
 				}
 			}
@@ -260,5 +300,47 @@ country_event = {
 
 	option = {
 		name = ACG_MEC_E_SKR_transparent.2.a
+	}
+}
+
+# ============================================================
+# 透明雷结算：发给进攻方，惩罚全部高过原版（腐败 +25 / 稳定 −2 / 雷暴 10 年）
+# ============================================================
+country_event = {
+	id = ACG_MEC_E_SKR_transparent.10
+	title = ACG_MEC_E_SKR_transparent.10.t
+	desc = ACG_MEC_E_SKR_transparent.10.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = ACG_MEC_E_SKR_transparent.10.a
+		add_corruption = 25
+	}
+	option = {
+		name = ACG_MEC_E_SKR_transparent.10.b
+		add_stability = -2
+	}
+	option = {
+		name = ACG_MEC_E_SKR_transparent.10.c
+		add_country_modifier = {
+			name = acg_mec_e_SKR_thunderstorm
+			duration = 3650
+		}
+	}
+}
+
+# ============================================================
+# 强制现世提示：小樱直接用库洛牌之力把一张没出世的牌唤来
+# ============================================================
+country_event = {
+	id = ACG_MEC_E_SKR_transparent.11
+	title = ACG_MEC_E_SKR_transparent.11.t
+	desc = ACG_MEC_E_SKR_transparent.11.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = ACG_MEC_E_SKR_transparent.11.a
 	}
 }

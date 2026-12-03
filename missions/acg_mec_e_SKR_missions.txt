@@ -1085,11 +1085,14 @@ acg_mec_e_SKR_mission_slot_5 = {
 							modifier = acg_mec_e_SKR_imperial_subject_bond
 						}
 					}
+					# 用库洛牌之力强唤一张没出世的牌，直接到小樱手里
+					acg_mec_e_SKR_force_spawn_effect = yes
 				}
 				# 保留标记，便于后续事件识别「LIS 已走归附线」
 				set_country_flag = acg_mec_e_SKR_lis_imperial_subject_pending
 				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_1_tt_yes
 				custom_tooltip = acg_mec_e_SKR_lis_imperial_subject_tt
+				custom_tooltip = acg_mec_e_SKR_force_spawn_tt
 			}
 			else = {
 				custom_tooltip = acg_mec_e_SKR_mission_5_3_extra_1_tt_no

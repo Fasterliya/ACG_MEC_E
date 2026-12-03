@@ -141,7 +141,7 @@ acg_mec_e_SKR_transparent_pick_effect = {
 acg_mec_e_SKR_transparent_roll_effect = {
 	if = {
 		limit = {
-			has_country_flag = acg_mec_e_SKR_transparent_reform_taken
+			has_reform = acg_mec_e_SKR_transparent_reform
 		}
 		random_list = {
 			10 = {
@@ -209,5 +209,86 @@ acg_mec_e_SKR_transparent_seize_effect = {
 			which = acg_mec_e_SKR_clow_transparent_count
 			value = 1
 		}
+	}
+}
+
+# ------------------------------------------------------------
+# 强制现世（5_3 分支 1）
+#   在「还没出世」的 8 张随机池牌里抽一张（甘/消/雷/矢/花/驱/雨/镜），
+#   直接记到小樱名下（held + spawned），再弹一条提示事件。
+#   翔 / 歌 / 王 是任务牌，不进随机池。
+# ------------------------------------------------------------
+acg_mec_e_SKR_force_spawn_effect = {
+	clr_country_flag = acg_mec_e_SKR_force_spawn_hit
+	random_list = {
+		1 = {
+			if = {
+				limit = { NOT = { has_country_flag = acg_mec_e_clow_gan_spawned } }
+				set_country_flag = acg_mec_e_clow_gan_spawned
+				set_country_flag = acg_mec_e_clow_gan_held
+				set_country_flag = acg_mec_e_SKR_force_spawn_hit
+			}
+		}
+		1 = {
+			if = {
+				limit = { NOT = { has_country_flag = acg_mec_e_clow_xiao_spawned } }
+				set_country_flag = acg_mec_e_clow_xiao_spawned
+				set_country_flag = acg_mec_e_clow_xiao_held
+				set_country_flag = acg_mec_e_SKR_force_spawn_hit
+			}
+		}
+		1 = {
+			if = {
+				limit = { NOT = { has_country_flag = acg_mec_e_clow_lei_spawned } }
+				set_country_flag = acg_mec_e_clow_lei_spawned
+				set_country_flag = acg_mec_e_clow_lei_held
+				set_country_flag = acg_mec_e_SKR_force_spawn_hit
+			}
+		}
+		1 = {
+			if = {
+				limit = { NOT = { has_country_flag = acg_mec_e_clow_shi_spawned } }
+				set_country_flag = acg_mec_e_clow_shi_spawned
+				set_country_flag = acg_mec_e_clow_shi_held
+				set_country_flag = acg_mec_e_SKR_force_spawn_hit
+			}
+		}
+		1 = {
+			if = {
+				limit = { NOT = { has_country_flag = acg_mec_e_clow_hua_spawned } }
+				set_country_flag = acg_mec_e_clow_hua_spawned
+				set_country_flag = acg_mec_e_clow_hua_held
+				set_country_flag = acg_mec_e_SKR_force_spawn_hit
+			}
+		}
+		1 = {
+			if = {
+				limit = { NOT = { has_country_flag = acg_mec_e_clow_qu_spawned } }
+				set_country_flag = acg_mec_e_clow_qu_spawned
+				set_country_flag = acg_mec_e_clow_qu_held
+				set_country_flag = acg_mec_e_SKR_force_spawn_hit
+			}
+		}
+		1 = {
+			if = {
+				limit = { NOT = { has_country_flag = acg_mec_e_clow_yu_spawned } }
+				set_country_flag = acg_mec_e_clow_yu_spawned
+				set_country_flag = acg_mec_e_clow_yu_held
+				set_country_flag = acg_mec_e_SKR_force_spawn_hit
+			}
+		}
+		1 = {
+			if = {
+				limit = { NOT = { has_country_flag = acg_mec_e_clow_jing_spawned } }
+				set_country_flag = acg_mec_e_clow_jing_spawned
+				set_country_flag = acg_mec_e_clow_jing_held
+				set_country_flag = acg_mec_e_SKR_force_spawn_hit
+			}
+		}
+	}
+	if = {
+		limit = { has_country_flag = acg_mec_e_SKR_force_spawn_hit }
+		clr_country_flag = acg_mec_e_SKR_force_spawn_hit
+		country_event = { id = ACG_MEC_E_SKR_transparent.11 }
 	}
 }

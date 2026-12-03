@@ -265,8 +265,7 @@ acg_mec_e_clow_war_declared_effect = {
 					defender_leader = FROM
 				}
 			}
-			country_event = { id = ACG_MEC_E_clow.200 }
-			country_event = { id = ACG_MEC_E_clow.200 }
+			country_event = { id = ACG_MEC_E_SKR_transparent.10 }
 		}
 	}
 	if = {
