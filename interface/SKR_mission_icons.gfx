@@ -1,0 +1,42 @@
+spriteTypes = {
+
+	# ============================================================
+	# ACG_MEC_E_SKR - Clow Card mission icons (Sakura mission tree)
+	# Spec: 59x63, uncompressed 32-bit BGRA, 6 mip levels (same as
+	#       gfx/interface/missions/dlc_missions/domination/mission_book_of_royal_degrees.dds)
+	# Used by: missions/acg_mec_e_SKR_missions.txt (icon = ...)
+	# ============================================================
+
+	spriteType = {
+		name = "acg_mec_e_SKR_mission_icon_1"
+		texturefile = "gfx/interface/missions/ACG_MEC_E_SKR/ACG_MEC_E_SKR_mission_icon_1.dds"
+	}
+	spriteType = {
+		name = "acg_mec_e_SKR_mission_icon_2"
+		texturefile = "gfx/interface/missions/ACG_MEC_E_SKR/ACG_MEC_E_SKR_mission_icon_2.dds"
+	}
+	spriteType = {
+		name = "acg_mec_e_SKR_mission_icon_3"
+		texturefile = "gfx/interface/missions/ACG_MEC_E_SKR/ACG_MEC_E_SKR_mission_icon_3.dds"
+	}
+	spriteType = {
+		name = "acg_mec_e_SKR_mission_icon_4"
+		texturefile = "gfx/interface/missions/ACG_MEC_E_SKR/ACG_MEC_E_SKR_mission_icon_4.dds"
+	}
+	spriteType = {
+		name = "acg_mec_e_SKR_mission_icon_5"
+		texturefile = "gfx/interface/missions/ACG_MEC_E_SKR/ACG_MEC_E_SKR_mission_icon_5.dds"
+	}
+	spriteType = {
+		name = "acg_mec_e_SKR_mission_icon_6"
+		texturefile = "gfx/interface/missions/ACG_MEC_E_SKR/ACG_MEC_E_SKR_mission_icon_6.dds"
+	}
+	spriteType = {
+		name = "acg_mec_e_SKR_mission_icon_7"
+		texturefile = "gfx/interface/missions/ACG_MEC_E_SKR/ACG_MEC_E_SKR_mission_icon_7.dds"
+	}
+	spriteType = {
+		name = "acg_mec_e_SKR_mission_icon_8"
+		texturefile = "gfx/interface/missions/ACG_MEC_E_SKR/ACG_MEC_E_SKR_mission_icon_8.dds"
+	}
+}
