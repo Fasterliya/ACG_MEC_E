@@ -71,10 +71,26 @@ acg_mec_e_clow_wang_vassalize = {
 		}
 	}
 
+	# 同意倾向：好感度 ×0.1 / 旗标加成 + 关系阶梯（教廷影响力 ×0.1、外交声望 ×2）
+	# 原「OPINION = 常量 50」是假的态度行（不读好感、面板永远 +50），已按 D1-B 改为真实好感
 	ai_acceptance = {
+		# 「基础拒绝」-20：与 vanilla BASE_REJECTION 同构
+		# 依据 VANILLA4 common/new_diplomatic_actions/00_diplomatic_actions.txt:2239-2254
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_BASE
+			limit = { always = yes }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = -20 }
+		}
 		add_entry = {
 			name = OPINION
-			export_to_variable = { variable_name = ai_value value = 50 }
+			export_to_variable = {
+				variable_name = ai_value
+				value = opinion
+				who = FROM
+				with = ROOT
+			}
+			multiply_variable = { which = ai_value value = 0.1 }
 		}
 		# G2：1_7「无色透明」给的 +20（此前只有旗标、没人读）
 		add_entry = {
@@ -86,6 +102,87 @@ acg_mec_e_clow_wang_vassalize = {
 				variable_name = ai_value
 				value = 20
 			}
+		}
+
+		# ══ 关系阶梯（新增）：只加分不倒扣，门槛未达 = 条目不存在 = 0 ══
+		# 好感阶梯三档互斥，阈值对齐 4_2「好感 150 / 信任 60 / 结盟」的达标线
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_OPINION_3
+			limit = {
+				FROM = { has_opinion = { who = ROOT value = 150 } }
+			}
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 15 }
+		}
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_OPINION_2
+			limit = {
+				FROM = { has_opinion = { who = ROOT value = 100 } }
+				NOT = { FROM = { has_opinion = { who = ROOT value = 150 } } }
+			}
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 10 }
+		}
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_OPINION_1
+			limit = {
+				FROM = { has_opinion = { who = ROOT value = 50 } }
+				NOT = { FROM = { has_opinion = { who = ROOT value = 100 } } }
+			}
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 6 }
+		}
+		# 结盟
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_ALLIANCE
+			limit = { alliance_with = FROM }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 15 }
+		}
+		# 信任阶梯：50 起算，三档互斥（低于 50 整条不出现，不倒扣）
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_TRUST_3
+			limit = { FROM = { trust = { who = ROOT value = 90 } } }
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 10 }
+		}
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_TRUST_2
+			limit = {
+				FROM = { trust = { who = ROOT value = 70 } }
+				NOT = { FROM = { trust = { who = ROOT value = 90 } } }
+			}
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 6 }
+		}
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_TRUST_1
+			limit = {
+				FROM = { trust = { who = ROOT value = 50 } }
+				NOT = { FROM = { trust = { who = ROOT value = 70 } } }
+			}
+			export_to_variable = { variable_name = ai_value value = 1 }
+			multiply_variable = { which = ai_value value = 3 }
+		}
+		# 教廷影响力：我方存量 0-200 × 0.1 → 0 ~ +20
+		# 若这条在游戏里恒为 0，把 value 换成 papal_influence（去掉 trigger_value: 前缀）再试
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_PAPAL
+			limit = { papal_influence = 1 }
+			export_to_variable = {
+				variable_name = ai_value
+				value = trigger_value:papal_influence
+			}
+			multiply_variable = { which = ai_value value = 0.1 }
+		}
+		# 外交声望 ×2（原版 sell_indulgence 系数）
+		add_entry = {
+			name = ACG_MEC_E_SKR_ACC_REPUTATION
+			export_to_variable = {
+				variable_name = ai_value
+				value = trigger_value:diplomatic_reputation
+			}
+			multiply_variable = { which = ai_value value = 2 }
 		}
 	}
 }

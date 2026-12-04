@@ -39,7 +39,8 @@ acg_mec_e_SKR_imperial_protectorate = {
 	transfer_trade_power = no
 	overlord_can_attack = no
 	can_have_subjects_of_other_types = yes
-	takes_diplo_slot = yes
+	# 不占外交关系槽：同原版 daimyo_vassal(:362) / tributary_state(:848) / eyalet(:968)
+	takes_diplo_slot = no
 	can_release_in_peace = yes
 
 	# 分组

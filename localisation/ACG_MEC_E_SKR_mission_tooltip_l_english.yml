@@ -100,6 +100,13 @@
 ### AI_ACCEPTANCE
  ACG_MEC_E_SKR_ANNEX_BONUS: "àVb¹e(W^ýV-N„vÏu%„"
  ACG_MEC_E_SKR_KING_BONUS: "àV“^mLr„vZT"
+ ACG_MEC_E_SKR_ACC_BASE: "úWNxNTaa?a"
+ ACG_MEC_E_SKR_ACC_ALLIANCE: "àVNbýVTßv"
+ ACG_MEC_E_SKR_ACC_TRUST_3: "àVáOûN¦^"
+ ACG_MEC_E_SKR_ACC_TRUST_2: "àVáOûN¦^"
+ ACG_MEC_E_SKR_ACC_TRUST_1: "àVáOûN¦^"
+ ACG_MEC_E_SKR_ACC_PAPAL: "àVbýV(WYe÷^„vqVÍT›R"
+ ACG_MEC_E_SKR_ACC_REPUTATION: "àVbýV„vY²NðX‰Š"
 ### AI_ACCEPTANCE_END
 
 ### L2_CUSTOM_TOOLTIP
