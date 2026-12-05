@@ -4,7 +4,7 @@ l_english:
  # 库洛牌阶层本体：common/estates/ACG_MEC_E_SKR_estate.txt
  # 解锁：SKR_clow_card_reform 的 custom_attributes（common/government_reforms/SKR_government_reforms.txt）
  estate_acg_mec_e_clow_card: "库洛牌"
- estate_acg_mec_e_clow_card_desc: "库洛牌不是臣民，而是以小樱的魔力为契约、寄宿于卡牌之中的古老意志。风、水、火、雷、剑与盾——每一张牌都握着一份力量，也附带着一份条件。当它们的影响力足够高时，卡牌的声音会盖过朝堂上的争论。"
+ estate_acg_mec_e_clow_card_desc: "库洛牌不是臣民。它们寄宿在纸页中，带着风、水、火与雷的意志，也带着各自的脾气。小樱与它们立下契约之后，这些力量便进入了朝堂；若封印松动，牌的声音也会盖过所有人的争论。"
 
  # 特权模板：common/estate_privileges/ACG_MEC_E_SKR_privileges.txt
  acg_mec_e_clow_card_privilege: "库洛牌契约"

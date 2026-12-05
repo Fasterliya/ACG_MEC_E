@@ -1,34 +1,34 @@
 l_english:
 ### EVENT
  ACG_MEC_E_clow.300.t: "封印之书"
- ACG_MEC_E_clow.300.d: "【§Y库洛牌机制§! 总览】\n一、总量：全库洛牌共 §Y11§! 张。「王」为终局牌，其余 10 张各自独立。\n二、出世：未出世的牌会随机选择欧洲范围内的一个 AI 国家寄存，牌一旦出世即被记录、不会重复出世；每次出世后有 §Y25§! 年全局冷却。\n三、持有形态：牌以 §M库洛牌阶层§! 的§Y特权§!存在。持有后花费 §Y50§! 点魔法值授予对应特权，每张占 1 个特权槽，持续期间库洛牌阶层忠诚均衡点 §R-10%§!。\n四、结算与冷却：触发型按条件结算、持续型 20 年到点离手、主动型撕牌即结算；每次结算都会被计入任务进度，随后进入各牌自己的冷却。\n五、夺取与继承：战争中击败持有者，可在议和时用「§Y夺取库洛牌§!」条款转移所有权；灭国时牌由灭亡者继承。\n六、灾难：库洛牌阶层忠诚低于 §R30§! 且影响力高于 §Y100§! 会触发阶层灾难，全部牌散给欧洲列强。\n七、透明化：采纳「透明牌」改革后，牌在结算时有概率被透明化；透明牌提供更强的特权版本，并解锁对应的宣战理由与「夺牌」条款。\n把十一张牌全部收回，是这本书留下的唯一一道题。"
+ ACG_MEC_E_clow.300.d: "§Y库洛牌机制§!说明\n一、卡牌数量：共有 §Y11§! 张库洛牌。「王」为终局牌，其余 10 张各自独立。\n二、现世规则：尚未现世的牌会随机寄存在欧洲的一个 AI 国家。每张牌只会现世一次；每次现世后，全局冷却 §Y25§! 年。\n三、持有方式：牌以§M库洛牌阶层§!§Y特权§!的形式持有。授予特权需消耗 §Y50§! 点魔法值，每张牌占用 1 个特权槽；持有期间，库洛牌阶层忠诚均衡点 §R-10%§!。\n四、结算与冷却：触发型卡牌在条件满足时结算；持续型卡牌在 20 年后离手；主动型卡牌在撤销时结算。每次结算都会计入任务进度，并使该牌进入对应冷却。\n五、夺取与继承：战争中击败持牌国后，可在议和时使用「§Y夺取库洛牌§!」条款转移卡牌。国家灭亡时，其持有的卡牌由灭亡者继承。\n六、阶层灾难：库洛牌阶层忠诚低于 §R30§! 且影响力高于 §Y100§! 时触发，所有卡牌散落到欧洲列强手中。\n七、透明化：通过「透明牌」改革后，卡牌结算时有概率转化为透明牌。透明牌提供强化版特权，并解锁对应宣战理由和夺牌条款。\n收齐十一张牌，是封印之书留给小樱的考验。"
  ACG_MEC_E_clow.300.a: "我明白了。"
 
  ACG_MEC_E_clow.301.t: "最后一张"
- ACG_MEC_E_clow.301.d: "十张牌在你掌心排开时，封印之书的最后一页自己翻了过来。\n\n那一页上什么都没画，只在正中压着一枚没有落款的印记。你伸手去取，指腹先触到的不是纸，是某种近乎沉默的重量——§Y王§!。\n\n它不需要被收服。它一直在等你把其余十张带回来。"
+ ACG_MEC_E_clow.301.d: "十张牌都已归位。封印之书最后一页自行翻开，纸上没有图案，只有一道深深压下的印痕。小樱伸手触去，掌心忽然一沉——§Y王§!在等她。"
  ACG_MEC_E_clow.301.a: "收下它。"
 
  ACG_MEC_E_clow.302.t: "风把纸带来了"
- ACG_MEC_E_clow.302.d: "窗没开，纸却已经从桌面上浮起来。\n\n那是§Y翔§!——它在你面前停了一息，像一只认路的鸟，然后落回你手里，安静得仿佛从未离开。\n\n知世在门外笑了一声：「它自己来找你的。」"
+ ACG_MEC_E_clow.302.d: "窗户关着，桌上的纸却缓缓升起。§Y翔§!牌在半空停了一会儿，像认出回家的路，随后落进小樱手里。门外，知世笑道：「看吧，它自己找回来了。」"
  ACG_MEC_E_clow.302.a: "我知道。"
 
  ACG_MEC_E_clow.303.t: "决心"
- ACG_MEC_E_clow.303.d: "知世把摄像机放在桌上，镜头没开。\n\n「我想了很久。」她说得很慢，「你做你要做的事，我做我能做的事。但如果只是站在旁边看，那我不过是你故事里的一个配角。」\n\n她抬起眼：「让我站到你这边来。不是被你保护的那一边。」"
+ ACG_MEC_E_clow.303.d: "知世把摄像机放在桌上，没有打开。\n\n「我想了很久。」她说，「每次都是我在镜头后面看着你往前走。可这一次，我想和你一起走。」\n\n她抬起头：「让我站在你身边吧。不是只负责记录你。」"
  ACG_MEC_E_clow.303.a: "那么，就站到我身边。"
  ACG_MEC_E_clow.303.b: "这条路，你不该跟上来。"
 
  ACG_MEC_E_clow.304.t: "来自萌王的保护"
- ACG_MEC_E_clow.304.d: "使节带来了一封盖着未来教廷印玺的信，措辞客气，落款处却只写着一个字：§Y葱§!。\n\n信里说，教廷愿意把这片土地置于自己的羽翼之下——名义上臣属，实际上仍由你自己作主；教廷不问你的内政，只在你被人围攻时替你出面。\n\n代价是，从今以后你在帝国的位置上，要被记在她的名下。"
+ ACG_MEC_E_clow.304.d: "使节带来的信盖着未来教廷的印玺，落款却画着一根小小的§Y葱§!。\n\n信中说，教廷愿意庇护这片土地：内政仍由你作主，遭到围攻时则由教廷出面。\n\n只是从此以后，你在帝国中的位置，也将记在那位「葱」色头发的歌姬名下。"
  ACG_MEC_E_clow.304.a: "接受这份庇护。"
  ACG_MEC_E_clow.304.b: "不必了。"
 
  ACG_MEC_E_clow.305.t: "库特纳霍拉银矿"
- ACG_MEC_E_clow.305.d: "矿脉的旧图纸摊在桌上，勘测的人指着山腹：「底下还有东西，而且比上面这些更值钱。」\n\n两条路摆在面前：\n\n一是直接往下挖——把整座山翻过来，让它吐出它藏了几百年的东西。快，粗暴，管用。\n\n二是把外面的人请进来。他们懂怎么把石头变成产业，怎么让一座矿养活一座城，而不只是养活一支军队。慢，麻烦，但长久了算你的。"
+ ACG_MEC_E_clow.305.d: "勘测图摊开在桌上，矿师用指节敲了敲山腹：「下面还有银，而且比上面的矿脉更厚。」\n\n你可以继续向下开凿。山会被挖得千疮百孔，银子却能很快装满军需库。\n\n也可以请外来的工匠来。他们会修巷道、建熔炉，让矿山养活整座城——只是要等得更久。"
  ACG_MEC_E_clow.305.a: "往下挖。"
  ACG_MEC_E_clow.305.b: "把人请进来。"
 
  ACG_MEC_E_clow.306.t: "无声的歌"
- ACG_MEC_E_clow.306.d: "没有风，没有声音，桌上的纸却自己立了起来。\n\n§Y歌§!——它在你面前安静地停了很久，久到你以为它不打算选你。然后它慢慢落下来，贴在你手背上，凉得像一句没说出口的话。\n\n「它在等你听。」知世轻声说。"
+ ACG_MEC_E_clow.306.d: "没有风，桌上的纸却立了起来。§Y歌§!牌停在半空，久久没有落下。小樱几乎以为它不会选择自己，直到牌面轻轻贴上她的手背。\n\n知世低声说：「它不是要你看见它，是要你听见它。」"
  ACG_MEC_E_clow.306.a: "我在听。"
 ### EVENT_END
 
@@ -62,16 +62,16 @@ l_english:
 
 ### CB
  acg_mec_e_SKR_cb_return_empire: "回归帝国"
- acg_mec_e_SKR_cb_return_empire_desc: "意大利的土地本就属于帝国。它被外人拿在手里太久了，久到连他们自己都忘了它是谁的。"
+ acg_mec_e_SKR_cb_return_empire_desc: "意大利诸邦曾在帝国的名册上留下名字。岁月久了，旗帜换过几轮，那些名字却没有被抹去。如今该把旧日的边界重新接起来。"
  acg_mec_e_SKR_cb_reclaim_hre: "恢复帝国边境"
- acg_mec_e_SKR_cb_reclaim_hre_desc: "神罗的边境之内，不该有异教的旗帜。把失地收回来，让它们重新回到教廷的注视之下。"
+ acg_mec_e_SKR_cb_reclaim_hre_desc: "神罗的边境线上，异教旗帜已经飘得太久。把失地收回，也让它们重新回到教廷的注视之下。"
  ACG_MEC_E_SKR_WAR_NAME_RETURN_EMPIRE: "回归帝国战争"
  ACG_MEC_E_SKR_WAR_NAME_RECLAIM_HRE: "恢复帝国边境战争"
 ### 战争目标（common/wargoal_types/ACG_MEC_E_SKR_mission_wargoal_types.txt）
  acg_mec_e_SKR_wg_return_empire:0 "回归帝国"
- acg_mec_e_SKR_wg_return_empire_desc:0 "以帝国的名义收回意大利的土地：属地随我们一同回到神罗的庇护之下；索取省份前必须先勾选对应条款。"
+ acg_mec_e_SKR_wg_return_empire_desc:0 "以帝国名义收回意大利地区。对方的属国也会随宗主加入神罗。索取省份前，须在议和界面勾选相应条款。"
  acg_mec_e_SKR_wg_reclaim_hre:0 "恢复帝国边境"
- acg_mec_e_SKR_wg_reclaim_hre_desc:0 "夺回神罗境内被异教占据的土地，并对当地统治者提出改宗与从属要求。可索取范围仅限神罗领土，不含意大利区域。"
+ acg_mec_e_SKR_wg_reclaim_hre_desc:0 "收复神罗境内被异教国家占据的土地，并要求当地统治者改宗或臣服。仅可索取神罗境内、意大利以外的省份。"
 
 # 引擎兜底 key（eu4.exe war.cpp 内置，原版与汉化都没有这条）
 # 任何「拿不到战争名」的战争都会把它当生串显示，这里补一条中文
@@ -80,25 +80,25 @@ l_english:
 
 ### DIPOMATIC
  po_acg_return_to_empire: "回归帝国"
- po_acg_return_to_empire_desc: "对方的全部领土与自身一同加入神圣罗马帝国，并接受帝国的庇护。"
+ po_acg_return_to_empire_desc: "对方及其全部领土加入神圣罗马帝国，并接受帝国保护。"
  CB_ALLOWED_po_acg_return_to_empire: "回归帝国"
  PEACE_po_acg_return_to_empire: "回归帝国"
 ### DIPOMATIC_END
 
 ### GOVERNEMNT
  acg_mec_e_SKR_transparent_reform: "透明牌"
- acg_mec_e_SKR_transparent_reform_desc: "被透明化的库洛牌不再是纸。它们变成光、变成风、变成某种介于存在与不存在之间的东西——而持有它们的人，开始学会用另一种方式使用它们。"
+ acg_mec_e_SKR_transparent_reform_desc: "透明牌不再受纸页约束。光穿过牌面，风从空白处吹来；小樱开始用自己的魔力，为这些新生的力量写下名字。"
 ### GOVERNEMNT_END
 
 ### SUBJECT_TYPE
  acg_mec_e_SKR_imperial_protectorate: "帝国保护领"
- acg_mec_e_SKR_imperial_protectorate_long_desc: "帝国边境上的自治领地。它们向皇帝纳贡、随皇帝征战，却保留自己的宫廷与扩张的胃口——只要它们还承认帝国的秩序。"
+ acg_mec_e_SKR_imperial_protectorate_long_desc: "帝国边境上的自治领地。它们向皇帝纳贡、随皇帝出征，也保留自己的宫廷与野心。只要仍承认帝国的秩序，便能在这道边界内自行其是。"
  acg_mec_e_SKR_imperial_protectorate_is_our: "$NAME|Y$ 是我们的帝国保护领"
  acg_mec_e_SKR_imperial_protectorate_title: "帝国保护领"
  acg_mec_e_SKR_imperial_protectorate_title_plural: "帝国保护领"
  is_acg_mec_e_SKR_imperial_protectorate: "是帝国保护领"
  acg_mec_e_SKR_imperial_subject: "帝国臣属"
- acg_mec_e_SKR_imperial_subject_long_desc: "被纳入帝国行政体系的臣属。它们交出贸易与外交的自主权，换来帝国秩序的庇护——必要时，皇帝可以把它们直接并入版图。"
+ acg_mec_e_SKR_imperial_subject_long_desc: "被纳入帝国行政体系的臣属。它们交出贸易与外交自主权，换取帝国的庇护；必要时，皇帝也能将它们并入版图。"
  acg_mec_e_SKR_imperial_subject_is_our: "$NAME|Y$ 是我们的帝国臣属"
  acg_mec_e_SKR_imperial_subject_title: "帝国臣属"
  acg_mec_e_SKR_imperial_subject_title_plural: "帝国臣属"
@@ -108,31 +108,31 @@ l_english:
 ### DIPLOMATIC_ACTION
  acg_mec_e_SKR_demand_annex: "要求归附"
  acg_mec_e_SKR_demand_annex_title: "要求归附"
- acg_mec_e_SKR_demand_annex_desc: "向 [From.GetName] 提出归附要求：它将变成我们的 §M帝国保护领§!，保留内政与扩张的自由，但要随我们征战。"
+ acg_mec_e_SKR_demand_annex_desc: "要求 [From.GetName] 归附。接受后，它将成为你的§M帝国保护领§!，保留内政和扩张权，并承担随你参战的义务。"
  acg_mec_e_SKR_demand_annex_tooltip: "把 [From.GetName] 变成我国的 §M帝国保护领§!。"
  acg_mec_e_SKR_imperial_supervision: "帝国监管"
  acg_mec_e_SKR_imperial_supervision_title: "帝国监管"
- acg_mec_e_SKR_imperial_supervision_desc: "把 [From.GetName] 从自治属国收紧为 §M帝国臣属§!：它交出贸易与外交的自主权，可以被我们吞并整合。"
+ acg_mec_e_SKR_imperial_supervision_desc: "将 [From.GetName] 从帝国保护领转为§M帝国臣属§!。它将交出贸易与外交自主权，并可由你吞并整合。"
  acg_mec_e_SKR_imperial_supervision_tooltip: "把 [From.GetName] 转化为我国的 §M帝国臣属§!。"
 ### DIPLOMATIC_ACTION_END
 
 ### TRANSPARENT
  ACG_MEC_E_SKR_transparent.1.t: "逸散"
- ACG_MEC_E_SKR_transparent.1.d: "那张牌在你指间忽然变轻了。纸面还是原来的图案，边缘却对不上光，像被谁从这个世界轻轻抹去了一小块。\n\n库洛牌被透明化的瞬间，它记住的东西一点没变——只是不再是「纸」了。"
+ ACG_MEC_E_SKR_transparent.1.d: "牌在指间忽然轻了。图案仍在，纸面却像被光穿透；边缘缺了一小角，仿佛世界已经记不起它原本的形状。小樱低头看着手中的透明牌，熟悉的魔力仍在，只是它不再属于纸页。"
  ACG_MEC_E_SKR_transparent.1.a: "……"
  acg_mec_e_SKR_transparent_drift: "透明牌逸散"
  acg_mec_e_SKR_cb_transparent: "透明牌"
- acg_mec_e_SKR_cb_transparent_desc: "牌被透明化之后，就不再属于纸的世界了。把它拿回来，是收藏者的本能。"
+ acg_mec_e_SKR_cb_transparent_desc: "目标持有透明牌。赢得战争后，可按和平条款夺取对方的透明牌。"
  ACG_MEC_E_SKR_transparent.2.t: "风停了"
- ACG_MEC_E_SKR_transparent.2.d: "那阵被折起来的风松开了。军队重新踩回自己的重量里——牌已经回到纸的状态，安静地躺在你手里。"
+ ACG_MEC_E_SKR_transparent.2.d: "风从牌面上松开，旗帜垂落，军靴重新踏实地踩在地上。透明牌恢复了纸的模样，静静躺回小樱掌心。"
  ACG_MEC_E_SKR_transparent.2.a: "……"
  ACG_MEC_E_SKR_transparent.10.t: "雷击"
- ACG_MEC_E_SKR_transparent.10.d: "天没有变色，雷就已经落到你头上了。它不问你为什么开战——它只问你要拿什么赔。"
+ ACG_MEC_E_SKR_transparent.10.d: "乌云还没聚起，雷声已经落在耳边。透明的雷牌不问缘由；它只认得越界的人。"
  ACG_MEC_E_SKR_transparent.10.a: "承受腐败的代价。"
  ACG_MEC_E_SKR_transparent.10.b: "承受动荡的代价。"
  ACG_MEC_E_SKR_transparent.10.c: "承受雷暴的代价。"
  ACG_MEC_E_SKR_transparent.11.t: "唤牌"
- ACG_MEC_E_SKR_transparent.11.d: "你把手按在封印之书的空白页上，念了一个还没出世的名字。纸背鼓起一条细缝，那张牌自己爬了出来——它没得选。"
+ ACG_MEC_E_SKR_transparent.11.d: "小樱把手按在封印之书的空白页上，念出一个尚未现世的名字。纸背鼓起，牌从页间探出一角，随即被她接住。"
  ACG_MEC_E_SKR_transparent.11.a: "收下它。"
  acg_mec_e_SKR_thunderstorm: "雷暴"
  acg_mec_e_SKR_drift_gan: "透明甘的沃土"
@@ -147,9 +147,9 @@ l_english:
  acg_mec_e_SKR_drift_jing: "透明镜的映照"
  ACG_MEC_E_SKR_WAR_NAME_TRANSPARENT: "透明牌战争"
  acg_mec_e_SKR_wg_transparent:0 "透明牌"
- acg_mec_e_SKR_wg_transparent_desc:0 "牌被透明化之后就不再是纸世界的东西了：以战争分数相逼，把它从持牌者手里剥离出来。"
+ acg_mec_e_SKR_wg_transparent_desc:0 "以战争分数迫使持牌者交出透明牌。议和时选择夺牌条款即可转移卡牌。"
  po_acg_take_transparent: "夺牌"
- po_acg_take_transparent_desc: "夺取对方持有的全部透明牌，并把其领土纳入神圣罗马帝国。"
+ po_acg_take_transparent_desc: "夺取对方持有的全部透明牌，并将对方领土纳入神圣罗马帝国。"
  CB_ALLOWED_po_acg_take_transparent: "夺牌"
  PEACE_po_acg_take_transparent: "夺牌"
 ### TRANSPARENT_END
