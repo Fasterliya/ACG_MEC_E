@@ -35,7 +35,10 @@ country_event = {
 			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_gan_spawned MOD = acg_mec_e_clow_hold_gan }
 		}
 	}
-	option = { name = ACG_MEC_E_clow.1.a }
+	option = {
+		name = ACG_MEC_E_clow.1.a
+		custom_tooltip = acg_mec_e_clow_spawn_holder_tt
+	}
 }
 
 country_event = {
@@ -53,7 +56,10 @@ country_event = {
 			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_xiao_spawned MOD = acg_mec_e_clow_hold_xiao }
 		}
 	}
-	option = { name = ACG_MEC_E_clow.2.a }
+	option = {
+		name = ACG_MEC_E_clow.2.a
+		custom_tooltip = acg_mec_e_clow_spawn_holder_tt
+	}
 }
 
 country_event = {
@@ -71,7 +77,10 @@ country_event = {
 			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_lei_spawned MOD = acg_mec_e_clow_hold_lei }
 		}
 	}
-	option = { name = ACG_MEC_E_clow.3.a }
+	option = {
+		name = ACG_MEC_E_clow.3.a
+		custom_tooltip = acg_mec_e_clow_spawn_holder_tt
+	}
 }
 
 country_event = {
@@ -89,7 +98,10 @@ country_event = {
 			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_shi_spawned MOD = acg_mec_e_clow_hold_shi }
 		}
 	}
-	option = { name = ACG_MEC_E_clow.4.a }
+	option = {
+		name = ACG_MEC_E_clow.4.a
+		custom_tooltip = acg_mec_e_clow_spawn_holder_tt
+	}
 }
 
 country_event = {
@@ -107,7 +119,10 @@ country_event = {
 			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_hua_spawned MOD = acg_mec_e_clow_hold_hua }
 		}
 	}
-	option = { name = ACG_MEC_E_clow.5.a }
+	option = {
+		name = ACG_MEC_E_clow.5.a
+		custom_tooltip = acg_mec_e_clow_spawn_holder_tt
+	}
 }
 
 country_event = {
@@ -125,7 +140,10 @@ country_event = {
 			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_qu_spawned MOD = acg_mec_e_clow_hold_qu }
 		}
 	}
-	option = { name = ACG_MEC_E_clow.6.a }
+	option = {
+		name = ACG_MEC_E_clow.6.a
+		custom_tooltip = acg_mec_e_clow_spawn_holder_tt
+	}
 }
 
 country_event = {
@@ -143,7 +161,10 @@ country_event = {
 			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_yu_spawned MOD = acg_mec_e_clow_hold_yu }
 		}
 	}
-	option = { name = ACG_MEC_E_clow.7.a }
+	option = {
+		name = ACG_MEC_E_clow.7.a
+		custom_tooltip = acg_mec_e_clow_spawn_holder_tt
+	}
 }
 
 country_event = {
@@ -161,7 +182,10 @@ country_event = {
 			acg_mec_e_clow_spawn_effect = { SPAWNED = acg_mec_e_clow_jing_spawned MOD = acg_mec_e_clow_hold_jing }
 		}
 	}
-	option = { name = ACG_MEC_E_clow.8.a }
+	option = {
+		name = ACG_MEC_E_clow.8.a
+		custom_tooltip = acg_mec_e_clow_spawn_holder_tt
+	}
 }
 
 # ------------------------------------------------------------

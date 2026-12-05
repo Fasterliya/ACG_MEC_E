@@ -30,7 +30,7 @@ l_english:
  acg_mec_e_SKR_papal_to_adm_tt: "根据我们的每§G1§!点教廷影响力获得§G1§!点行政点，最多§Y200§!点。"
  acg_mec_e_SKR_king_action_upgrade_tt: "王牌外交行动 §M以王之名附庸§! 升级：可附庸的发展度上限 §Y600 提升达 1200§!，基础同意倾向 §G+20§!。"
  acg_mec_e_SKR_req_annex_bonus_tt: "帝国外交行动 §M要求归附§! 的基础同意倾向 §G+20§!。"
- acg_mec_e_SKR_cb_reclaim_hre_tt: "解锁宣战理由 §M恢复帝国边境§!：对持有神罗领土、且宗教不是未来教廷的国家可用；可索取省份（限神罗领土）、强迫附庸、强迫改教；和平分数花费 §G-50%§!、侵略扩张 §G-50%§!。"
+ acg_mec_e_SKR_cb_reclaim_hre_tt: "解锁宣战理由 §M恢复帝国边境§!：对持有神罗领土、宗教不是未来教廷、且§R不持有意大利区域省份§!的国家可用；可索取省份（限神罗领土）、强迫附庸、强迫改教；和平分数花费 §G-50%§!、侵略扩张 §G-50%§!。"
  acg_mec_e_SKR_mission_5_6_extra_1_detail_tt: "随机§Y20§!点£dip£§Y基础生产§!分配给我方满足条件的省份，并挂上修正§M波兰工坊§!。"
 ### UNLOCK_END
 

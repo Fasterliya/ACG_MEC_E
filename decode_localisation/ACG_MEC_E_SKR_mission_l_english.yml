@@ -1,4 +1,4 @@
-﻿l_english:
+l_english:
 ### EVENT
  ACG_MEC_E_clow.300.t: "封印之书"
  ACG_MEC_E_clow.300.d: "【§Y库洛牌机制§! 总览】\n一、总量：全库洛牌共 §Y11§! 张。「王」为终局牌，其余 10 张各自独立。\n二、出世：未出世的牌会随机选择欧洲范围内的一个 AI 国家寄存，牌一旦出世即被记录、不会重复出世；每次出世后有 §Y25§! 年全局冷却。\n三、持有形态：牌以 §M库洛牌阶层§! 的§Y特权§!存在。持有后花费 §Y50§! 点魔法值授予对应特权，每张占 1 个特权槽，持续期间库洛牌阶层忠诚均衡点 §R-10%§!。\n四、结算与冷却：触发型按条件结算、持续型 20 年到点离手、主动型撕牌即结算；每次结算都会被计入任务进度，随后进入各牌自己的冷却。\n五、夺取与继承：战争中击败持有者，可在议和时用「§Y夺取库洛牌§!」条款转移所有权；灭国时牌由灭亡者继承。\n六、灾难：库洛牌阶层忠诚低于 §R30§! 且影响力高于 §Y100§! 会触发阶层灾难，全部牌散给欧洲列强。\n七、透明化：采纳「透明牌」改革后，牌在结算时有概率被透明化；透明牌提供更强的特权版本，并解锁对应的宣战理由与「夺牌」条款。\n把十一张牌全部收回，是这本书留下的唯一一道题。"
@@ -67,6 +67,15 @@
  acg_mec_e_SKR_cb_reclaim_hre_desc: "神罗的边境之内，不该有异教的旗帜。把失地收回来，让它们重新回到教廷的注视之下。"
  ACG_MEC_E_SKR_WAR_NAME_RETURN_EMPIRE: "回归帝国战争"
  ACG_MEC_E_SKR_WAR_NAME_RECLAIM_HRE: "恢复帝国边境战争"
+### 战争目标（common/wargoal_types/ACG_MEC_E_SKR_mission_wargoal_types.txt）
+ acg_mec_e_SKR_wg_return_empire:0 "回归帝国"
+ acg_mec_e_SKR_wg_return_empire_desc:0 "以帝国的名义收回意大利的土地：属地随我们一同回到神罗的庇护之下；索取省份前必须先勾选对应条款。"
+ acg_mec_e_SKR_wg_reclaim_hre:0 "恢复帝国边境"
+ acg_mec_e_SKR_wg_reclaim_hre_desc:0 "夺回神罗境内被异教占据的土地，并对当地统治者提出改宗与从属要求。可索取范围仅限神罗领土，不含意大利区域。"
+
+# 引擎兜底 key（eu4.exe war.cpp 内置，原版与汉化都没有这条）
+# 任何「拿不到战争名」的战争都会把它当生串显示，这里补一条中文
+ NO_WAR_NAME:0 "战争"
 ### CB_END
 
 ### DIPOMATIC
@@ -137,6 +146,8 @@
  acg_mec_e_SKR_drift_yu: "透明雨的甘霖"
  acg_mec_e_SKR_drift_jing: "透明镜的映照"
  ACG_MEC_E_SKR_WAR_NAME_TRANSPARENT: "透明牌战争"
+ acg_mec_e_SKR_wg_transparent:0 "透明牌"
+ acg_mec_e_SKR_wg_transparent_desc:0 "牌被透明化之后就不再是纸世界的东西了：以战争分数相逼，把它从持牌者手里剥离出来。"
  po_acg_take_transparent: "夺牌"
  po_acg_take_transparent_desc: "夺取对方持有的全部透明牌，并把其领土纳入神圣罗马帝国。"
  CB_ALLOWED_po_acg_take_transparent: "夺牌"

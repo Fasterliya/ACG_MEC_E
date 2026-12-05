@@ -1,0 +1,89 @@
+# ============================================================
+# 小樱 SKR：政府机制「威望溢出」power（0 - 1000）
+# ------------------------------------------------------------
+# 【本文件只负责一件事】把这条 0-1000 的 power 立起来，并让它在
+#   「威望不足 100」时按当前值比例自己往下掉。
+#   增长（威望满 100 时把溢出的每月威望灌进来）**不在本文件**，
+#   是 on_monthly_pulse 里的脚本，本轮刻意没写。
+#
+# 【字段来源】VANILLA_VERIFIED 1.37.5 —— common/government_mechanics/readme.txt
+#   gui=:8   min=:9   max=:10   default=:11   reset_on_new_ruler=:12
+#   base_monthly_growth=:13   scaled_modifier=:16-22   is_good=:38
+#   引擎为每条 power 自动生成两个修正（readme:41-44）：
+#     monthly_<power>        = 加法，直接改这条 power 的每月变化
+#     <power>_gain_modifier  = 乘法，作用于 add_government_power 加的数值
+#
+# 【引擎驱动的衰减：为什么能写在 mechanic 里】
+#   power 的 modifier 块里可以写它自己的 monthly_<power> ——
+#   原版实例：prussian_militarization 的 scaled_modifier 里
+#     monthly_prussian_militarized_society_1 = -0.1
+#   工作区同款实例：common/government_mechanics/MSK_electromaster_mechanic.txt:16-93
+#     （5 档 scaled_modifier，用 monthly_MSK_electromaster_power 做 0 / -0.02 / -0.04 … 的负增长）
+#   所以「不足就衰减」这一半，零脚本就能做完。
+#
+# 【max = 1000 合法性】
+#   工作区实例：common/government_mechanics/YYK_netherworld_mechanic.txt:10（max = 1000）
+#   原版最大只到 150（common/government_mechanics/00_cossacks.txt:10），
+#   但进度条是按百分比灌的，1000 只是刻度，不影响显示比例。
+#
+# 【显示】本文件不写 gui → 引擎回落到原版默认 government_shared_power
+#   （230x17 小绿条，readme:8）。随时可换，一行的事：
+#     隐藏：  gui = THE_mechanic_power_hidden_gui
+#     立绘条：另建 .gui/.gfx/.dds，做法见 政府机制进度条UI_写法教程.md
+#
+# 【授权（未做）】mechanic 只由政体改革的 government_abilities 授予（readme:1）：
+#   common/government_reforms/SKR_government_reforms.txt:31 现在是
+#     government_abilities = { acg_mec_e_SKR_clow_power_mechanic }
+#   要让它进游戏，得在列表里加上本 mechanic id；多条目写法原版有例：
+#   VANILLA4 common/government_reforms/01_government_reforms_monarchies.txt:2571
+#     government_abilities = { russian_mechanic, russian_modernization_mechanic }
+#   —— 本轮按用户要求「只写 mechanic 文件」，这一步没动。
+#
+# 【本地化（未做）】以下 key 缺一个就会在界面/悬停里露原始 key：
+#   acg_mec_e_SKR_prestige_power            条名
+#   acg_mec_e_SKR_prestige_power_desc       条说明
+#   monthly_acg_mec_e_SKR_prestige_power    「每月变化」类修正名
+#   acg_mec_e_SKR_prestige_power_gain_modifier
+#   ability_acg_mec_e_SKR_prestige_mechanic mechanic 名（挂在改革的 tooltip 里）
+#   原版口径：localisation/domination_l_english.yml:2576-2578
+#
+# 【衰减口径（本文件当前默认：按当前值比例）】
+#   满刻度 -2 / 月 → power 1000 时 -2/月，500 时 -1/月，接近 0 时几乎不动。
+#   若要「不足就停滞」：把下面整块 scaled_modifier 删掉即可。
+#   若要「固定 -N/月」：把 scaled_modifier 换成 range_modifier（start 0 / end 1000）。
+#
+# 【口径提醒（写增长脚本时必须先定）】威望上限 100，且每年自然衰减 5%
+#   → 满 100 时每年被吃掉的正好是 5（=100 × 5%），
+#   → 「真溢出」≈ 年度威望修正 − 5 ×（1 + 威望衰减修正），而 NOT 月度修正全额。
+#   这决定了脉冲里灌多少，和本文件无关；但别把两套口径混着用。
+# ============================================================
+
+acg_mec_e_SKR_prestige_mechanic = {
+	available = {
+		always = yes
+	}
+
+	powers = {
+		acg_mec_e_SKR_prestige_power = {
+			min = 0
+			max = 1000
+			default = 0
+			reset_on_new_ruler = no
+			base_monthly_growth = 0
+			is_good = yes
+
+			# 非满威望：按当前值比例衰减（越高掉得越快）。
+			# 缩放区间必须显式写 0..1000，不然默认 0..100 会提前满幅。
+			scaled_modifier = {
+				trigger = {
+					NOT = { prestige = 100 }
+				}
+				modifier = {
+					monthly_acg_mec_e_SKR_prestige_power = -2
+				}
+				start_value = 0
+				end_value = 1000
+			}
+		}
+	}
+}

@@ -117,10 +117,21 @@ l_english:
  # ---------- CB ----------
  cb_acg_mec_e_clow_seize:0 "夺取库洛牌"
  cb_acg_mec_e_clow_reclaim:0 "夺回卡牌"
+ cb_acg_mec_e_clow_seize_desc:0 "对方手里握着一张不属于它的牌。只要它还挂在别人身上，这张牌就不会回到书里。"
+ cb_acg_mec_e_clow_reclaim_desc:0 "灾难洗牌之后，牌散在了别人手上。夺回它们，本来就是这本书写给我们的事。"
 
  # ---------- 战争目标 ----------
  ACG_MEC_E_clow_seize_war_name:0 "夺取库洛牌战争"
  ACG_MEC_E_clow_reclaim_war_name:0 "夺回卡牌战争"
+
+ # ---------- 战争目标名 / 描述（common/wargoal_types/SKR_clow_wargoal_types.txt） ----------
+ acg_mec_e_clow_seize_wargoal:0 "夺取库洛牌"
+ acg_mec_e_clow_seize_wargoal_desc:0 "以优势战争逼对方交出手中的库洛牌；议和时可在条款里把牌转移过来。"
+ acg_mec_e_clow_reclaim_wargoal:0 "夺回卡牌"
+ acg_mec_e_clow_reclaim_wargoal_desc:0 "洗牌之后牌落外人手上。打服对方，把散出去的牌全部收回。"
+
+ # ---------- 出牌提示（acg_mec_e_clow_spawn_effect 里存的全局目标） ----------
+ acg_mec_e_clow_spawn_holder_tt:0 "§Y这张牌现在由 [acg_mec_e_clow_last_holder.GetName] 持有。§!"
 
  # ---------- 和平条款 ----------
  acg_mec_e_clow_take_card:0 "夺取库洛牌"

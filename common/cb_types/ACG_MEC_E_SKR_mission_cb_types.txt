@@ -29,6 +29,8 @@ acg_mec_e_SKR_cb_return_empire = {
 # 4_5「恢复帝国边境」
 # 条件：已完成 4_5（旗标由任务 effect 打上）
 # 目标：持有神罗领土、且宗教不是未来教廷（acg）的国家
+#       意大利区域省份持有者整国排除：意大利归 2_4「回归帝国」（-25%）管，
+#       若这里也吃 -50% AE / -50% 分数，等于把意大利战场整个送出去（过度超模）
 acg_mec_e_SKR_cb_reclaim_hre = {
 	valid_for_subject = no
 
@@ -42,6 +44,12 @@ acg_mec_e_SKR_cb_reclaim_hre = {
 				is_part_of_hre = yes
 			}
 			NOT = { religion = acg }
+			# 意大利区域省份持有者整国不吃这条 CB（理由见本块上方注释）
+			NOT = {
+				all_owned_province = {
+					region = italy_region
+				}
+			}
 		}
 	}
 

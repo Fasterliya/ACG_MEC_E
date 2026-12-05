@@ -943,6 +943,10 @@ acg_mec_e_SKR_mission_slot_4 = {
 			NOT = {
 				religion = ROOT
 			}
+			# 意大利归 2_4「回归帝国」CB，本条 CB 不对其生效，高亮也跟着排除
+			NOT = {
+				region = italy_region
+			}
 		} 
 		
 		trigger = { 

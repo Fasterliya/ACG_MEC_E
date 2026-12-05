@@ -1,4 +1,4 @@
-﻿l_english:
+l_english:
  KSN_missions_6_1_title: "河童工业启动"
  KSN_missions_6_1_desc: "荷取集结了河童工程队——当常备军达到九成上限，便是对的黎波里塔尼亚、突尼斯与杰尔巴发动工业征服的时刻。水之力的掌握将为人偶与齿轮的结合拉开序幕。"
  KSN_missions_6_2_title: "水力革命"
@@ -185,4 +185,7 @@
  KSN_maghreb_cb_tooltip: "解锁专属宣战理由「马格里布征服」：\n- 割取马格里布省份时代价-50%战争分数，-75%侵略扩张\n- 使用此宣战理由时，防御方将无法召唤盟友参战"
  KSN_MAGHREB_CB_NO_ALLY_CALL_TT: "正在被河童的「马格里布征服」战争宣战，无法召唤盟友。"
  cb_ksn_maghreb: "马格里布征服"
+ cb_ksn_maghreb_desc:0 "马格里布的海岸线从来不属于那些坐在内陆帐篷里的人。"
  KSN_MAGHREB_WAR_NAME: "河童对$DEFENDER$的马格里布征服战争"
+ take_province_ksn_maghreb:0 "马格里布征服"
+ take_province_ksn_maghreb_desc:0 "以优势战争索取马格里布沿岸的土地。"

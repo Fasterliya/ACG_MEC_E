@@ -396,11 +396,17 @@ l_english:
  ### CB ###
 
  cb_skr_german_unification: "德意志统一战争"
+ cb_skr_german_unification_desc:0 "说德语的土地本该只有一个主人。让那些小邦自己走进来，或者被推出去。"
  SKR_GERMAN_WAR_NAME: "小樱对$DEFENDER$的德意志统一战争"
  SKR_GERMAN_CB_NO_ALLY_CALL_TT: "正在被小樱的「德意志统一战争」宣战，无法召唤盟友。"
  skr_german_cb_unlocked_tt: "§Y解锁专属宣战理由「德意志统一战争」§!：\n- 对持有南北德意志省份的国家§R-50%§!侵略扩张，§R-50%§!战争分数\n- §R防御方无法召唤盟友参战§!"
  cb_skr_italian_unification: "意大利统一战争"
+ cb_skr_italian_unification_desc:0 "意大利被太多的手撕成了碎片，是时候让它们重新拼在一起。"
  SKR_ITALIAN_WAR_NAME: "小樱对$DEFENDER$的意大利统一战争"
+ take_province_skr_german:0 "德意志统一"
+ take_province_skr_german_desc:0 "以优势战争索取神罗境内的德意志土地。"
+ take_province_skr_italian:0 "意大利统一"
+ take_province_skr_italian_desc:0 "以优势战争索取意大利区域的土地。"
  SKR_ITALIAN_CB_NO_ALLY_CALL_TT: "正在被小樱的「意大利统一战争」宣战，无法召唤盟友。"
  skr_italian_cb_unlocked_tt: "§Y解锁专属宣战理由「意大利统一战争」§!：\n- 对持有意大利省份的国家§R-50%§!侵略扩张，§R-50%§!战争分数\n- §R防御方无法召唤盟友参战§!"
  skr_judgment_retry_decision: "再次挑战最终审判"

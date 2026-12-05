@@ -37,6 +37,7 @@ acg_mec_e_clow_spawn_effect = {
 				NOT = { tag = ROOT }
 				NOT = { has_country_flag = $SPAWNED$ }
 			}
+			save_global_event_target_as = acg_mec_e_clow_last_holder
 			set_country_flag = $SPAWNED$
 			add_country_modifier = { name = $MOD$ duration = -1 }
 		}
